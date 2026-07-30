@@ -1,3 +1,5 @@
+'use client'
+
 import { motion, useTransform, type MotionValue } from 'framer-motion'
 import { BookOpen, Heart, Sparkles, Sun } from 'lucide-react'
 

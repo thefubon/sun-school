@@ -1,15 +1,11 @@
+'use client'
+
 import { GraduationCap, Briefcase, Quote } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { AnimatedSection, FadeIn } from '../components/ui/AnimatedSection'
-import { SectionTitle } from '../components/ui/SectionTitle'
-import { PageMeta } from '../components/seo/PageMeta'
-import { teamMembers } from '../data/team'
-import {
-  buildBreadcrumbJsonLd,
-  buildOrganizationJsonLd,
-  pagesSeo,
-} from '../data/seo'
-import { T } from '../components/ui/T'
+import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
+import { SectionTitle } from '@/components/ui/SectionTitle'
+import { teamMembers } from '@/data/team'
+import { T } from '@/components/ui/T'
 
 const colorStyles = {
   teal: 'border-sun-teal/30 bg-sun-teal-light/30',
@@ -28,16 +24,6 @@ const roleColors = {
 export function TeamPage() {
   return (
     <>
-      <PageMeta
-        {...pagesSeo.team}
-        jsonLd={[
-          buildOrganizationJsonLd(),
-          buildBreadcrumbJsonLd([
-            { name: 'Главная', path: '/' },
-            { name: 'Педагогический состав', path: '/team' },
-          ]),
-        ]}
-      />
       <section className="bg-gradient-to-br from-sun-green-light/40 via-white to-sun-lavender-light/30 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>

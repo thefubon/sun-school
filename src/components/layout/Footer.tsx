@@ -1,15 +1,15 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { MapPin, Phone, Clock } from 'lucide-react'
-import { organization } from '../../data/organization'
-import { Logo } from '../ui/Logo'
-import { nbspDeep } from '../../utils/nbsp'
-import { T } from '../ui/T'
+import { organization } from '@/data/organization'
+import { Logo } from '@/components/ui/Logo'
+import { nbspDeep } from '@/utils/nbsp'
+import { T } from '@/components/ui/T'
 
 const footerLinks = nbspDeep([
-  { to: '/about', label: 'Основные сведения' },
-  { to: '/programs', label: 'Образовательные программы' },
-  { to: '/team', label: 'Педагогический состав' },
-  { to: '/contacts', label: 'Контакты' },
+  { href: '/about', label: 'Основные сведения' },
+  { href: '/programs', label: 'Образовательные программы' },
+  { href: '/team', label: 'Педагогический состав' },
+  { href: '/contacts', label: 'Контакты' },
 ])
 
 export function Footer() {
@@ -31,9 +31,9 @@ export function Footer() {
             <h3 className="mb-4 fl-text-base/lg font-bold text-sun-green">Навигация</h3>
             <ul className="space-y-2">
               {footerLinks.map((link) => (
-                <li key={link.to}>
+                <li key={link.href}>
                   <Link
-                    to={link.to}
+                    href={link.href}
                     className="text-body text-gray-300 transition-colors hover:text-white"
                   >
                     {link.label}

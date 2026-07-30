@@ -7,16 +7,10 @@ import {
   FileText,
   Building2,
 } from 'lucide-react'
-import { AnimatedSection, FadeIn } from '../components/ui/AnimatedSection'
-import { IconBubble, InfoCard, SectionTitle } from '../components/ui/SectionTitle'
-import { PageMeta } from '../components/seo/PageMeta'
-import { basicInfoItems, organization } from '../data/organization'
-import {
-  buildBreadcrumbJsonLd,
-  buildOrganizationJsonLd,
-  pagesSeo,
-} from '../data/seo'
-import { T } from '../components/ui/T'
+import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
+import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'
+import { basicInfoItems, organization } from '@/data/organization'
+import { T } from '@/components/ui/T'
 
 const iconMap = {
   map: MapPin,
@@ -31,16 +25,6 @@ const iconMap = {
 export function AboutPage() {
   return (
     <>
-      <PageMeta
-        {...pagesSeo.about}
-        jsonLd={[
-          buildOrganizationJsonLd(),
-          buildBreadcrumbJsonLd([
-            { name: 'Главная', path: '/' },
-            { name: 'Основные сведения', path: '/about' },
-          ]),
-        ]}
-      />
       <section className="bg-gradient-to-br from-sun-lavender-light/50 via-white to-sun-teal-light/30 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>

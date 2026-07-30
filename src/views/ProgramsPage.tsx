@@ -1,16 +1,9 @@
 import { CheckCircle, Clock, Users, Target, BookMarked, Download } from 'lucide-react'
-import { AnimatedSection, FadeIn } from '../components/ui/AnimatedSection'
-import { SectionTitle } from '../components/ui/SectionTitle'
-import { PageMeta } from '../components/seo/PageMeta'
-import { englishProgram } from '../data/programs'
-import {
-  buildBreadcrumbJsonLd,
-  buildCourseJsonLd,
-  buildOrganizationJsonLd,
-  pagesSeo,
-} from '../data/seo'
-import { T } from '../components/ui/T'
-import { nbspDeep } from '../utils/nbsp'
+import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
+import { SectionTitle } from '@/components/ui/SectionTitle'
+import { englishProgram } from '@/data/programs'
+import { T } from '@/components/ui/T'
+import { nbspDeep } from '@/utils/nbsp'
 
 export function ProgramsPage() {
   const program = englishProgram
@@ -22,17 +15,6 @@ export function ProgramsPage() {
 
   return (
     <>
-      <PageMeta
-        {...pagesSeo.programs}
-        jsonLd={[
-          buildOrganizationJsonLd(),
-          buildCourseJsonLd(),
-          buildBreadcrumbJsonLd([
-            { name: 'Главная', path: '/' },
-            { name: 'Образовательные программы', path: '/programs' },
-          ]),
-        ]}
-      />
       <section className="relative overflow-hidden bg-gradient-to-br from-sun-orange-light/40 via-white to-sun-teal-light/30 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>

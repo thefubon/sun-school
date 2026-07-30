@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import {
@@ -9,22 +11,16 @@ import {
   GraduationCap,
   ArrowRight,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { AnimatedSection, FadeIn, FloatingShape } from '../components/ui/AnimatedSection'
-import { HeroBackground } from '../components/ui/HeroBackground'
-import { Button } from '../components/ui/Button'
-import { SectionTitle } from '../components/ui/SectionTitle'
-import { PageMeta } from '../components/seo/PageMeta'
-import { programs } from '../data/programs'
-import { teamMembers } from '../data/team'
-import { organization } from '../data/organization'
-import {
-  buildOrganizationJsonLd,
-  buildWebSiteJsonLd,
-  pagesSeo,
-} from '../data/seo'
-import { nbsp, nbspDeep } from '../utils/nbsp'
-import { T } from '../components/ui/T'
+import Link from 'next/link'
+import { AnimatedSection, FadeIn, FloatingShape } from '@/components/ui/AnimatedSection'
+import { HeroBackground } from '@/components/ui/HeroBackground'
+import { Button } from '@/components/ui/Button'
+import { SectionTitle } from '@/components/ui/SectionTitle'
+import { programs } from '@/data/programs'
+import { teamMembers } from '@/data/team'
+import { organization } from '@/data/organization'
+import { nbsp, nbspDeep } from '@/utils/nbsp'
+import { T } from '@/components/ui/T'
 
 const features = nbspDeep([
   {
@@ -64,10 +60,6 @@ export function HomePage() {
 
   return (
     <>
-      <PageMeta
-        {...pagesSeo.home}
-        jsonLd={[buildWebSiteJsonLd(), buildOrganizationJsonLd()]}
-      />
       <section ref={heroRef} className="relative overflow-hidden bg-white">
         <HeroBackground scrollYProgress={scrollYProgress} />
 
@@ -92,8 +84,8 @@ export function HomePage() {
               <T>Sun School — это место, где обучение превращается в приключение. Мы помогаем детям раскрывать таланты, учиться с радостью и уверенно шагать в будущее.</T>
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Button to="/programs">Наши программы</Button>
-              <Button to="/contacts" variant="outline">
+              <Button href="/programs">Наши программы</Button>
+              <Button href="/contacts" variant="outline">
                 Связаться с нами
               </Button>
             </div>
@@ -188,7 +180,7 @@ export function HomePage() {
               </div>
               <p className="text-body leading-relaxed text-sun-dark/80">{programs[0].goal}</p>
               <Link
-                to="/programs"
+                href="/programs"
                 className="inline-flex items-center gap-2 font-bold text-sun-orange transition-colors hover:text-[#e88a3d]"
               >
                 <T>Подробнее о программе</T>
@@ -231,7 +223,7 @@ export function HomePage() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Button to="/team" variant="secondary">
+          <Button href="/team" variant="secondary">
             Вся команда
           </Button>
         </div>
@@ -251,7 +243,7 @@ export function HomePage() {
           </p>
           <div className="relative mt-8">
             <Button
-              to="/contacts"
+              href="/contacts"
               className="!bg-white !text-sun-teal !shadow-none hover:!bg-sun-cream"
             >
               Записаться на консультацию

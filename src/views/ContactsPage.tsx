@@ -1,15 +1,9 @@
 import { MapPin, Phone, Clock, Mail, Navigation } from 'lucide-react'
-import { AnimatedSection, FadeIn } from '../components/ui/AnimatedSection'
-import { Button } from '../components/ui/Button'
-import { IconBubble, InfoCard, SectionTitle } from '../components/ui/SectionTitle'
-import { PageMeta } from '../components/seo/PageMeta'
-import { organization } from '../data/organization'
-import {
-  buildBreadcrumbJsonLd,
-  buildOrganizationJsonLd,
-  pagesSeo,
-} from '../data/seo'
-import { T } from '../components/ui/T'
+import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
+import { Button } from '@/components/ui/Button'
+import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'
+import { organization } from '@/data/organization'
+import { T } from '@/components/ui/T'
 
 const contactCards = [
   {
@@ -67,16 +61,6 @@ const contactCards = [
 export function ContactsPage() {
   return (
     <>
-      <PageMeta
-        {...pagesSeo.contacts}
-        jsonLd={[
-          buildOrganizationJsonLd(),
-          buildBreadcrumbJsonLd([
-            { name: 'Главная', path: '/' },
-            { name: 'Контакты', path: '/contacts' },
-          ]),
-        ]}
-      />
       <section className="bg-gradient-to-br from-sun-teal-light/40 via-white to-sun-orange-light/25 pb-16 md:pb-20">
         <div className="mx-auto max-w-7xl px-4 pt-12 md:px-6 md:pt-16 lg:px-8">
           <AnimatedSection className="[&_.max-w-3xl]:mb-8">

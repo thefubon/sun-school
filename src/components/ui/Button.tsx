@@ -1,10 +1,11 @@
-import { Link, type LinkProps } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { nbsp } from '../../utils/nbsp'
+import { nbsp } from '@/utils/nbsp'
 
 interface ButtonProps {
   children: ReactNode
-  to?: LinkProps['to']
   href?: string
   variant?: 'primary' | 'secondary' | 'outline'
   className?: string
@@ -22,7 +23,6 @@ const variants = {
 
 export function Button({
   children,
-  to,
   href,
   variant = 'primary',
   className = '',
@@ -34,19 +34,21 @@ export function Button({
   const classes = `${base} ${variants[variant]} ${className}`
   const content = typeof children === 'string' ? nbsp(children) : children
 
-  if (to) {
+  if (href) {
+    const isExternal = href.startsWith('http') || href.startsWith('tel:') || href.startsWith('mailto:')
+
+    if (isExternal) {
+      return (
+        <a href={href} className={classes} onClick={onClick}>
+          {content}
+        </a>
+      )
+    }
+
     return (
-      <Link to={to} className={classes} onClick={onClick}>
+      <Link href={href} className={classes} onClick={onClick}>
         {content}
       </Link>
-    )
-  }
-
-  if (href) {
-    return (
-      <a href={href} className={classes} onClick={onClick}>
-        {content}
-      </a>
     )
   }
 

@@ -31,14 +31,10 @@ export const siteConfig = {
 }
 
 const siteUrl =
-  (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ??
+  (process.env.NEXT_PUBLIC_SITE_URL as string | undefined)?.replace(/\/$/, '') ??
   'https://sun-school.ru'
 
 export function getSiteUrl() {
-  if (typeof window !== 'undefined') {
-    return window.location.origin
-  }
-
   return siteUrl
 }
 
