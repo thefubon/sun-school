@@ -84,7 +84,7 @@ export function HomePage() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 lg:col-start-1 lg:row-start-1"
           >
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-sun-orange-light px-4 py-2 fl-text-sm/base font-bold text-sun-orange">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-sun-orange-light px-4 py-2 fl-text-sm/base font-bold text-sun-orange lg:hidden">
               <Sparkles className="h-4 w-4" />
               <T>Детский образовательный центр</T>
             </span>
@@ -101,8 +101,12 @@ export function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
+            className="relative order-2 flex flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-10 lg:self-center"
           >
+            <span className="hidden items-center gap-2 self-start rounded-full bg-sun-orange-light px-4 py-2 fl-text-sm/base font-bold text-sun-orange lg:inline-flex">
+              <Sparkles className="h-4 w-4" />
+              <T>Детский образовательный центр</T>
+            </span>
             <div className="relative">
               <div
                 aria-hidden
