@@ -1,6 +1,6 @@
 'use client'
 
-import { GraduationCap, Briefcase, Quote } from 'lucide-react'
+import { Briefcase, GraduationCap, Quote } from '@/components/ui/icons'
 import { motion } from 'framer-motion'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
 import { SectionTitle } from '@/components/ui/SectionTitle'

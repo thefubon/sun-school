@@ -1,12 +1,12 @@
 import {
+  Building2,
+  Calendar,
+  Clock,
+  FileText,
   MapPin,
   Phone,
-  Clock,
-  Calendar,
   User,
-  FileText,
-  Building2,
-} from 'lucide-react'
+} from '@/components/ui/icons'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
 import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'
 import { basicInfoItems, organization } from '@/data/organization'
@@ -25,6 +25,29 @@ const iconMap = {
 export function AboutPage() {
   return (
     <>
+      <section className="bg-sun-orange-light/30 py-8 md:py-16 lg:py-20">
+        <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div className="overflow-hidden rounded-3xl shadow-xl">
+              <img
+                src="/assets/images/about.png"
+                alt="Детский класс Sun School"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div>
+              <h1 className="text-h2 font-extrabold text-sun-dark">Наша миссия</h1>
+              <p className="mt-4 text-lead leading-relaxed text-sun-muted">
+                <T>Sun School — это пространство, где каждый ребёнок раскрывает свой потенциал в атмосфере тепла, заботы и профессиональной поддержки. Мы верим, что обучение должно приносить радость, а знания — закладываться через игру, общение и живой интерес.</T>
+              </p>
+              <p className="mt-4 text-lead leading-relaxed text-sun-muted">
+                <T>Наш центр работает в формате 5-дневной недели и предлагает дополнительные образовательные программы для детей дошкольного возраста.</T>
+              </p>
+            </div>
+          </div>
+        </AnimatedSection>
+      </section>
+
       <section className="bg-gradient-to-br from-sun-lavender-light/50 via-white to-sun-teal-light/30 py-8 md:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>
@@ -34,7 +57,7 @@ export function AboutPage() {
               subtitle="Информация об образовательной организации в соответствии с требованиями законодательства РФ."
               align="left"
               accent="lavender"
-              headingLevel="h1"
+              headingLevel="h2"
             />
             <div className="rounded-3xl border border-sun-lavender/20 bg-white/80 p-6 backdrop-blur-sm md:p-8">
               <p className="text-lead font-semibold text-sun-dark">
@@ -84,29 +107,6 @@ export function AboutPage() {
           })}
         </div>
       </AnimatedSection>
-
-      <section className="bg-sun-orange-light/30 py-16">
-        <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-3xl shadow-xl">
-              <img
-                src="/assets/images/about.png"
-                alt="Детский класс Sun School"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
-            <div>
-              <h2 className="text-h2 font-extrabold text-sun-dark">Наша миссия</h2>
-              <p className="mt-4 text-lead leading-relaxed text-sun-muted">
-                <T>Sun School — это пространство, где каждый ребёнок раскрывает свой потенциал в атмосфере тепла, заботы и профессиональной поддержки. Мы верим, что обучение должно приносить радость, а знания — закладываться через игру, общение и живой интерес.</T>
-              </p>
-              <p className="mt-4 text-lead leading-relaxed text-sun-muted">
-                <T>Наш центр работает в формате 5-дневной недели и предлагает дополнительные образовательные программы для детей дошкольного возраста.</T>
-              </p>
-            </div>
-          </div>
-        </AnimatedSection>
-      </section>
     </>
   )
 }

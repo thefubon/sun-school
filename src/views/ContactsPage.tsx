@@ -1,4 +1,4 @@
-import { MapPin, Phone, Clock, Mail, Navigation } from 'lucide-react'
+import { Clock, Mail, MapPin, Navigation, Phone } from '@/components/ui/icons'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
 import { Button } from '@/components/ui/Button'
 import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'

@@ -3,14 +3,14 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import {
+  ArrowRight,
   BookOpen,
+  GraduationCap,
   Heart,
   Sparkles,
   Sun,
   Users,
-  GraduationCap,
-  ArrowRight,
-} from 'lucide-react'
+} from '@/components/ui/icons'
 import Link from 'next/link'
 import { AnimatedSection, FadeIn, FloatingShape } from '@/components/ui/AnimatedSection'
 import { HeroBackground } from '@/components/ui/HeroBackground'
@@ -25,24 +25,40 @@ import { T } from '@/components/ui/T'
 const features = nbspDeep([
   {
     icon: Sun,
+    image: '/assets/images/features/feature-warm.jpg',
+    imageAlt: 'Светлый и уютный класс Sun School',
+    blobClass: 'blob-shape',
+    shadowClass: 'shadow-sun-orange/25',
     title: 'Тёплая атмосфера',
     text: 'Создаём пространство, где каждый ребёнок чувствует себя уверенно и счастливо.',
     color: 'bg-sun-orange-light text-sun-orange',
   },
   {
     icon: BookOpen,
+    image: '/assets/images/features/feature-programs.jpg',
+    imageAlt: 'Игровая зона для развивающих занятий',
+    blobClass: 'blob-shape-alt',
+    shadowClass: 'shadow-sun-teal/25',
     title: 'Развивающие программы',
     text: 'Обучение через игру, творчество и живое общение — так знания запоминаются надолго.',
     color: 'bg-sun-teal-light text-sun-teal',
   },
   {
     icon: Heart,
+    image: '/assets/images/features/feature-care.jpg',
+    imageAlt: 'Забота о здоровье и комфорте каждого ребёнка',
+    blobClass: 'blob-shape-soft',
+    shadowClass: 'shadow-sun-lavender/25',
     title: 'Забота о каждом',
     text: 'Индивидуальный подход и внимание к потребностям каждого малыша.',
     color: 'bg-sun-lavender-light text-sun-lavender',
   },
   {
     icon: Users,
+    image: '/assets/images/features/feature-teachers.jpg',
+    imageAlt: 'Опытные воспитатели Sun School',
+    blobClass: 'blob-shape-wave',
+    shadowClass: 'shadow-sun-green/25',
     title: 'Опытные педагоги',
     text: 'Команда профессионалов с педагогическим и психологическим образованием.',
     color: 'bg-sun-green-light text-sun-green',
@@ -133,16 +149,29 @@ export function HomePage() {
         <div className="grid gap-6 sm:grid-cols-2">
           {features.map((feature, i) => (
             <FadeIn key={feature.title} delay={i * 0.1}>
-              <div className="group h-full rounded-3xl border border-gray-100 bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-                <div
-                  className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl ${feature.color}`}
-                >
-                  <feature.icon className="h-7 w-7" />
+              <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div className="relative p-4 pb-0 sm:p-5 sm:pb-0">
+                  <div
+                    className={`${feature.blobClass} relative overflow-hidden shadow-xl ${feature.shadowClass}`}
+                  >
+                    <img
+                      src={feature.image}
+                      alt={feature.imageAlt}
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div
+                      className={`absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-2xl shadow-md backdrop-blur-sm ${feature.color}`}
+                    >
+                      <feature.icon className="h-6 w-6" />
+                    </div>
+                  </div>
                 </div>
-                <h3 className="mb-2 text-h3 font-bold leading-snug text-sun-dark">
-                  {feature.title}
-                </h3>
-                <p className="text-body text-sun-muted">{feature.text}</p>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <h3 className="mb-2 text-h3 font-bold leading-snug text-sun-dark">
+                    {feature.title}
+                  </h3>
+                  <p className="text-body text-sun-muted">{feature.text}</p>
+                </div>
               </div>
             </FadeIn>
           ))}
@@ -239,7 +268,16 @@ export function HomePage() {
             <T>Приходите познакомиться с Sun School!</T>
           </h2>
           <p className="relative mx-auto mt-4 max-w-xl text-white/90">
-            {organization.address} · {organization.phone}
+            <span className="block md:inline">{organization.address}</span>
+            <span className="mx-2 hidden md:inline" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href={organization.phoneHref}
+              className="mt-2 inline-block whitespace-nowrap font-semibold text-white transition-opacity hover:opacity-80 md:mt-0"
+            >
+              {organization.phone}
+            </a>
           </p>
           <div className="relative mt-8">
             <Button

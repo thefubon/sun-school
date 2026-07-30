@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { MapPin, Phone, Clock } from 'lucide-react'
+import { Clock, MapPin, Phone } from '@/components/ui/icons'
 import { organization } from '@/data/organization'
 import { Logo } from '@/components/ui/Logo'
 import { nbspDeep } from '@/utils/nbsp'

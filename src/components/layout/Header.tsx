@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Phone } from 'lucide-react'
+import { Menu, Phone, X } from '@/components/ui/icons'
 import { motion, AnimatePresence } from 'framer-motion'
 import { organization } from '@/data/organization'
 import { Logo } from '@/components/ui/Logo'
@@ -82,11 +82,14 @@ export function Header() {
 
           <button
             type="button"
-            className="shrink-0 rounded-xl p-2 text-sun-dark xl:hidden"
+            className="flex shrink-0 items-center gap-1.5 rounded-xl px-2 py-2 text-sun-dark xl:hidden"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
           >
+            {!open && (
+              <span className="fl-text-sm/base font-semibold">Меню</span>
+            )}
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { MapPin, Navigation } from 'lucide-react'
+import { MapPin, Navigation } from '@/components/ui/icons'
 import { organization } from '@/data/organization'
 import {
   getYandexMapAppUrl,

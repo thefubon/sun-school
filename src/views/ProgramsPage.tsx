@@ -1,4 +1,11 @@
-import { CheckCircle, Clock, Users, Target, BookMarked, Download } from 'lucide-react'
+import {
+  BookMarked,
+  CheckCircle,
+  Clock,
+  Download,
+  Target,
+  Users,
+} from '@/components/ui/icons'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { englishProgram } from '@/data/programs'
