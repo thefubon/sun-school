@@ -4,9 +4,10 @@ import { Button } from '@/components/ui/Button'
 import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'
 import { YandexMap } from '@/components/ui/YandexMap'
 import { organization } from '@/data/organization'
+import { getYandexMapAppUrl } from '@/lib/yandex-maps'
 import { T } from '@/components/ui/T'
 
-const mapRouteUrl = `https://yandex.ru/maps/?ll=${organization.map.lon},${organization.map.lat}&z=${organization.map.zoom}&pt=${organization.map.lon},${organization.map.lat},pm2rdm`
+const mapRouteUrl = getYandexMapAppUrl()
 
 const contactCards = [
   {
@@ -97,8 +98,8 @@ export function ContactsPage() {
 
         <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-5 lg:gap-8">
           <FadeIn delay={0.1} className="lg:col-span-3">
-            <div className="h-full min-h-[320px] overflow-hidden rounded-3xl shadow-xl sm:min-h-[400px] lg:min-h-[480px]">
-              <YandexMap className="h-full w-full min-h-[320px] border-0 sm:min-h-[400px] lg:min-h-[480px]" />
+            <div className="h-[320px] overflow-hidden rounded-3xl shadow-xl sm:h-[400px] lg:h-[480px]">
+              <YandexMap className="w-full" />
             </div>
           </FadeIn>
 
