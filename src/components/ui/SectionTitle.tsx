@@ -14,6 +14,7 @@ interface SectionTitleProps {
   subtitle?: string
   align?: 'left' | 'center'
   accent?: keyof typeof colorMap
+  headingLevel?: 'h1' | 'h2'
 }
 
 export function SectionTitle({
@@ -22,8 +23,10 @@ export function SectionTitle({
   subtitle,
   align = 'center',
   accent = 'teal',
+  headingLevel = 'h2',
 }: SectionTitleProps) {
   const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left'
+  const Heading = headingLevel
 
   return (
     <div className={`mb-12 max-w-3xl ${alignClass}`}>
@@ -44,9 +47,9 @@ export function SectionTitle({
           {nbsp(badge)}
         </span>
       )}
-      <h2 className="text-balance text-h2 font-extrabold leading-snug tracking-tight text-sun-dark">
+      <Heading className="text-balance text-h2 font-extrabold leading-snug tracking-tight text-sun-dark">
         {nbsp(title)}
-      </h2>
+      </Heading>
       {subtitle && (
         <p className="mt-4 text-lead leading-relaxed text-sun-muted">{nbsp(subtitle)}</p>
       )}

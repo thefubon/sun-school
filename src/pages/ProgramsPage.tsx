@@ -1,7 +1,14 @@
 import { CheckCircle, Clock, Users, Target, BookMarked, Download } from 'lucide-react'
 import { AnimatedSection, FadeIn } from '../components/ui/AnimatedSection'
 import { SectionTitle } from '../components/ui/SectionTitle'
+import { PageMeta } from '../components/seo/PageMeta'
 import { englishProgram } from '../data/programs'
+import {
+  buildBreadcrumbJsonLd,
+  buildCourseJsonLd,
+  buildOrganizationJsonLd,
+  pagesSeo,
+} from '../data/seo'
 import { T } from '../components/ui/T'
 import { nbspDeep } from '../utils/nbsp'
 
@@ -15,6 +22,17 @@ export function ProgramsPage() {
 
   return (
     <>
+      <PageMeta
+        {...pagesSeo.programs}
+        jsonLd={[
+          buildOrganizationJsonLd(),
+          buildCourseJsonLd(),
+          buildBreadcrumbJsonLd([
+            { name: 'Главная', path: '/' },
+            { name: 'Образовательные программы', path: '/programs' },
+          ]),
+        ]}
+      />
       <section className="relative overflow-hidden bg-gradient-to-br from-sun-orange-light/40 via-white to-sun-teal-light/30 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>
@@ -23,6 +41,7 @@ export function ProgramsPage() {
               title="Реализуемые образовательные программы"
               subtitle="Дополнительные общеобразовательные программы для детей дошкольного возраста."
               accent="orange"
+              headingLevel="h1"
             />
           </AnimatedSection>
         </div>
@@ -37,8 +56,8 @@ export function ProgramsPage() {
                 alt={program.title}
                 className="h-full min-h-[280px] w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent lg:bg-gradient-to-r" />
-              <div className="absolute bottom-6 left-6 right-6 text-white lg:bottom-auto lg:left-6 lg:top-1/2 lg:-translate-y-1/2">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-left text-white">
                 <p className="text-body font-semibold uppercase tracking-wider text-white/80">
                   {program.subtitle}
                 </p>

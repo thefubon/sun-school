@@ -9,7 +9,13 @@ import {
 } from 'lucide-react'
 import { AnimatedSection, FadeIn } from '../components/ui/AnimatedSection'
 import { IconBubble, InfoCard, SectionTitle } from '../components/ui/SectionTitle'
+import { PageMeta } from '../components/seo/PageMeta'
 import { basicInfoItems, organization } from '../data/organization'
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  pagesSeo,
+} from '../data/seo'
 import { T } from '../components/ui/T'
 
 const iconMap = {
@@ -25,6 +31,16 @@ const iconMap = {
 export function AboutPage() {
   return (
     <>
+      <PageMeta
+        {...pagesSeo.about}
+        jsonLd={[
+          buildOrganizationJsonLd(),
+          buildBreadcrumbJsonLd([
+            { name: 'Главная', path: '/' },
+            { name: 'Основные сведения', path: '/about' },
+          ]),
+        ]}
+      />
       <section className="bg-gradient-to-br from-sun-lavender-light/50 via-white to-sun-teal-light/30 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>
@@ -34,6 +50,7 @@ export function AboutPage() {
               subtitle="Информация об образовательной организации в соответствии с требованиями законодательства РФ."
               align="left"
               accent="lavender"
+              headingLevel="h1"
             />
             <div className="rounded-3xl border border-sun-lavender/20 bg-white/80 p-6 backdrop-blur-sm md:p-8">
               <p className="text-lead font-semibold text-sun-dark">

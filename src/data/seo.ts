@@ -1,0 +1,213 @@
+import { organization } from './organization'
+import { englishProgram } from './programs'
+
+export const siteConfig = {
+  name: 'Sun School',
+  legalName: organization.fullName,
+  defaultTitle: 'Sun School — детский образовательный центр в Москве',
+  titleSuffix: 'Sun School',
+  description:
+    'Sun School — детский образовательный центр на Филёвской, Москва. Развивающие программы, английский для дошкольников, опытные педагоги. Запись по телефону.',
+  locale: 'ru_RU',
+  language: 'ru',
+  keywords: [
+    'Sun School',
+    'детский образовательный центр Москва',
+    'дошкольное образование',
+    'развивающие программы для детей',
+    'английский для дошкольников',
+    'Филёвский парк',
+    'детский центр Москва',
+  ],
+  ogImage: '/assets/images/hero.png',
+  twitterCard: 'summary_large_image' as const,
+  phone: organization.phone,
+  address: organization.address,
+  geo: {
+    locality: 'Москва',
+    region: 'Москва',
+    country: 'RU',
+  },
+}
+
+const siteUrl =
+  (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ??
+  'https://sun-school.ru'
+
+export function getSiteUrl() {
+  if (typeof window !== 'undefined') {
+    return window.location.origin
+  }
+
+  return siteUrl
+}
+
+export function absoluteUrl(path: string) {
+  const base = getSiteUrl()
+  return `${base}${path.startsWith('/') ? path : `/${path}`}`
+}
+
+export function formatPageTitle(title: string) {
+  return `${title} | ${siteConfig.titleSuffix}`
+}
+
+export interface PageSeo {
+  title: string
+  description: string
+  path: string
+  keywords?: string[]
+  image?: string
+  type?: 'website' | 'article'
+}
+
+export const pagesSeo = {
+  home: {
+    title: siteConfig.defaultTitle,
+    description: siteConfig.description,
+    path: '/',
+    keywords: siteConfig.keywords,
+    image: siteConfig.ogImage,
+  },
+  about: {
+    title: formatPageTitle('Основные сведения'),
+    description:
+      'Основные сведения об образовательной организации Sun School: адрес на Филёвской в Москве, режим работы, реквизиты, учредитель и контакты.',
+    path: '/about',
+    keywords: [
+      ...siteConfig.keywords,
+      'основные сведения образовательной организации',
+      'Sun School реквизиты',
+      'детский центр Филёвская',
+    ],
+  },
+  programs: {
+    title: formatPageTitle('Образовательные программы'),
+    description: `${englishProgram.title} — дополнительная программа для детей ${englishProgram.age}. ${englishProgram.duration}, ${englishProgram.hours}. Sun School, Москва.`,
+    path: '/programs',
+    keywords: [
+      ...siteConfig.keywords,
+      'английский для начинающих',
+      'дополнительная образовательная программа',
+      'английский для дошкольников Москва',
+      englishProgram.title,
+    ],
+    image: englishProgram.image,
+  },
+  team: {
+    title: formatPageTitle('Педагогический состав'),
+    description:
+      'Педагогический состав Sun School: опытные воспитатели, педагоги и психологи с профильным образованием. Заботливый подход к каждому ребёнку.',
+    path: '/team',
+    keywords: [
+      ...siteConfig.keywords,
+      'педагоги Sun School',
+      'воспитатели детского центра',
+      'команда детского сада',
+    ],
+    image: '/assets/images/team-aliya.png',
+  },
+  contacts: {
+    title: formatPageTitle('Контакты'),
+    description: `Контакты Sun School: ${organization.address}. Телефон ${organization.phone}. ${organization.schedule.hours}. Запишитесь на консультацию.`,
+    path: '/contacts',
+    keywords: [
+      ...siteConfig.keywords,
+      'контакты Sun School',
+      'запись в детский центр Москва',
+      'Sun School телефон',
+    ],
+    image: '/assets/images/contacts.png',
+  },
+} satisfies Record<string, PageSeo>
+
+export const sitemapPaths = Object.values(pagesSeo).map((page) => page.path)
+
+export function buildOrganizationJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'EducationalOrganization',
+    name: siteConfig.name,
+    legalName: siteConfig.legalName,
+    description: siteConfig.description,
+    url: absoluteUrl('/'),
+    logo: absoluteUrl('/assets/logo.png'),
+    image: absoluteUrl(siteConfig.ogImage),
+    telephone: organization.phone,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '2-я Филевская, 10',
+      addressLocality: siteConfig.geo.locality,
+      addressRegion: siteConfig.geo.region,
+      postalCode: '121096',
+      addressCountry: siteConfig.geo.country,
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:00',
+      },
+    ],
+    areaServed: {
+      '@type': 'City',
+      name: 'Москва',
+    },
+  }
+}
+
+export function buildWebSiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.name,
+    url: absoluteUrl('/'),
+    description: siteConfig.description,
+    inLanguage: siteConfig.language,
+    publisher: {
+      '@type': 'Organization',
+      name: siteConfig.name,
+      logo: {
+        '@type': 'ImageObject',
+        url: absoluteUrl('/assets/logo.png'),
+      },
+    },
+  }
+}
+
+export function buildCourseJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: englishProgram.title,
+    description: englishProgram.goal,
+    provider: {
+      '@type': 'EducationalOrganization',
+      name: siteConfig.name,
+      url: absoluteUrl('/'),
+    },
+    educationalLevel: englishProgram.level,
+    timeRequired: englishProgram.duration,
+    image: absoluteUrl(englishProgram.image),
+    url: absoluteUrl('/programs'),
+    inLanguage: 'ru',
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'student',
+      audienceType: englishProgram.age,
+    },
+  }
+}
+
+export function buildBreadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  }
+}

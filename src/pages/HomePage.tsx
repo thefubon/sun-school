@@ -14,9 +14,15 @@ import { AnimatedSection, FadeIn, FloatingShape } from '../components/ui/Animate
 import { HeroBackground } from '../components/ui/HeroBackground'
 import { Button } from '../components/ui/Button'
 import { SectionTitle } from '../components/ui/SectionTitle'
+import { PageMeta } from '../components/seo/PageMeta'
 import { programs } from '../data/programs'
 import { teamMembers } from '../data/team'
 import { organization } from '../data/organization'
+import {
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+  pagesSeo,
+} from '../data/seo'
 import { nbsp, nbspDeep } from '../utils/nbsp'
 import { T } from '../components/ui/T'
 
@@ -58,6 +64,10 @@ export function HomePage() {
 
   return (
     <>
+      <PageMeta
+        {...pagesSeo.home}
+        jsonLd={[buildWebSiteJsonLd(), buildOrganizationJsonLd()]}
+      />
       <section ref={heroRef} className="relative overflow-hidden bg-white">
         <HeroBackground scrollYProgress={scrollYProgress} />
 
