@@ -40,10 +40,42 @@ const dots = [
 ]
 
 const icons = [
-  { Icon: Sun, className: 'left-[10%] top-[28%] text-sun-orange/60', delay: 0, size: 'h-8 w-8 md:h-10 md:w-10' },
-  { Icon: BookOpen, className: 'right-[14%] top-[30%] text-sun-teal-dark/55', delay: 1.2, size: 'h-7 w-7 md:h-9 md:w-9' },
-  { Icon: Heart, className: 'left-[16%] bottom-[28%] text-sun-lavender/60', delay: 2.2, size: 'h-8 w-8 md:h-10 md:w-10' },
-  { Icon: Sparkles, className: 'right-[18%] bottom-[26%] text-sun-green/65', delay: 3, size: 'h-7 w-7 md:h-9 md:w-9' },
+  {
+    Icon: Sun,
+    className: 'left-[8%] top-[24%] text-sun-orange/75',
+    delay: 0,
+    size: 'h-14 w-14 md:h-20 md:w-20',
+    floatY: 28,
+    floatX: 14,
+    rotate: 12,
+  },
+  {
+    Icon: BookOpen,
+    className: 'right-[10%] top-[26%] text-sun-teal-dark/70',
+    delay: 1.2,
+    size: 'h-12 w-12 md:h-[4.5rem] md:w-[4.5rem]',
+    floatY: 24,
+    floatX: -12,
+    rotate: 10,
+  },
+  {
+    Icon: Heart,
+    className: 'left-[6%] bottom-[24%] text-sun-lavender/75',
+    delay: 2.2,
+    size: 'h-14 w-14 md:h-20 md:w-20',
+    floatY: 32,
+    floatX: 10,
+    rotate: 14,
+  },
+  {
+    Icon: Sparkles,
+    className: 'right-[14%] bottom-[22%] text-sun-green/75',
+    delay: 3,
+    size: 'h-12 w-12 md:h-[4.5rem] md:w-[4.5rem]',
+    floatY: 26,
+    floatX: -14,
+    rotate: 16,
+  },
 ]
 
 interface HeroBackgroundProps {
@@ -99,23 +131,25 @@ export function HeroBackground({ scrollYProgress }: HeroBackgroundProps) {
         />
       ))}
 
-      {icons.map(({ Icon, className, delay, size }) => (
+      {icons.map(({ Icon, className, delay, size, floatY, floatX, rotate }) => (
         <motion.div
           key={className}
           className={`absolute ${className}`}
           animate={{
-            y: [0, -14, 0],
-            rotate: [0, 6, -6, 0],
-            opacity: [0.55, 0.9, 0.55],
+            y: [0, -floatY, 0, floatY * 0.45, 0],
+            x: [0, floatX, 0, -floatX * 0.6, 0],
+            rotate: [0, rotate, -rotate * 0.75, rotate * 0.5, 0],
+            scale: [1, 1.12, 0.96, 1.08, 1],
+            opacity: [0.65, 1, 0.75, 0.95, 0.65],
           }}
           transition={{
-            duration: 6 + delay * 0.5,
+            duration: 5 + delay * 0.35,
             repeat: Infinity,
             ease: 'easeInOut',
             delay,
           }}
         >
-          <Icon className={size} strokeWidth={1.75} />
+          <Icon className={size} strokeWidth={1.85} />
         </motion.div>
       ))}
     </motion.div>
