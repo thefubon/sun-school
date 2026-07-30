@@ -48,18 +48,21 @@ export function TeamPage() {
             >
               <div className="grid gap-0 lg:grid-cols-5 lg:items-stretch">
                 <div
-                  className={`relative aspect-[4/3] overflow-hidden lg:col-span-2 lg:aspect-auto lg:min-h-[320px] ${index % 2 === 1 ? 'lg:order-2' : ''}`}
+                  className={`relative lg:col-span-2 lg:min-h-0 ${index % 2 === 1 ? 'lg:order-2' : ''}`}
                 >
-                  <LazyImage
-                    src={member.image}
-                    alt={member.name}
-                    className="absolute inset-0 size-full"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                  />
-                  <div className="absolute bottom-4 left-4 rounded-2xl bg-white/95 px-4 py-2 shadow-lg backdrop-blur-sm">
-                    <span className={`text-body font-bold ${roleColors[member.color]}`}>
-                      {member.role}
-                    </span>
+                  <div className="relative aspect-[4/3] min-h-[280px] overflow-hidden sm:aspect-[3/4] lg:absolute lg:inset-0 lg:aspect-auto lg:min-h-0">
+                    <LazyImage
+                      src={member.image}
+                      alt={member.name}
+                      className="absolute inset-0 size-full"
+                      imageClassName="object-cover object-top"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                    />
+                    <div className="absolute bottom-4 left-4 rounded-2xl bg-white/95 px-4 py-2 shadow-lg backdrop-blur-sm">
+                      <span className={`text-body font-bold ${roleColors[member.color]}`}>
+                        {member.role}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
