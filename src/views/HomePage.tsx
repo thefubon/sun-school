@@ -87,7 +87,7 @@ export function HomePage() {
       <section ref={heroRef} className="relative overflow-hidden bg-white">
         <HeroBackground scrollYProgress={scrollYProgress} reduceMotion={isMobile} />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 pt-8 pb-24 md:gap-12 md:px-6 md:py-16 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-x-8 gap-y-5 px-4 pt-8 pb-24 md:gap-x-12 md:gap-y-6 md:px-6 md:py-16 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-y-5 lg:px-8 lg:py-24">
           <motion.div
             style={{ y: heroTextY }}
             initial={{ opacity: 0, x: -30 }}
@@ -99,7 +99,7 @@ export function HomePage() {
               <Sparkles className="h-4 w-4" />
               <T>Детский образовательный центр</T>
             </span>
-            <h1 className="text-balance text-display font-extrabold leading-tight text-sun-dark">
+            <h1 className="text-balance text-display font-extrabold leading-[1.12] text-sun-dark">
               {nbsp('Солнце знаний для')}{' '}
               <span className="bg-gradient-to-r from-sun-teal via-sun-orange to-sun-lavender bg-clip-text text-transparent">
                 {nbsp('вашего ребёнка')}
@@ -160,7 +160,7 @@ export function HomePage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="order-3 lg:col-start-1 lg:row-start-2"
+            className="order-3 lg:col-start-1 lg:row-start-2 lg:-mt-1"
           >
             <p className="max-w-xl text-lead leading-relaxed text-sun-muted">
               <T>Sun School — это место, где обучение превращается в приключение. Мы помогаем детям раскрывать таланты, учиться с радостью и уверенно шагать в будущее.</T>

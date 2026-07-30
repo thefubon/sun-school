@@ -21,15 +21,15 @@ export const gallerySlides = nbspDeep([
     title: 'Активные игры и спорт',
   },
   {
-    id: 'graduation',
-    image: '/assets/images/program-hero.jpg',
-    alt: 'Дети с грамотами на торжественном мероприятии',
-    title: 'Торжественные выпускные',
+    id: 'science',
+    image: '/assets/images/gallery/gallery-science.jpg',
+    alt: 'Ребёнок на увлекательном эксперименте',
+    title: 'Увлекательные эксперименты',
   },
   {
     id: 'celebration',
     image: '/assets/images/gallery/gallery-celebration.jpg',
-    alt: 'Семейный праздник в Sun School',
-    title: 'Семейные праздники и мероприятия',
+    alt: 'Семья с ребёнком на празднике в Sun School',
+    title: 'Семейные мероприятия',
   },
 ] satisfies GallerySlide[])

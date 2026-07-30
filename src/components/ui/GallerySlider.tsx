@@ -39,7 +39,8 @@ export function GallerySlider() {
                 <LazyImage
                   src={slide.image}
                   alt={slide.alt}
-                  className="aspect-[4/3] w-full"
+                  className="aspect-[4/5] w-full"
+                  imageClassName="object-cover object-center"
                   sizes="380px"
                 />
               </div>
