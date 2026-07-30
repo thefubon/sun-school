@@ -37,7 +37,8 @@ export const metadata: Metadata = {
     card: siteConfig.twitterCard,
   },
   icons: {
-    icon: '/assets/logo.png',
+    icon: [{ url: '/favicon.png', type: 'image/png' }],
+    apple: [{ url: '/favicon.png', type: 'image/png' }],
   },
 }
 

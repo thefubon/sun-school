@@ -44,7 +44,7 @@ const dots = [
 const icons = [
   {
     Icon: Sun,
-    className: 'left-[8%] top-[24%] text-sun-orange/75',
+    className: 'left-[8%] top-[24%] text-sun-orange/40',
     delay: 0,
     size: 'h-14 w-14 md:h-20 md:w-20',
     floatY: 28,
@@ -53,7 +53,7 @@ const icons = [
   },
   {
     Icon: BookOpen,
-    className: 'right-[10%] top-[26%] text-sun-teal-dark/70',
+    className: 'right-[10%] top-[26%] text-sun-teal-dark/35',
     delay: 1.2,
     size: 'h-12 w-12 md:h-[4.5rem] md:w-[4.5rem]',
     floatY: 24,
@@ -62,7 +62,7 @@ const icons = [
   },
   {
     Icon: Heart,
-    className: 'left-[6%] bottom-[24%] text-sun-lavender/75',
+    className: 'left-[6%] bottom-[24%] text-sun-lavender/40',
     delay: 2.2,
     size: 'h-14 w-14 md:h-20 md:w-20',
     floatY: 32,
@@ -71,7 +71,7 @@ const icons = [
   },
   {
     Icon: Sparkles,
-    className: 'right-[14%] bottom-[22%] text-sun-green/75',
+    className: 'right-[14%] bottom-[22%] text-sun-green/40',
     delay: 3,
     size: 'h-12 w-12 md:h-[4.5rem] md:w-[4.5rem]',
     floatY: 26,
@@ -142,7 +142,7 @@ export function HeroBackground({ scrollYProgress }: HeroBackgroundProps) {
             x: [0, floatX, 0, -floatX * 0.6, 0],
             rotate: [0, rotate, -rotate * 0.75, rotate * 0.5, 0],
             scale: [1, 1.12, 0.96, 1.08, 1],
-            opacity: [0.65, 1, 0.75, 0.95, 0.65],
+            opacity: [0.3, 0.5, 0.35, 0.45, 0.3],
           }}
           transition={{
             duration: 5 + delay * 0.35,
