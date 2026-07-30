@@ -39,8 +39,10 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-[60] border-b border-gray-100 bg-white shadow-xl shadow-sun-teal/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 xl:px-8 xl:py-4">
+      <header
+        className={`sticky top-0 z-[60] border-b border-gray-100 bg-white shadow-xl shadow-sun-teal/10 ${open ? 'max-xl:hidden' : ''}`}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 xl:px-8 xl:py-4">
           <Link href="/" className="shrink-0">
             <Logo />
           </Link>
