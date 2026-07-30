@@ -96,10 +96,10 @@ export function ContactsPage() {
           ))}
         </div>
 
-        <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-5 lg:gap-8">
-          <FadeIn delay={0.1} className="lg:col-span-3">
-            <div className="h-[320px] overflow-hidden rounded-3xl shadow-xl sm:h-[400px] lg:h-[480px]">
-              <YandexMap className="w-full" />
+        <div className="mt-8 grid gap-6 lg:grid-cols-5 lg:items-stretch lg:gap-8">
+          <FadeIn delay={0.1} className="flex lg:col-span-3">
+            <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-3xl shadow-xl sm:min-h-[400px]">
+              <YandexMap className="absolute inset-0" />
             </div>
           </FadeIn>
 

@@ -5,26 +5,52 @@ import { MapPin, Navigation } from '@/components/ui/icons'
 import { organization } from '@/data/organization'
 import {
   getYandexMapAppUrl,
+  getYandexMapViewUrl,
   getYandexMapWidgetUrl,
   getYandexStaticMapUrl,
 } from '@/lib/yandex-maps'
 
-const mapHeightClass = 'h-[320px] sm:h-[400px] lg:h-[480px]'
+const mapHeightClass = 'min-h-[320px] sm:min-h-[400px] lg:min-h-0'
+
+function MapOverlayLink({
+  href,
+  label,
+}: {
+  href: string
+  label: string
+}) {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/50 via-black/20 to-transparent p-4">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pointer-events-auto inline-flex max-w-full items-start gap-2 rounded-2xl bg-white px-4 py-3 text-left shadow-lg transition-colors hover:bg-sun-cream"
+      >
+        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun-orange" />
+        <span className="min-w-0">
+          <span className="block text-sm font-bold leading-snug text-sun-dark">
+            {organization.address}
+          </span>
+          <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-sun-teal-dark">
+            <Navigation className="h-3.5 w-3.5" />
+            {label}
+          </span>
+        </span>
+      </a>
+    </div>
+  )
+}
 
 export function YandexMap({ className = '' }: { className?: string }) {
   const [staticMapFailed, setStaticMapFailed] = useState(false)
-  const mapAppUrl = getYandexMapAppUrl()
+  const mapRouteUrl = getYandexMapAppUrl()
+  const mapViewUrl = getYandexMapViewUrl()
   const staticMapUrl = getYandexStaticMapUrl(650, 400)
 
   return (
-    <>
-      <a
-        href={mapAppUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`relative block overflow-hidden rounded-3xl md:hidden ${mapHeightClass} ${className}`}
-        aria-label="Открыть адрес Sun School в Яндекс.Картах"
-      >
+    <div className={`relative h-full w-full ${mapHeightClass} ${className}`}>
+      <div className="absolute inset-0 overflow-hidden md:hidden">
         {!staticMapFailed ? (
           <img
             src={staticMapUrl}
@@ -39,21 +65,29 @@ export function YandexMap({ className = '' }: { className?: string }) {
             <p className="text-body font-semibold text-sun-dark">{organization.address}</p>
           </div>
         )}
-        <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/45 via-transparent to-transparent p-4">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-sun-teal-dark shadow-lg">
-            <Navigation className="h-4 w-4" />
-            Открыть в Яндекс.Картах
-          </span>
-        </div>
-      </a>
+        <MapOverlayLink href={mapRouteUrl} label="Построить маршрут" />
+      </div>
 
       <iframe
         title="Карта Sun School"
         src={getYandexMapWidgetUrl()}
-        className={`hidden w-full border-0 md:block ${mapHeightClass} ${className}`}
+        className="hidden h-full w-full border-0 md:block"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
       />
-    </>
+
+      <div className="pointer-events-none absolute inset-0 hidden md:block">
+        <MapOverlayLink href={mapRouteUrl} label="Построить маршрут" />
+      </div>
+
+      <a
+        href={mapViewUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute right-4 top-4 z-10 hidden rounded-full bg-white px-3 py-1.5 text-xs font-bold text-sun-teal-dark shadow-md transition-colors hover:bg-sun-cream md:inline-flex"
+      >
+        Открыть карту
+      </a>
+    </div>
   )
 }

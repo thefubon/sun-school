@@ -1,0 +1,34 @@
+---
+description: Run quality gate before git push; push only when all checks pass
+alwaysApply: true
+---
+
+# Pre-push quality gate
+
+Before any `git push`, the project must pass the full gate. Do not push if anything fails.
+
+## Required workflow
+
+1. Run `npm run gate` and wait for completion.
+2. Fix all errors until the command exits with code 0.
+3. Only then run `git push`.
+
+The Husky `pre-push` hook runs the same gate automatically. If the hook fails, fix issues and run `npm run gate` again before retrying push.
+
+## What `npm run gate` checks
+
+| Step | Command | Must pass |
+|------|---------|-----------|
+| Lint | `npm run lint` | yes |
+| Types | `npm run typecheck` | yes |
+| Build | `npm run build` | yes |
+| Security | `npm run audit` | yes (critical only) |
+
+Optional review: `npm run audit:report` for high-severity advisories in dependencies.
+
+## Agent rules
+
+- Never push without running `npm run gate` first in the same session.
+- If the user asks to "send to git" or "push", run gate before commit/push when there are code changes.
+- If gate fails, fix the root cause; do not skip hooks with `--no-verify` unless the user explicitly requests it.
+- Report which step failed when gate does not pass.
