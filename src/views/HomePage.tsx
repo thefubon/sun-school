@@ -76,12 +76,13 @@ export function HomePage() {
       <section ref={heroRef} className="relative overflow-hidden bg-white">
         <HeroBackground scrollYProgress={scrollYProgress} />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-8 md:px-6 md:py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 md:gap-12 md:px-6 md:py-16 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:px-8 lg:py-24">
           <motion.div
             style={{ y: heroTextY }}
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="order-1 lg:col-start-1 lg:row-start-1"
           >
             <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-sun-orange-light px-4 py-2 fl-text-sm/base font-bold text-sun-orange">
               <Sparkles className="h-4 w-4" />
@@ -93,15 +94,6 @@ export function HomePage() {
                 {nbsp('вашего ребёнка')}
               </span>
             </h1>
-            <p className="mt-6 max-w-xl text-lead leading-relaxed text-sun-muted">
-              <T>Sun School — это место, где обучение превращается в приключение. Мы помогаем детям раскрывать таланты, учиться с радостью и уверенно шагать в будущее.</T>
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/programs">Наши программы</Button>
-              <Button href="/contacts" variant="outline">
-                Связаться с нами
-              </Button>
-            </div>
           </motion.div>
 
           <motion.div
@@ -109,15 +101,25 @@ export function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative"
+            className="relative order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
           >
-            <div className="blob-shape relative overflow-hidden shadow-2xl shadow-sun-teal/20">
-              <img
-                src="/assets/images/hero.png"
-                alt="Счастливые дети в Sun School"
-                className="aspect-[4/3] w-full object-cover"
-                fetchPriority="high"
+            <div className="relative">
+              <div
+                aria-hidden
+                className="absolute -inset-3 rotate-2 rounded-[1.75rem] bg-sun-orange-light"
               />
+              <div
+                aria-hidden
+                className="absolute -inset-1.5 -rotate-1 rounded-[1.75rem] bg-sun-teal-light"
+              />
+              <div className="hero-photo-frame relative aspect-[3/2] overflow-hidden bg-sun-teal-light/30">
+                <img
+                  src="/assets/images/hero.jpg"
+                  alt="Счастливые дети в Sun School"
+                  className="absolute inset-0 h-full w-full scale-[1.28] translate-y-10 object-cover object-[center_20%]"
+                  fetchPriority="high"
+                />
+              </div>
             </div>
             <motion.div
               animate={{ y: [0, -8, 0] }}
@@ -134,6 +136,24 @@ export function HomePage() {
                 </div>
               </div>
             </motion.div>
+          </motion.div>
+
+          <motion.div
+            style={{ y: heroTextY }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+            className="order-3 lg:col-start-1 lg:row-start-2"
+          >
+            <p className="max-w-xl text-lead leading-relaxed text-sun-muted">
+              <T>Sun School — это место, где обучение превращается в приключение. Мы помогаем детям раскрывать таланты, учиться с радостью и уверенно шагать в будущее.</T>
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Button href="/programs">Наши программы</Button>
+              <Button href="/contacts" variant="outline">
+                Связаться с нами
+              </Button>
+            </div>
           </motion.div>
         </div>
       </section>

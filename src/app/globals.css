@@ -59,6 +59,13 @@
     border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
   }
 
+  .hero-photo-frame {
+    border-radius: 1.75rem;
+    box-shadow:
+      0 24px 48px -12px rgb(58 117 112 / 0.22),
+      0 0 0 1px rgb(58 117 112 / 0.08);
+  }
+
   .blob-shape-alt {
     border-radius: 30% 70% 65% 35% / 45% 35% 65% 55%;
   }

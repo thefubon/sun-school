@@ -19,7 +19,7 @@ export const siteConfig = {
     'Филёвский парк',
     'детский центр Москва',
   ],
-  ogImage: '/assets/images/hero.png',
+  ogImage: '/assets/images/hero.jpg',
   twitterCard: 'summary_large_image' as const,
   phone: organization.phone,
   address: organization.address,
