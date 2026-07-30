@@ -23,8 +23,8 @@ export const gallerySlides = nbspDeep([
   {
     id: 'science',
     image: '/assets/images/gallery/gallery-science.jpg',
-    alt: 'Ребёнок на познавательном эксперименте',
-    title: 'Увлекательные эксперименты',
+    alt: 'Дети рисуют пальчиками на творческом занятии',
+    title: 'Творчество и рисование',
   },
   {
     id: 'celebration',

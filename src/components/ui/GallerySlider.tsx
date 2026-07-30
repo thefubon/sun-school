@@ -26,20 +26,22 @@ export function GallerySlider() {
     <div className="md:mx-auto md:max-w-7xl md:px-6 lg:px-8">
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-pl-4 scroll-pr-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] md:scroll-pl-0 md:scroll-pr-0 [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-pl-4 scroll-pr-4 pb-8 [-ms-overflow-style:none] [scrollbar-width:none] md:scroll-pl-0 md:scroll-pr-0 [&::-webkit-scrollbar]:hidden"
       >
         {gallerySlides.map((slide) => (
           <figure
             key={slide.id}
             data-slide
-            className="w-[min(85vw,420px)] shrink-0 snap-start overflow-hidden rounded-3xl bg-white shadow-lg shadow-sun-teal/10 ring-1 ring-black/5 first:ml-4 last:mr-4 sm:w-[380px] md:first:ml-0 md:last:mr-0"
+            className="w-[min(85vw,420px)] shrink-0 snap-start rounded-3xl bg-white shadow-lg shadow-sun-teal/10 ring-1 ring-black/5 first:ml-4 last:mr-4 sm:w-[380px] md:first:ml-0 md:last:mr-0"
           >
-            <LazyImage
-              src={slide.image}
-              alt={slide.alt}
-              className="aspect-[4/3] w-full"
-              sizes="380px"
-            />
+            <div className="overflow-hidden rounded-t-3xl">
+              <LazyImage
+                src={slide.image}
+                alt={slide.alt}
+                className="aspect-[4/3] w-full"
+                sizes="380px"
+              />
+            </div>
             <figcaption className="px-5 py-4">
               <p className="text-body font-bold text-sun-dark">{slide.title}</p>
             </figcaption>
