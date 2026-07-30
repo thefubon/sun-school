@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { assetUrl } from '@/utils/assetUrl'
 
 interface LogoProps {
   variant?: 'default' | 'inverted'
@@ -8,7 +9,7 @@ interface LogoProps {
 export function Logo({ variant = 'default', className = '' }: LogoProps) {
   return (
     <Image
-      src="/assets/logo.png"
+      src={assetUrl('/assets/logo.png')}
       alt="Sun School"
       width={160}
       height={36}

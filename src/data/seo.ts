@@ -1,5 +1,6 @@
 import { organization } from './organization'
 import { englishProgram } from './programs'
+import { assetUrl } from '@/utils/assetUrl'
 
 export const siteConfig = {
   name: 'Sun School',
@@ -40,7 +41,8 @@ export function getSiteUrl() {
 
 export function absoluteUrl(path: string) {
   const base = getSiteUrl()
-  return `${base}${path.startsWith('/') ? path : `/${path}`}`
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  return `${base}${assetUrl(normalized)}`
 }
 
 export function formatPageTitle(title: string) {

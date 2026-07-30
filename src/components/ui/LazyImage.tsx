@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { assetUrl } from '@/utils/assetUrl'
 
 type LazyImageProps = {
   src: string
@@ -22,7 +23,7 @@ export function LazyImage({
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <Image
-        src={src}
+        src={assetUrl(src)}
         alt={alt}
         fill
         priority={priority}

@@ -33,8 +33,8 @@ export function AboutPage() {
               <LazyImage
                 src="/assets/images/about.jpg"
                 alt="Педагог и ребёнок на занятии в Sun School"
-                className="aspect-[3/4] w-full"
-                imageClassName="object-cover object-[center_20%]"
+                className="aspect-square w-full"
+                imageClassName="object-cover object-bottom"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
