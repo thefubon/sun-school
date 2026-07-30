@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowRight,
@@ -65,19 +65,29 @@ const features = nbspDeep([
 
 export function HomePage() {
   const heroRef = useRef<HTMLElement>(null)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)')
+    const update = () => setIsMobile(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   })
-  const heroTextY = useTransform(scrollYProgress, [0, 1], [0, 40])
-  const heroImageY = useTransform(scrollYProgress, [0, 1], [0, -24])
+  const heroTextY = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : 40])
+  const heroImageY = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : -24])
 
   return (
     <>
       <section ref={heroRef} className="relative overflow-hidden bg-white">
-        <HeroBackground scrollYProgress={scrollYProgress} />
+        <HeroBackground scrollYProgress={scrollYProgress} reduceMotion={isMobile} />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 md:gap-12 md:px-6 md:py-16 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 pt-8 pb-24 md:gap-12 md:px-6 md:py-16 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:px-8 lg:py-24">
           <motion.div
             style={{ y: heroTextY }}
             initial={{ opacity: 0, x: -30 }}
@@ -102,7 +112,7 @@ export function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative order-2 flex flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-10 lg:self-center"
+            className="relative order-2 flex flex-col gap-4 pb-14 md:pb-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-10 lg:self-center"
           >
             <span className="hidden items-center gap-2 self-start rounded-full bg-sun-orange-light px-4 py-2 fl-text-sm/base font-bold text-sun-orange lg:inline-flex">
               <Sparkles className="h-4 w-4" />
@@ -165,7 +175,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <AnimatedSection className="mx-auto max-w-7xl px-4 py-20 md:px-6 lg:px-8">
+      <AnimatedSection className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20 lg:px-8">
         <SectionTitle
           badge="Почему мы"
           title="Sun School — это больше, чем занятия"
@@ -205,7 +215,7 @@ export function HomePage() {
         </div>
       </AnimatedSection>
 
-      <section className="overflow-hidden bg-sun-cream/60 py-20">
+      <section className="bg-sun-cream/60 py-16 md:py-20">
         <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <SectionTitle
             badge="Занятия"
@@ -213,11 +223,13 @@ export function HomePage() {
             subtitle="Творчество, движение, эксперименты и радостные праздники — каждый день приносит новые открытия."
             accent="green"
           />
-          <GallerySlider />
         </AnimatedSection>
+        <div className="mt-8 md:mt-10">
+          <GallerySlider />
+        </div>
       </section>
 
-      <section className="bg-sun-teal-light/40 py-20">
+      <section className="bg-sun-teal-light/40 py-16 md:py-20">
         <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <SectionTitle
             badge="Программы"
@@ -230,8 +242,8 @@ export function HomePage() {
               <LazyImage
                 src={programs[0].image}
                 alt={programs[0].title}
-                className="aspect-video w-full"
-                imageClassName="object-cover transition-transform duration-500 hover:scale-105"
+                className="aspect-[3/4] w-full"
+                imageClassName="object-cover object-[center_20%] transition-transform duration-500 hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
@@ -261,7 +273,7 @@ export function HomePage() {
         </AnimatedSection>
       </section>
 
-      <AnimatedSection className="mx-auto max-w-7xl px-4 py-20 md:px-6 lg:px-8">
+      <AnimatedSection className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20 lg:px-8">
         <SectionTitle
           badge="Команда"
           title="Заботливые педагоги"
@@ -301,8 +313,8 @@ export function HomePage() {
         </div>
       </AnimatedSection>
 
-      <section className="mx-4 mb-16 md:mx-6 lg:mx-8">
-        <AnimatedSection className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-sun-teal to-sun-lavender px-8 py-16 text-center text-white md:px-16">
+      <section className="mx-4 mb-12 md:mx-6 md:mb-16 lg:mx-8">
+        <AnimatedSection className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-sun-teal to-sun-lavender px-6 py-12 text-center text-white md:px-16 md:py-16">
           <FloatingShape
             color="bg-white/10"
             className="right-10 top-10 h-32 w-32"

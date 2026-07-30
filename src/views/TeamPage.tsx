@@ -39,7 +39,7 @@ export function TeamPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-10 px-4 pb-20 md:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-10 px-4 pb-16 md:px-6 md:pb-20 lg:px-8">
         {teamMembers.map((member, index) => (
           <FadeIn key={member.id} delay={index * 0.1}>
             <motion.article
@@ -48,14 +48,14 @@ export function TeamPage() {
             >
               <div className="grid gap-0 lg:grid-cols-5 lg:items-stretch">
                 <div
-                  className={`relative lg:col-span-2 lg:min-h-0 ${index % 2 === 1 ? 'lg:order-2' : ''}`}
+                  className={`relative lg:col-span-2 lg:min-h-[520px] ${index % 2 === 1 ? 'lg:order-2' : ''}`}
                 >
-                  <div className="relative aspect-[4/3] min-h-[280px] overflow-hidden sm:aspect-[3/4] lg:absolute lg:inset-0 lg:aspect-auto lg:min-h-0">
+                  <div className="relative aspect-[3/4] min-h-[360px] overflow-hidden sm:min-h-[400px] lg:absolute lg:inset-0 lg:aspect-auto lg:min-h-[520px]">
                     <LazyImage
                       src={member.image}
                       alt={member.name}
                       className="absolute inset-0 size-full"
-                      imageClassName="object-cover object-top"
+                      imageClassName="object-cover object-[center_20%]"
                       sizes="(max-width: 1024px) 100vw, 40vw"
                     />
                     <div className="absolute bottom-4 left-4 rounded-2xl bg-white/95 px-4 py-2 shadow-lg backdrop-blur-sm">

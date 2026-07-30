@@ -23,16 +23,16 @@ export function GallerySlider() {
   }
 
   return (
-    <div>
+    <div className="md:mx-auto md:max-w-7xl md:px-6 lg:px-8">
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-pl-4 scroll-pr-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] md:scroll-pl-0 md:scroll-pr-0 [&::-webkit-scrollbar]:hidden"
       >
         {gallerySlides.map((slide) => (
           <figure
             key={slide.id}
             data-slide
-            className="w-[min(85vw,420px)] shrink-0 snap-start overflow-hidden rounded-3xl bg-white shadow-lg shadow-sun-teal/10 ring-1 ring-black/5 sm:w-[380px]"
+            className="w-[min(85vw,420px)] shrink-0 snap-start overflow-hidden rounded-3xl bg-white shadow-lg shadow-sun-teal/10 ring-1 ring-black/5 first:ml-4 last:mr-4 sm:w-[380px] md:first:ml-0 md:last:mr-0"
           >
             <LazyImage
               src={slide.image}

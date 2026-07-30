@@ -87,11 +87,12 @@ const icons = [
 
 interface HeroBackgroundProps {
   scrollYProgress: MotionValue<number>
+  reduceMotion?: boolean
 }
 
-export function HeroBackground({ scrollYProgress }: HeroBackgroundProps) {
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 120])
-  const bgOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.3])
+export function HeroBackground({ scrollYProgress, reduceMotion = false }: HeroBackgroundProps) {
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 120])
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.8], [1, reduceMotion ? 1 : 0.3])
 
   return (
     <motion.div
@@ -110,7 +111,13 @@ export function HeroBackground({ scrollYProgress }: HeroBackgroundProps) {
       />
 
       {blurs.map((blur, i) => (
-        <BlurOrb key={i} {...blur} scrollYProgress={scrollYProgress} index={i} />
+        <BlurOrb
+          key={i}
+          {...blur}
+          scrollYProgress={scrollYProgress}
+          index={i}
+          reduceMotion={reduceMotion}
+        />
       ))}
 
       {dots.map((dot, i) => (
@@ -170,6 +177,7 @@ function BlurOrb({
   delay,
   scrollYProgress,
   index,
+  reduceMotion = false,
 }: {
   className: string
   y: number
@@ -177,8 +185,13 @@ function BlurOrb({
   delay: number
   scrollYProgress: MotionValue<number>
   index: number
+  reduceMotion?: boolean
 }) {
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, y + index * 10])
+  const parallaxY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0, reduceMotion ? 0 : y + index * 10],
+  )
 
   return (
     <motion.div

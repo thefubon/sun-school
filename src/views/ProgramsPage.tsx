@@ -23,7 +23,7 @@ export function ProgramsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-sun-orange-light/40 via-white to-sun-teal-light/30 py-8 md:py-16 lg:py-20">
+      <section className="relative overflow-x-hidden bg-gradient-to-br from-sun-orange-light/40 via-white to-sun-teal-light/30 py-8 md:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>
             <SectionTitle
@@ -37,7 +37,7 @@ export function ProgramsPage() {
         </div>
       </section>
 
-      <AnimatedSection className="mx-auto max-w-7xl px-4 pb-20 md:px-6 lg:px-8">
+      <AnimatedSection className="mx-auto max-w-7xl px-4 pb-16 md:px-6 md:pb-20 lg:px-8">
         <div className="overflow-hidden rounded-[2rem] border border-gray-100 bg-white shadow-xl">
           <div className="grid lg:grid-cols-5 lg:items-stretch">
             <div className="relative lg:col-span-2 lg:min-h-0">
@@ -46,7 +46,7 @@ export function ProgramsPage() {
                   src={program.image}
                   alt={program.title}
                   className="absolute inset-0 size-full"
-                  imageClassName="object-cover object-top"
+                  imageClassName="object-cover object-[center_20%]"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

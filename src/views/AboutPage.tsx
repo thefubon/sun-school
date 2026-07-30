@@ -32,8 +32,9 @@ export function AboutPage() {
             <div className="overflow-hidden rounded-3xl shadow-xl">
               <LazyImage
                 src="/assets/images/about.jpg"
-                alt="Творческие занятия в Sun School"
-                className="aspect-[4/3] w-full"
+                alt="Педагог и ребёнок на занятии в Sun School"
+                className="aspect-[3/4] w-full"
+                imageClassName="object-cover object-[center_20%]"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
@@ -74,7 +75,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <AnimatedSection className="mx-auto max-w-7xl px-4 py-16 md:px-6 lg:px-8">
+      <AnimatedSection className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-16 lg:px-8">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {basicInfoItems.map((item, i) => {
             const Icon = iconMap[item.icon]

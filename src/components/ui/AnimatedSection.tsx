@@ -23,7 +23,7 @@ export function AnimatedSection({
     <motion.section
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={{ once: true, margin: '-48px' }}
       transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
       variants={variants}
       className={className}
@@ -46,7 +46,7 @@ export function FadeIn({
     <motion.div
       initial={{ opacity: 0, y: 24, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-40px' }}
+      viewport={{ once: true, margin: '-32px' }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
