@@ -32,7 +32,7 @@ export const siteConfig = {
 
 const siteUrl =
   (process.env.NEXT_PUBLIC_SITE_URL as string | undefined)?.replace(/\/$/, '') ??
-  'https://sun-school.ru'
+  'https://sunschool.pro'
 
 export function getSiteUrl() {
   return siteUrl

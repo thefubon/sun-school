@@ -27,3 +27,4 @@ public/assets/videos/*.mp4
 *.njsproj
 *.sln
 *.sw?
+.vercel
