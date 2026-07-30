@@ -21,10 +21,10 @@ export const gallerySlides = nbspDeep([
     title: 'Активные игры и спорт',
   },
   {
-    id: 'science',
-    image: '/assets/images/gallery/gallery-science.jpg',
-    alt: 'Дети рисуют пальчиками на творческом занятии',
-    title: 'Творчество и рисование',
+    id: 'graduation',
+    image: '/assets/images/program-hero.jpg',
+    alt: 'Дети с грамотами на торжественном мероприятии',
+    title: 'Торжественные выпускные',
   },
   {
     id: 'celebration',
