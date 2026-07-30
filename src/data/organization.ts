@@ -8,6 +8,11 @@ const rawOrganization = {
   inn: '222209476756',
   ogrnip: '324774600392190',
   address: '121096 г. Москва, 2-я Филевская, 10',
+  map: {
+    lon: 37.504822,
+    lat: 55.741882,
+    zoom: 17,
+  },
   phone: '+7 903 173 27 77',
   phoneHref: 'tel:+79031732777',
   schedule: {

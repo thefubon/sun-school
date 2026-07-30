@@ -15,7 +15,7 @@ export function ProgramsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-sun-orange-light/40 via-white to-sun-teal-light/30 py-16 md:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sun-orange-light/40 via-white to-sun-teal-light/30 py-8 md:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>
             <SectionTitle

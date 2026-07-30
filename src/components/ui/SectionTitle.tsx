@@ -29,7 +29,7 @@ export function SectionTitle({
   const Heading = headingLevel
 
   return (
-    <div className={`mb-12 max-w-3xl ${alignClass}`}>
+    <div className={`mb-6 max-w-3xl md:mb-10 lg:mb-12 ${alignClass}`}>
       {badge && (
         <span
           className={`mb-3 inline-block rounded-full px-4 py-1.5 fl-text-sm/base font-semibold ${colorMap[accent]}`}
@@ -51,7 +51,7 @@ export function SectionTitle({
         {nbsp(title)}
       </Heading>
       {subtitle && (
-        <p className="mt-4 text-lead leading-relaxed text-sun-muted">{nbsp(subtitle)}</p>
+        <p className="mt-2 text-lead leading-relaxed text-sun-muted md:mt-4">{nbsp(subtitle)}</p>
       )}
     </div>
   )

@@ -63,7 +63,7 @@ export function HomePage() {
       <section ref={heroRef} className="relative overflow-hidden bg-white">
         <HeroBackground scrollYProgress={scrollYProgress} />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-8 md:px-6 md:py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
           <motion.div
             style={{ y: heroTextY }}
             initial={{ opacity: 0, x: -30 }}

@@ -24,7 +24,7 @@ const roleColors = {
 export function TeamPage() {
   return (
     <>
-      <section className="bg-gradient-to-br from-sun-green-light/40 via-white to-sun-lavender-light/30 py-16 md:py-20">
+      <section className="bg-gradient-to-br from-sun-green-light/40 via-white to-sun-lavender-light/30 py-8 md:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>
             <SectionTitle

@@ -2,8 +2,11 @@ import { MapPin, Phone, Clock, Mail, Navigation } from 'lucide-react'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
 import { Button } from '@/components/ui/Button'
 import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'
+import { YandexMap } from '@/components/ui/YandexMap'
 import { organization } from '@/data/organization'
 import { T } from '@/components/ui/T'
+
+const mapRouteUrl = `https://yandex.ru/maps/?ll=${organization.map.lon},${organization.map.lat}&z=${organization.map.zoom}&pt=${organization.map.lon},${organization.map.lat},pm2rdm`
 
 const contactCards = [
   {
@@ -14,7 +17,7 @@ const contactCards = [
       <>
         <p className="text-body leading-relaxed text-sun-muted">{organization.address}</p>
         <a
-          href={`https://yandex.ru/maps/?text=${encodeURIComponent(organization.address)}`}
+          href={mapRouteUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-3 inline-flex items-center gap-1.5 text-body font-semibold text-sun-teal-dark transition-colors hover:text-sun-dark hover:underline"
@@ -61,9 +64,9 @@ const contactCards = [
 export function ContactsPage() {
   return (
     <>
-      <section className="bg-gradient-to-br from-sun-teal-light/40 via-white to-sun-orange-light/25 pb-16 md:pb-20">
-        <div className="mx-auto max-w-7xl px-4 pt-12 md:px-6 md:pt-16 lg:px-8">
-          <AnimatedSection className="[&_.max-w-3xl]:mb-8">
+      <section className="bg-gradient-to-br from-sun-teal-light/40 via-white to-sun-orange-light/25 pb-10 md:pb-20">
+        <div className="mx-auto max-w-7xl px-4 pt-6 md:px-6 md:pt-12 lg:px-8">
+          <AnimatedSection className="[&_.max-w-3xl]:mb-5 md:[&_.max-w-3xl]:mb-8">
             <SectionTitle
               badge="Контакты"
               title="Мы всегда рады встрече!"
@@ -95,12 +98,7 @@ export function ContactsPage() {
         <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-5 lg:gap-8">
           <FadeIn delay={0.1} className="lg:col-span-3">
             <div className="h-full min-h-[320px] overflow-hidden rounded-3xl shadow-xl sm:min-h-[400px] lg:min-h-[480px]">
-              <iframe
-                title="Карта Sun School"
-                src={`https://yandex.ru/map-widget/v1/?text=${encodeURIComponent(organization.address)}&z=16`}
-                className="h-full w-full min-h-[320px] border-0 sm:min-h-[400px] lg:min-h-[480px]"
-                allowFullScreen
-              />
+              <YandexMap className="h-full w-full min-h-[320px] border-0 sm:min-h-[400px] lg:min-h-[480px]" />
             </div>
           </FadeIn>
 
