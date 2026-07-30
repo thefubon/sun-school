@@ -29,7 +29,6 @@ const features = nbspDeep([
     image: '/assets/images/features/feature-warm.jpg',
     imageAlt: 'Светлый и уютный класс Sun School',
     blobClass: 'blob-shape',
-    shadowClass: 'shadow-sun-orange/25',
     title: 'Тёплая атмосфера',
     text: 'Создаём пространство, где каждый ребёнок чувствует себя уверенно и счастливо.',
     color: 'bg-sun-orange-light text-sun-orange',
@@ -39,7 +38,6 @@ const features = nbspDeep([
     image: '/assets/images/features/feature-programs.jpg',
     imageAlt: 'Игровая зона для развивающих занятий',
     blobClass: 'blob-shape-alt',
-    shadowClass: 'shadow-sun-teal/25',
     title: 'Развивающие программы',
     text: 'Обучение через игру, творчество и живое общение — так знания запоминаются надолго.',
     color: 'bg-sun-teal-light text-sun-teal',
@@ -49,7 +47,6 @@ const features = nbspDeep([
     image: '/assets/images/features/feature-care.jpg',
     imageAlt: 'Забота о здоровье и комфорте каждого ребёнка',
     blobClass: 'blob-shape-soft',
-    shadowClass: 'shadow-sun-lavender/25',
     title: 'Забота о каждом',
     text: 'Индивидуальный подход и внимание к потребностям каждого малыша.',
     color: 'bg-sun-lavender-light text-sun-lavender',
@@ -59,7 +56,6 @@ const features = nbspDeep([
     image: '/assets/images/features/feature-teachers.jpg',
     imageAlt: 'Опытные воспитатели Sun School',
     blobClass: 'blob-shape-wave',
-    shadowClass: 'shadow-sun-green/25',
     title: 'Опытные педагоги',
     text: 'Команда профессионалов с педагогическим и психологическим образованием.',
     color: 'bg-sun-green-light text-sun-green',
@@ -151,10 +147,10 @@ export function HomePage() {
         <div className="grid gap-6 sm:grid-cols-2">
           {features.map((feature, i) => (
             <FadeIn key={feature.title} delay={i * 0.1}>
-              <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+              <div className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white">
                 <div className="relative p-4 pb-0 sm:p-5 sm:pb-0">
                   <div
-                    className={`${feature.blobClass} relative overflow-hidden shadow-xl ${feature.shadowClass}`}
+                    className={`${feature.blobClass} relative overflow-hidden transition-transform duration-300 group-hover:-translate-y-2`}
                   >
                     <LazyImage
                       src={feature.image}
@@ -162,7 +158,7 @@ export function HomePage() {
                       className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div
-                      className={`absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-2xl shadow-md backdrop-blur-sm ${feature.color}`}
+                      className={`absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-2xl backdrop-blur-sm ${feature.color}`}
                     >
                       <feature.icon className="h-6 w-6" />
                     </div>
