@@ -20,6 +20,7 @@ import { programs } from '@/data/programs'
 import { teamMembers } from '@/data/team'
 import { organization } from '@/data/organization'
 import { nbsp, nbspDeep } from '@/utils/nbsp'
+import { LazyImage } from '@/components/ui/LazyImage'
 import { T } from '@/components/ui/T'
 
 const features = nbspDeep([
@@ -119,6 +120,7 @@ export function HomePage() {
                 src="/assets/images/hero.png"
                 alt="Счастливые дети в Sun School"
                 className="aspect-[4/3] w-full object-cover"
+                fetchPriority="high"
               />
             </div>
             <motion.div
@@ -154,7 +156,7 @@ export function HomePage() {
                   <div
                     className={`${feature.blobClass} relative overflow-hidden shadow-xl ${feature.shadowClass}`}
                   >
-                    <img
+                    <LazyImage
                       src={feature.image}
                       alt={feature.imageAlt}
                       className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -188,7 +190,7 @@ export function HomePage() {
           />
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div className="overflow-hidden rounded-3xl shadow-xl">
-              <img
+              <LazyImage
                 src={programs[0].image}
                 alt={programs[0].title}
                 className="aspect-video w-full object-cover transition-transform duration-500 hover:scale-105"
@@ -232,7 +234,7 @@ export function HomePage() {
             <FadeIn key={member.id} delay={i * 0.1}>
               <div className="group overflow-hidden rounded-3xl bg-white shadow-sm transition-all hover:-translate-y-2 hover:shadow-xl">
                 <div className="relative overflow-hidden">
-                  <img
+                  <LazyImage
                     src={member.image}
                     alt={member.name}
                     className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-110"

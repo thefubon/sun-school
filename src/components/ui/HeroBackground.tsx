@@ -53,21 +53,23 @@ const icons = [
   },
   {
     Icon: BookOpen,
-    className: 'right-[10%] top-[26%] text-sun-teal-dark/35',
+    className: 'right-[10%] top-[26%] text-sun-teal-dark/20',
     delay: 1.2,
     size: 'h-12 w-12 md:h-[4.5rem] md:w-[4.5rem]',
     floatY: 24,
     floatX: -12,
     rotate: 10,
+    opacityRange: [0.15, 0.28, 0.2, 0.25, 0.15] as const,
   },
   {
     Icon: Heart,
-    className: 'left-[6%] bottom-[24%] text-sun-lavender/40',
+    className: 'left-[6%] bottom-[24%] text-sun-lavender/22',
     delay: 2.2,
     size: 'h-14 w-14 md:h-20 md:w-20',
     floatY: 32,
     floatX: 10,
     rotate: 14,
+    opacityRange: [0.15, 0.28, 0.2, 0.25, 0.15] as const,
   },
   {
     Icon: Sparkles,
@@ -133,7 +135,7 @@ export function HeroBackground({ scrollYProgress }: HeroBackgroundProps) {
         />
       ))}
 
-      {icons.map(({ Icon, className, delay, size, floatY, floatX, rotate }) => (
+      {icons.map(({ Icon, className, delay, size, floatY, floatX, rotate, opacityRange }) => (
         <motion.div
           key={className}
           className={`absolute ${className}`}
@@ -142,7 +144,7 @@ export function HeroBackground({ scrollYProgress }: HeroBackgroundProps) {
             x: [0, floatX, 0, -floatX * 0.6, 0],
             rotate: [0, rotate, -rotate * 0.75, rotate * 0.5, 0],
             scale: [1, 1.12, 0.96, 1.08, 1],
-            opacity: [0.3, 0.5, 0.35, 0.45, 0.3],
+            opacity: opacityRange ?? [0.3, 0.5, 0.35, 0.45, 0.3],
           }}
           transition={{
             duration: 5 + delay * 0.35,
