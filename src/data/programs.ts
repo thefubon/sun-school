@@ -21,6 +21,7 @@ export interface Program {
   topics: { name: string; hours: number }[]
   methods: string[]
   image: string
+  heroImage: string
 }
 
 export const englishProgram: Program = nbspDeep({
@@ -84,6 +85,7 @@ export const englishProgram: Program = nbspDeep({
     'Ситуативные диалоги',
   ],
   image: '/assets/images/program.jpg',
+  heroImage: '/assets/images/program-hero.jpg',
 })
 
 export const programs = [englishProgram]

@@ -242,8 +242,8 @@ export function HomePage() {
               <LazyImage
                 src={programs[0].image}
                 alt={programs[0].title}
-                className="aspect-[3/4] w-full"
-                imageClassName="object-cover object-[center_20%] transition-transform duration-500 hover:scale-105"
+                className="aspect-square w-full"
+                imageClassName="object-cover object-center transition-transform duration-500 hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>

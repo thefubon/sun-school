@@ -89,7 +89,7 @@ export const pagesSeo = {
       'английский для дошкольников Москва',
       englishProgram.title,
     ],
-    image: englishProgram.image,
+    image: englishProgram.heroImage,
   },
   team: {
     title: formatPageTitle('Педагогический состав'),
@@ -186,7 +186,7 @@ export function buildCourseJsonLd() {
     },
     educationalLevel: englishProgram.level,
     timeRequired: englishProgram.duration,
-    image: absoluteUrl(englishProgram.image),
+    image: absoluteUrl(englishProgram.heroImage),
     url: absoluteUrl('/programs'),
     inLanguage: 'ru',
     audience: {

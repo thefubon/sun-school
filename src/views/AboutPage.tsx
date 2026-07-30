@@ -34,7 +34,7 @@ export function AboutPage() {
                 src="/assets/images/about.jpg"
                 alt="Педагог и ребёнок на занятии в Sun School"
                 className="aspect-square w-full"
-                imageClassName="object-cover object-bottom"
+                imageClassName="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>

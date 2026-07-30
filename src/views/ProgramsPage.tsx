@@ -43,7 +43,7 @@ export function ProgramsPage() {
             <div className="relative lg:col-span-2 lg:min-h-0">
               <div className="relative aspect-[4/3] min-h-[280px] overflow-hidden sm:aspect-[3/4] lg:absolute lg:inset-0 lg:aspect-auto lg:min-h-0">
                 <LazyImage
-                  src={program.image}
+                  src={program.heroImage}
                   alt={program.title}
                   className="absolute inset-0 size-full"
                   imageClassName="object-cover object-[center_20%]"
