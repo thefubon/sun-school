@@ -7,6 +7,7 @@ import {
   Phone,
   User,
 } from '@/components/ui/icons'
+import { LazyImage } from '@/components/ui/LazyImage'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
 import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'
 import { basicInfoItems, organization } from '@/data/organization'
@@ -29,10 +30,11 @@ export function AboutPage() {
         <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div className="overflow-hidden rounded-3xl shadow-xl">
-              <img
+              <LazyImage
                 src="/assets/images/about.jpg"
                 alt="Творческие занятия в Sun School"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/3] w-full"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
             <div>

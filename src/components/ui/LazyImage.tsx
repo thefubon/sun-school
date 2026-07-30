@@ -1,43 +1,34 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 
 type LazyImageProps = {
   src: string
   alt: string
   className?: string
+  imageClassName?: string
+  priority?: boolean
+  sizes?: string
 }
 
-export function LazyImage({ src, alt, className = '' }: LazyImageProps) {
-  const ref = useRef<HTMLImageElement>(null)
-  const [shouldLoad, setShouldLoad] = useState(false)
-
-  useEffect(() => {
-    const node = ref.current
-    if (!node) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '240px' },
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
+export function LazyImage({
+  src,
+  alt,
+  className = '',
+  imageClassName = 'object-cover',
+  priority = false,
+  sizes = '(max-width: 768px) 100vw, 50vw',
+}: LazyImageProps) {
   return (
-    <img
-      ref={ref}
-      src={shouldLoad ? src : undefined}
-      alt={alt}
-      className={className}
-      loading="lazy"
-      decoding="async"
-    />
+    <div className={`relative overflow-hidden ${className}`}>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority={priority}
+        sizes={sizes}
+        className={imageClassName}
+      />
+    </div>
   )
 }

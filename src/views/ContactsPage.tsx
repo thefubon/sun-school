@@ -5,6 +5,7 @@ import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle
 import { YandexMap } from '@/components/ui/YandexMap'
 import { organization } from '@/data/organization'
 import { getYandexMapAppUrl } from '@/lib/yandex-maps'
+import { LazyImage } from '@/components/ui/LazyImage'
 import { T } from '@/components/ui/T'
 
 const mapRouteUrl = getYandexMapAppUrl()
@@ -105,10 +106,11 @@ export function ContactsPage() {
 
           <FadeIn delay={0.18} className="flex flex-col gap-6 lg:col-span-2">
             <div className="overflow-hidden rounded-3xl shadow-md">
-              <img
+              <LazyImage
                 src="/assets/images/contacts.jpg"
                 alt="Дети на занятиях в Sun School"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/3] w-full"
+                sizes="(max-width: 1024px) 100vw, 40vw"
               />
             </div>
 

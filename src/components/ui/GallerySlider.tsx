@@ -37,7 +37,8 @@ export function GallerySlider() {
             <LazyImage
               src={slide.image}
               alt={slide.alt}
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/3] w-full"
+              sizes="380px"
             />
             <figcaption className="px-5 py-4">
               <p className="text-body font-bold text-sun-dark">{slide.title}</p>

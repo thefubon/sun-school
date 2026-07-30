@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import { MapPin, Navigation } from '@/components/ui/icons'
 import { organization } from '@/data/organization'
@@ -52,11 +53,13 @@ export function YandexMap({ className = '' }: { className?: string }) {
     <div className={`relative h-full w-full ${mapHeightClass} ${className}`}>
       <div className="absolute inset-0 overflow-hidden md:hidden">
         {!staticMapFailed ? (
-          <img
+          <Image
             src={staticMapUrl}
             alt={`Карта: ${organization.address}`}
-            className="h-full w-full object-cover"
-            loading="lazy"
+            fill
+            className="object-cover"
+            sizes="100vw"
+            unoptimized
             onError={() => setStaticMapFailed(true)}
           />
         ) : (

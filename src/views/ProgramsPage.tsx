@@ -6,6 +6,7 @@ import {
   Target,
   Users,
 } from '@/components/ui/icons'
+import { LazyImage } from '@/components/ui/LazyImage'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { englishProgram } from '@/data/programs'
@@ -38,12 +39,13 @@ export function ProgramsPage() {
 
       <AnimatedSection className="mx-auto max-w-7xl px-4 pb-20 md:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[2rem] border border-gray-100 bg-white shadow-xl">
-          <div className="grid lg:grid-cols-5">
-            <div className="relative lg:col-span-2">
-              <img
+          <div className="grid lg:grid-cols-5 lg:items-stretch">
+            <div className="relative aspect-[4/3] lg:col-span-2 lg:aspect-auto lg:min-h-[320px]">
+              <LazyImage
                 src={program.image}
                 alt={program.title}
-                className="h-full min-h-[280px] w-full object-cover"
+                className="absolute inset-0 size-full"
+                sizes="(max-width: 1024px) 100vw, 40vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-left text-white">

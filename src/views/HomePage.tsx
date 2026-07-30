@@ -117,12 +117,14 @@ export function HomePage() {
                 aria-hidden
                 className="absolute -inset-1.5 -rotate-1 rounded-[1.75rem] bg-sun-teal-light"
               />
-              <div className="hero-photo-frame relative aspect-[3/2] overflow-hidden bg-sun-teal-light/30">
-                <img
+              <div className="hero-photo-frame overflow-hidden bg-sun-teal-light/30">
+                <LazyImage
                   src="/assets/images/hero.jpg"
                   alt="Счастливые дети в Sun School"
-                  className="absolute inset-0 h-full w-full scale-[1.28] translate-y-10 object-cover object-[center_20%]"
-                  fetchPriority="high"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 576px"
+                  className="aspect-[3/2] w-full"
+                  imageClassName="object-cover object-[center_20%] scale-[1.28] translate-y-10"
                 />
               </div>
             </div>
@@ -180,7 +182,9 @@ export function HomePage() {
                     <LazyImage
                       src={feature.image}
                       alt={feature.imageAlt}
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="aspect-[16/10] w-full"
+                      imageClassName="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                     <div
                       className={`absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-2xl backdrop-blur-sm ${feature.color}`}
@@ -226,7 +230,9 @@ export function HomePage() {
               <LazyImage
                 src={programs[0].image}
                 alt={programs[0].title}
-                className="aspect-video w-full object-cover transition-transform duration-500 hover:scale-105"
+                className="aspect-video w-full"
+                imageClassName="object-cover transition-transform duration-500 hover:scale-105"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
             <div className="space-y-4">
@@ -270,7 +276,9 @@ export function HomePage() {
                   <LazyImage
                     src={member.image}
                     alt={member.name}
-                    className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="aspect-square w-full"
+                    imageClassName="object-cover transition-transform duration-500 group-hover:scale-110"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 240px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                 </div>
