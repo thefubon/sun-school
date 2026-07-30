@@ -1,7 +1,8 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Nunito } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { PwaRegister } from '@/components/PwaRegister'
 import { siteConfig } from '@/data/seo'
 import './globals.css'
 
@@ -36,10 +37,21 @@ export const metadata: Metadata = {
   twitter: {
     card: siteConfig.twitterCard,
   },
-  icons: {
-    icon: [{ url: '/favicon.png', type: 'image/png' }],
-    apple: [{ url: '/favicon.png', type: 'image/png' }],
+  applicationName: siteConfig.name,
+  appleWebApp: {
+    capable: true,
+    title: siteConfig.name,
+    statusBarStyle: 'default',
   },
+  icons: {
+    icon: [{ url: '/favicon.png', type: 'image/png', sizes: '128x128' }],
+    apple: [{ url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' }],
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#81b8b3',
+  colorScheme: 'light',
 }
 
 export default function RootLayout({
@@ -50,6 +62,7 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body className={`${nunito.className} antialiased`}>
+        <PwaRegister />
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="flex-1 overflow-x-hidden pt-14 xl:pt-0">{children}</main>
