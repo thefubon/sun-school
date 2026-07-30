@@ -50,9 +50,9 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body className={`${nunito.className} antialiased`}>
-        <div className="flex min-h-screen flex-col overflow-x-clip">
+        <div className="flex min-h-screen flex-col">
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 overflow-x-hidden pt-14 xl:pt-0">{children}</main>
           <Footer />
         </div>
       </body>
