@@ -1,0 +1,250 @@
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import {
+  BookOpen,
+  Heart,
+  Sparkles,
+  Sun,
+  Users,
+  GraduationCap,
+  ArrowRight,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { AnimatedSection, FadeIn, FloatingShape } from '../components/ui/AnimatedSection'
+import { HeroBackground } from '../components/ui/HeroBackground'
+import { Button } from '../components/ui/Button'
+import { SectionTitle } from '../components/ui/SectionTitle'
+import { programs } from '../data/programs'
+import { teamMembers } from '../data/team'
+import { organization } from '../data/organization'
+import { nbsp, nbspDeep } from '../utils/nbsp'
+import { T } from '../components/ui/T'
+
+const features = nbspDeep([
+  {
+    icon: Sun,
+    title: 'Тёплая атмосфера',
+    text: 'Создаём пространство, где каждый ребёнок чувствует себя уверенно и счастливо.',
+    color: 'bg-sun-orange-light text-sun-orange',
+  },
+  {
+    icon: BookOpen,
+    title: 'Развивающие программы',
+    text: 'Обучение через игру, творчество и живое общение — так знания запоминаются надолго.',
+    color: 'bg-sun-teal-light text-sun-teal',
+  },
+  {
+    icon: Heart,
+    title: 'Забота о каждом',
+    text: 'Индивидуальный подход и внимание к потребностям каждого малыша.',
+    color: 'bg-sun-lavender-light text-sun-lavender',
+  },
+  {
+    icon: Users,
+    title: 'Опытные педагоги',
+    text: 'Команда профессионалов с педагогическим и психологическим образованием.',
+    color: 'bg-sun-green-light text-sun-green',
+  },
+])
+
+export function HomePage() {
+  const heroRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+  const heroTextY = useTransform(scrollYProgress, [0, 1], [0, 40])
+  const heroImageY = useTransform(scrollYProgress, [0, 1], [0, -24])
+
+  return (
+    <>
+      <section ref={heroRef} className="relative overflow-hidden bg-white">
+        <HeroBackground scrollYProgress={scrollYProgress} />
+
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+          <motion.div
+            style={{ y: heroTextY }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-sun-orange-light px-4 py-2 fl-text-sm/base font-bold text-sun-orange">
+              <Sparkles className="h-4 w-4" />
+              <T>Детский образовательный центр</T>
+            </span>
+            <h1 className="text-balance text-display font-extrabold leading-tight text-sun-dark">
+              {nbsp('Солнце знаний для')}{' '}
+              <span className="bg-gradient-to-r from-sun-teal via-sun-orange to-sun-lavender bg-clip-text text-transparent">
+                {nbsp('вашего ребёнка')}
+              </span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lead leading-relaxed text-sun-muted">
+              <T>Sun School — это место, где обучение превращается в приключение. Мы помогаем детям раскрывать таланты, учиться с радостью и уверенно шагать в будущее.</T>
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Button to="/programs">Наши программы</Button>
+              <Button to="/contacts" variant="outline">
+                Связаться с нами
+              </Button>
+            </div>
+          </motion.div>
+
+          <motion.div
+            style={{ y: heroImageY }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="relative"
+          >
+            <div className="blob-shape relative overflow-hidden shadow-2xl shadow-sun-teal/20">
+              <img
+                src="/assets/images/hero.png"
+                alt="Счастливые дети в Sun School"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 3, repeat: Infinity }}
+              className="absolute -bottom-4 -left-4 rounded-2xl bg-white p-4 shadow-xl md:-left-8"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun-green-light">
+                  <GraduationCap className="h-6 w-6 text-sun-green" />
+                </div>
+                <div>
+                  <p className="fl-text-xl/2xl font-extrabold text-sun-dark">4–7</p>
+                  <p className="text-caption text-sun-muted"><T>лет — наш возраст</T></p>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      <AnimatedSection className="mx-auto max-w-7xl px-4 py-20 md:px-6 lg:px-8">
+        <SectionTitle
+          badge="Почему мы"
+          title="Sun School — это больше, чем занятия"
+          subtitle="Мы создаём среду, в которой ребёнок хочет учиться, играть и расти каждый день."
+        />
+        <div className="grid gap-6 sm:grid-cols-2">
+          {features.map((feature, i) => (
+            <FadeIn key={feature.title} delay={i * 0.1}>
+              <div className="group h-full rounded-3xl border border-gray-100 bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <div
+                  className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl ${feature.color}`}
+                >
+                  <feature.icon className="h-7 w-7" />
+                </div>
+                <h3 className="mb-2 text-h3 font-bold leading-snug text-sun-dark">
+                  {feature.title}
+                </h3>
+                <p className="text-body text-sun-muted">{feature.text}</p>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </AnimatedSection>
+
+      <section className="bg-sun-teal-light/40 py-20">
+        <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+          <SectionTitle
+            badge="Программы"
+            title={programs[0].title}
+            subtitle="Дополнительная общеразвивающая программа для малышей, которые только начинают знакомство с английским языком."
+            accent="orange"
+          />
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div className="overflow-hidden rounded-3xl shadow-xl">
+              <img
+                src={programs[0].image}
+                alt={programs[0].title}
+                className="aspect-video w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+            <div className="space-y-4">
+              <div className="flex flex-wrap gap-3">
+                {[programs[0].age, programs[0].duration, programs[0].schedule].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-white px-4 py-2 fl-text-sm/base font-bold text-sun-dark shadow-sm ring-1 ring-sun-teal/30"
+                    >
+                      {tag}
+                    </span>
+                  ),
+                )}
+              </div>
+              <p className="text-body leading-relaxed text-sun-dark/80">{programs[0].goal}</p>
+              <Link
+                to="/programs"
+                className="inline-flex items-center gap-2 font-bold text-sun-orange transition-colors hover:text-[#e88a3d]"
+              >
+                <T>Подробнее о программе</T>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </AnimatedSection>
+      </section>
+
+      <AnimatedSection className="mx-auto max-w-7xl px-4 py-20 md:px-6 lg:px-8">
+        <SectionTitle
+          badge="Команда"
+          title="Заботливые педагоги"
+          subtitle="Профессионалы, которые влюблены в своё дело и каждый день вдохновляют детей."
+          accent="lavender"
+        />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {teamMembers.map((member, i) => (
+            <FadeIn key={member.id} delay={i * 0.1}>
+              <div className="group overflow-hidden rounded-3xl bg-white shadow-sm transition-all hover:-translate-y-2 hover:shadow-xl">
+                <div className="relative overflow-hidden">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                </div>
+                <div className="p-5">
+                  <h3 className="font-bold text-sun-dark">{member.name}</h3>
+                  <p className="text-caption text-sun-muted">{member.role}</p>
+                </div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Button to="/team" variant="secondary">
+            Вся команда
+          </Button>
+        </div>
+      </AnimatedSection>
+
+      <section className="mx-4 mb-16 md:mx-6 lg:mx-8">
+        <AnimatedSection className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-sun-teal to-sun-lavender px-8 py-16 text-center text-white md:px-16">
+          <FloatingShape
+            color="bg-white/10"
+            className="right-10 top-10 h-32 w-32"
+          />
+          <h2 className="relative fl-text-2xl/4xl font-extrabold">
+            <T>Приходите познакомиться с Sun School!</T>
+          </h2>
+          <p className="relative mx-auto mt-4 max-w-xl text-white/90">
+            {organization.address} · {organization.phone}
+          </p>
+          <div className="relative mt-8">
+            <Button
+              to="/contacts"
+              className="!bg-white !text-sun-teal !shadow-none hover:!bg-sun-cream"
+            >
+              Записаться на консультацию
+            </Button>
+          </div>
+        </AnimatedSection>
+      </section>
+    </>
+  )
+}

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@plugin "fluid-tailwindcss" {
+  minviewport: 320;
+  maxviewport: 1440;
+  --text-body: 16px/18px;
+  --text-lead: 18px/22px;
+  --text-caption: 14px/16px;
+  --text-h2: 28px/44px;
+  --text-h3: 20px/28px;
+  --text-display: 36px/64px;
+}
+
+@theme {
+  --font-sans: "Nunito", system-ui, sans-serif;
+
+  --color-sun-teal: #81b8b3;
+  --color-sun-teal-dark: #3a7570;
+  --color-sun-teal-light: #e8f4f3;
+  --color-sun-orange: #f29d52;
+  --color-sun-orange-light: #fef3e8;
+  --color-sun-lavender: #a795b8;
+  --color-sun-lavender-light: #f0ebf5;
+  --color-sun-green: #c3d275;
+  --color-sun-green-light: #f4f8e8;
+  --color-sun-cream: #fffbf5;
+  --color-sun-dark: #2d3748;
+  --color-sun-muted: #475569;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-body text-sun-dark antialiased;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply leading-snug;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .blob-shape {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

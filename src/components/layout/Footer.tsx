@@ -1,0 +1,85 @@
+import { Link } from 'react-router-dom'
+import { MapPin, Phone, Clock } from 'lucide-react'
+import { organization } from '../../data/organization'
+import { Logo } from '../ui/Logo'
+import { nbspDeep } from '../../utils/nbsp'
+import { T } from '../ui/T'
+
+const footerLinks = nbspDeep([
+  { to: '/about', label: 'Основные сведения' },
+  { to: '/programs', label: 'Образовательные программы' },
+  { to: '/team', label: 'Педагогический состав' },
+  { to: '/contacts', label: 'Контакты' },
+])
+
+export function Footer() {
+  return (
+    <footer className="relative overflow-hidden bg-sun-dark text-white">
+      <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-sun-teal/10 blur-3xl" />
+      <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-sun-orange/10 blur-3xl" />
+
+      <div className="relative mx-auto max-w-7xl px-4 py-16 md:px-6 lg:px-8">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          <div className="lg:col-span-1">
+            <Logo variant="inverted" className="mb-4" />
+            <p className="text-body leading-relaxed text-gray-300">
+              <T>Sun School — место, где дети учатся с радостью, а родители доверяют профессионалам.</T>
+            </p>
+          </div>
+
+          <div>
+            <h3 className="mb-4 fl-text-base/lg font-bold text-sun-green">Навигация</h3>
+            <ul className="space-y-2">
+              {footerLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-body text-gray-300 transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-4 fl-text-base/lg font-bold text-sun-orange">Контакты</h3>
+            <ul className="space-y-3 text-body text-gray-300">
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun-teal" />
+                {organization.address}
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4 shrink-0 text-sun-teal" />
+                <a
+                  href={organization.phoneHref}
+                  className="transition-colors hover:text-white"
+                >
+                  {organization.phone}
+                </a>
+              </li>
+              <li className="flex items-start gap-2">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sun-teal" />
+                {organization.schedule.hours}
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-4 fl-text-base/lg font-bold text-sun-lavender">Реквизиты</h3>
+            <ul className="space-y-2 text-body text-gray-300">
+              <li>{organization.shortName}</li>
+              <li>ИНН: {organization.inn}</li>
+              <li>ОГРНИП: {organization.ogrnip}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 border-t border-white/10 pt-8 text-center text-caption text-gray-400">
+          © {new Date().getFullYear()} Sun School. {organization.fullName}
+        </div>
+      </div>
+    </footer>
+  )
+}

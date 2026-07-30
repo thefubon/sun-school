@@ -1,0 +1,94 @@
+import type { ReactNode } from 'react'
+import { nbsp } from '../../utils/nbsp'
+
+const colorMap = {
+  teal: 'text-sun-teal',
+  orange: 'text-sun-orange',
+  lavender: 'text-sun-lavender',
+  green: 'text-sun-green',
+}
+
+interface SectionTitleProps {
+  badge?: string
+  title: string
+  subtitle?: string
+  align?: 'left' | 'center'
+  accent?: keyof typeof colorMap
+}
+
+export function SectionTitle({
+  badge,
+  title,
+  subtitle,
+  align = 'center',
+  accent = 'teal',
+}: SectionTitleProps) {
+  const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left'
+
+  return (
+    <div className={`mb-12 max-w-3xl ${alignClass}`}>
+      {badge && (
+        <span
+          className={`mb-3 inline-block rounded-full px-4 py-1.5 fl-text-sm/base font-semibold ${colorMap[accent]}`}
+          style={{
+            backgroundColor:
+              accent === 'teal'
+                ? '#e8f4f3'
+                : accent === 'orange'
+                  ? '#fef3e8'
+                  : accent === 'lavender'
+                    ? '#f0ebf5'
+                    : '#f4f8e8',
+          }}
+        >
+          {nbsp(badge)}
+        </span>
+      )}
+      <h2 className="text-balance text-h2 font-extrabold leading-snug tracking-tight text-sun-dark">
+        {nbsp(title)}
+      </h2>
+      {subtitle && (
+        <p className="mt-4 text-lead leading-relaxed text-sun-muted">{nbsp(subtitle)}</p>
+      )}
+    </div>
+  )
+}
+
+export function InfoCard({
+  children,
+  className = '',
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div
+      className={`rounded-3xl border border-gray-100 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${className}`}
+    >
+      {children}
+    </div>
+  )
+}
+
+const bgColorMap = {
+  teal: 'bg-sun-teal-light text-sun-teal',
+  orange: 'bg-sun-orange-light text-sun-orange',
+  lavender: 'bg-sun-lavender-light text-sun-lavender',
+  green: 'bg-sun-green-light text-sun-green',
+}
+
+export function IconBubble({
+  color,
+  children,
+}: {
+  color: keyof typeof bgColorMap
+  children: ReactNode
+}) {
+  return (
+    <div
+      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${bgColorMap[color]}`}
+    >
+      {children}
+    </div>
+  )
+}
