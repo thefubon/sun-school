@@ -2,6 +2,7 @@
 
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
+  ArrowLeft01Icon,
   ArrowRight01Icon,
   BookBookmark01Icon,
   BookOpen01Icon,
@@ -49,6 +50,7 @@ export const Sparkles = createIcon(SparklesIcon)
 export const Users = createIcon(UserGroupIcon)
 export const GraduationCap = createIcon(GraduationCapIcon)
 export const ArrowRight = createIcon(ArrowRight01Icon)
+export const ArrowLeft = createIcon(ArrowLeft01Icon)
 export const MapPin = createIcon(Location01Icon)
 export const Phone = createIcon(CallIcon)
 export const Clock = createIcon(Clock01Icon)

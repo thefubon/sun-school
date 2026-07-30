@@ -30,8 +30,8 @@ export function AboutPage() {
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div className="overflow-hidden rounded-3xl shadow-xl">
               <img
-                src="/assets/images/about.png"
-                alt="Детский класс Sun School"
+                src="/assets/images/about.jpg"
+                alt="Творческие занятия в Sun School"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>

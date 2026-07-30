@@ -112,7 +112,7 @@ export const pagesSeo = {
       'запись в детский центр Москва',
       'Sun School телефон',
     ],
-    image: '/assets/images/contacts.png',
+    image: '/assets/images/contacts.jpg',
   },
 } satisfies Record<string, PageSeo>
 

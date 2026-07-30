@@ -21,13 +21,14 @@ import { teamMembers } from '@/data/team'
 import { organization } from '@/data/organization'
 import { nbsp, nbspDeep } from '@/utils/nbsp'
 import { LazyImage } from '@/components/ui/LazyImage'
+import { GallerySlider } from '@/components/ui/GallerySlider'
 import { T } from '@/components/ui/T'
 
 const features = nbspDeep([
   {
     icon: Sun,
     image: '/assets/images/features/feature-warm.jpg',
-    imageAlt: 'Светлый и уютный класс Sun School',
+    imageAlt: 'Занятие в кругу на ковре в Sun School',
     blobClass: 'blob-shape',
     title: 'Тёплая атмосфера',
     text: 'Создаём пространство, где каждый ребёнок чувствует себя уверенно и счастливо.',
@@ -36,7 +37,7 @@ const features = nbspDeep([
   {
     icon: BookOpen,
     image: '/assets/images/features/feature-programs.jpg',
-    imageAlt: 'Игровая зона для развивающих занятий',
+    imageAlt: 'Дети учатся за партами в Sun School',
     blobClass: 'blob-shape-alt',
     title: 'Развивающие программы',
     text: 'Обучение через игру, творчество и живое общение — так знания запоминаются надолго.',
@@ -45,7 +46,7 @@ const features = nbspDeep([
   {
     icon: Heart,
     image: '/assets/images/features/feature-care.jpg',
-    imageAlt: 'Забота о здоровье и комфорте каждого ребёнка',
+    imageAlt: 'Индивидуальная работа с ребёнком в Sun School',
     blobClass: 'blob-shape-soft',
     title: 'Забота о каждом',
     text: 'Индивидуальный подход и внимание к потребностям каждого малыша.',
@@ -54,7 +55,7 @@ const features = nbspDeep([
   {
     icon: Users,
     image: '/assets/images/features/feature-teachers.jpg',
-    imageAlt: 'Опытные воспитатели Sun School',
+    imageAlt: 'Команда педагогов Sun School',
     blobClass: 'blob-shape-wave',
     title: 'Опытные педагоги',
     text: 'Команда профессионалов с педагогическим и психологическим образованием.',
@@ -199,6 +200,18 @@ export function HomePage() {
           ))}
         </div>
       </AnimatedSection>
+
+      <section className="overflow-hidden bg-sun-cream/60 py-20">
+        <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+          <SectionTitle
+            badge="Занятия"
+            title="Как проходит день в Sun School"
+            subtitle="Творчество, движение, эксперименты и радостные праздники — каждый день приносит новые открытия."
+            accent="green"
+          />
+          <GallerySlider />
+        </AnimatedSection>
+      </section>
 
       <section className="bg-sun-teal-light/40 py-20">
         <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
