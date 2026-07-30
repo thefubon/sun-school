@@ -116,7 +116,7 @@ export function HomePage() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
-              className="absolute -bottom-4 -left-4 rounded-2xl bg-white p-4 shadow-xl md:-left-8"
+              className="absolute -bottom-4 left-0 rounded-2xl bg-white p-4 shadow-xl"
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun-green-light">
@@ -206,7 +206,7 @@ export function HomePage() {
           subtitle="Профессионалы, которые влюблены в своё дело и каждый день вдохновляют детей."
           accent="lavender"
         />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:gap-6">
           {teamMembers.map((member, i) => (
             <FadeIn key={member.id} delay={i * 0.1}>
               <div className="group overflow-hidden rounded-3xl bg-white shadow-sm transition-all hover:-translate-y-2 hover:shadow-xl">
@@ -218,9 +218,13 @@ export function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                 </div>
-                <div className="p-5">
-                  <h3 className="font-bold text-sun-dark">{member.name}</h3>
-                  <p className="text-caption text-sun-muted">{member.role}</p>
+                <div className="p-3 lg:p-5">
+                  <h3 className="text-sm font-bold leading-snug text-sun-dark lg:text-base">
+                    {member.name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-snug text-sun-muted lg:text-caption">
+                    {member.role}
+                  </p>
                 </div>
               </div>
             </FadeIn>
