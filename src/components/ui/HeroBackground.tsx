@@ -41,6 +41,9 @@ const dots = [
   { size: 10, color: 'bg-sun-green/50', left: '90%', top: '24%', duration: 9, delay: 1.3 },
 ]
 
+const defaultIconOpacity = [0.3, 0.5, 0.35, 0.45, 0.3]
+const softIconOpacity = [0.15, 0.28, 0.2, 0.25, 0.15]
+
 const icons = [
   {
     Icon: Sun,
@@ -59,7 +62,7 @@ const icons = [
     floatY: 24,
     floatX: -12,
     rotate: 10,
-    opacityRange: [0.15, 0.28, 0.2, 0.25, 0.15] as const,
+    opacityRange: softIconOpacity,
   },
   {
     Icon: Heart,
@@ -69,7 +72,7 @@ const icons = [
     floatY: 32,
     floatX: 10,
     rotate: 14,
-    opacityRange: [0.15, 0.28, 0.2, 0.25, 0.15] as const,
+    opacityRange: softIconOpacity,
   },
   {
     Icon: Sparkles,
@@ -144,7 +147,7 @@ export function HeroBackground({ scrollYProgress }: HeroBackgroundProps) {
             x: [0, floatX, 0, -floatX * 0.6, 0],
             rotate: [0, rotate, -rotate * 0.75, rotate * 0.5, 0],
             scale: [1, 1.12, 0.96, 1.08, 1],
-            opacity: opacityRange ?? [0.3, 0.5, 0.35, 0.45, 0.3],
+            opacity: opacityRange ?? defaultIconOpacity,
           }}
           transition={{
             duration: 5 + delay * 0.35,

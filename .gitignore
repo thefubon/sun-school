@@ -12,6 +12,7 @@ node_modules
 out
 dist
 dist-ssr
+*.tsbuildinfo
 *.local
 tmp/
 public/assets/videos/*.mp4

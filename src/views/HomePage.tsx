@@ -251,7 +251,7 @@ export function HomePage() {
         </div>
         <div className="mt-10 text-center">
           <Button href="/team" variant="secondary">
-            Вся команда
+            Подробнее о команде
           </Button>
         </div>
       </AnimatedSection>
