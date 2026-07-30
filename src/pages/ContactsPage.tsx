@@ -1,134 +1,138 @@
 import { MapPin, Phone, Clock, Mail, Navigation } from 'lucide-react'
 import { AnimatedSection, FadeIn } from '../components/ui/AnimatedSection'
 import { Button } from '../components/ui/Button'
-import { InfoCard, SectionTitle } from '../components/ui/SectionTitle'
+import { IconBubble, InfoCard, SectionTitle } from '../components/ui/SectionTitle'
 import { organization } from '../data/organization'
 import { T } from '../components/ui/T'
 
+const contactCards = [
+  {
+    icon: MapPin,
+    color: 'teal' as const,
+    title: 'Адрес',
+    content: (
+      <>
+        <p className="text-body leading-relaxed text-sun-muted">{organization.address}</p>
+        <a
+          href={`https://yandex.ru/maps/?text=${encodeURIComponent(organization.address)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex items-center gap-1.5 text-body font-semibold text-sun-teal-dark transition-colors hover:text-sun-dark hover:underline"
+        >
+          <Navigation className="h-4 w-4" />
+          <T>Построить маршрут</T>
+        </a>
+      </>
+    ),
+  },
+  {
+    icon: Phone,
+    color: 'orange' as const,
+    title: 'Телефон',
+    content: (
+      <>
+        <a
+          href={organization.phoneHref}
+          className="block fl-text-lg/xl font-extrabold text-sun-orange transition-colors hover:text-[#e88a3d]"
+        >
+          {organization.phone}
+        </a>
+        <p className="mt-2 text-body text-sun-muted">
+          <T>Звоните в рабочие часы центра</T>
+        </p>
+      </>
+    ),
+  },
+  {
+    icon: Clock,
+    color: 'green' as const,
+    title: 'График работы',
+    content: (
+      <>
+        <p className="text-lead font-semibold text-sun-dark">{organization.schedule.hours}</p>
+        <p className="mt-2 text-body leading-relaxed text-sun-muted">
+          {organization.schedule.mode}
+        </p>
+      </>
+    ),
+  },
+]
+
 export function ContactsPage() {
   return (
-    <>
-      <section className="bg-gradient-to-br from-sun-teal-light/50 via-white to-sun-orange-light/30 py-16 md:py-20">
-        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-          <AnimatedSection>
-            <SectionTitle
-              badge="Контакты"
-              title="Мы всегда рады встрече!"
-              subtitle="Приходите познакомиться с нашим центром, задайте вопросы или запишитесь на занятия."
-              accent="teal"
-            />
-          </AnimatedSection>
+    <section className="bg-gradient-to-br from-sun-teal-light/40 via-white to-sun-orange-light/25 pb-16 md:pb-20">
+      <div className="mx-auto max-w-7xl px-4 pt-12 md:px-6 md:pt-16 lg:px-8">
+        <AnimatedSection className="[&_.max-w-3xl]:mb-8">
+          <SectionTitle
+            badge="Контакты"
+            title="Мы всегда рады встрече!"
+            subtitle="Приходите познакомиться с нашим центром, задайте вопросы или запишитесь на занятия."
+            align="left"
+            accent="teal"
+          />
+        </AnimatedSection>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {contactCards.map((card, index) => (
+            <FadeIn key={card.title} delay={index * 0.08}>
+              <InfoCard className="h-full">
+                <div className="flex h-full flex-col gap-4">
+                  <IconBubble color={card.color}>
+                    <card.icon className="h-5 w-5" />
+                  </IconBubble>
+                  <div className="flex flex-1 flex-col">
+                    <h3 className="text-h3 font-bold text-sun-dark">{card.title}</h3>
+                    <div className="mt-2 flex-1">{card.content}</div>
+                  </div>
+                </div>
+              </InfoCard>
+            </FadeIn>
+          ))}
         </div>
-      </section>
 
-      <AnimatedSection className="mx-auto max-w-7xl px-4 pb-20 md:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="space-y-5">
-            <FadeIn>
-              <InfoCard>
-                <div className="flex gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sun-teal-light">
-                    <MapPin className="h-6 w-6 text-sun-teal" />
-                  </div>
-                  <div>
-                    <h3 className="text-h3 font-bold text-sun-dark">Адрес</h3>
-                    <p className="mt-1 text-body text-sun-muted">{organization.address}</p>
-                    <a
-                      href={`https://yandex.ru/maps/?text=${encodeURIComponent(organization.address)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-body font-semibold text-sun-teal-dark hover:text-sun-dark hover:underline"
-                    >
-                      <Navigation className="h-4 w-4" />
-                      <T>Построить маршрут</T>
-                    </a>
-                  </div>
-                </div>
-              </InfoCard>
-            </FadeIn>
-
-            <FadeIn delay={0.1}>
-              <InfoCard>
-                <div className="flex gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sun-orange-light">
-                    <Phone className="h-6 w-6 text-sun-orange" />
-                  </div>
-                  <div>
-                    <h3 className="text-h3 font-bold text-sun-dark">Телефон</h3>
-                    <a
-                      href={organization.phoneHref}
-                      className="mt-1 block fl-text-lg/xl font-extrabold text-sun-orange transition-colors hover:text-[#e88a3d]"
-                    >
-                      {organization.phone}
-                    </a>
-                    <p className="mt-1 text-body text-sun-muted">
-                      <T>Звоните в рабочие часы центра</T>
-                    </p>
-                  </div>
-                </div>
-              </InfoCard>
-            </FadeIn>
-
-            <FadeIn delay={0.2}>
-              <InfoCard>
-                <div className="flex gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sun-green-light">
-                    <Clock className="h-6 w-6 text-sun-green" />
-                  </div>
-                  <div>
-                    <h3 className="text-h3 font-bold text-sun-dark">График работы</h3>
-                    <p className="mt-1 text-lead font-semibold text-sun-dark">
-                      {organization.schedule.hours}
-                    </p>
-                    <p className="mt-2 text-body leading-relaxed text-sun-muted">
-                      {organization.schedule.mode}
-                    </p>
-                  </div>
-                </div>
-              </InfoCard>
-            </FadeIn>
-
-            <FadeIn delay={0.3}>
-              <div className="rounded-3xl bg-gradient-to-r from-sun-teal to-sun-lavender p-8 text-white">
-                <Mail className="mb-3 h-8 w-8 opacity-80" />
-                <h3 className="fl-text-xl/2xl font-bold">Хотите узнать больше?</h3>
-                <p className="mt-2 text-lead text-white/90">
-                  <T>Позвоните нам — мы расскажем о программах, расписании и ответим на все вопросы.</T>
-                </p>
-                <div className="mt-6">
-                  <Button
-                    href={organization.phoneHref}
-                    className="!bg-white !text-sun-teal !shadow-none hover:!bg-sun-cream"
-                  >
-                    Позвонить сейчас
-                  </Button>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-
-          <FadeIn delay={0.15}>
-            <div className="overflow-hidden rounded-3xl shadow-xl">
+        <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-5 lg:gap-8">
+          <FadeIn delay={0.1} className="lg:col-span-3">
+            <div className="h-full min-h-[320px] overflow-hidden rounded-3xl shadow-xl sm:min-h-[400px] lg:min-h-[480px]">
               <iframe
                 title="Карта Sun School"
                 src={`https://yandex.ru/map-widget/v1/?text=${encodeURIComponent(organization.address)}&z=16`}
-                className="h-[400px] w-full border-0 lg:h-full lg:min-h-[520px]"
+                className="h-full w-full min-h-[320px] border-0 sm:min-h-[400px] lg:min-h-[480px]"
                 allowFullScreen
               />
             </div>
           </FadeIn>
-        </div>
 
-        <FadeIn delay={0.2}>
-          <div className="mt-12 overflow-hidden rounded-3xl">
-            <img
-              src="/assets/images/contacts.png"
-              alt="Дети на занятиях"
-              className="aspect-[21/9] w-full object-cover"
-            />
-          </div>
-        </FadeIn>
-      </AnimatedSection>
-    </>
+          <FadeIn delay={0.18} className="flex flex-col gap-6 lg:col-span-2">
+            <div className="overflow-hidden rounded-3xl shadow-md">
+              <img
+                src="/assets/images/contacts.png"
+                alt="Дети на занятиях в Sun School"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+
+            <div className="flex flex-1 flex-col justify-between rounded-3xl bg-gradient-to-br from-sun-teal to-sun-lavender p-6 text-white md:p-8">
+              <div>
+                <Mail className="mb-3 h-7 w-7 opacity-80" />
+                <h3 className="fl-text-lg/xl font-bold">Хотите узнать больше?</h3>
+                <p className="mt-2 text-body leading-relaxed text-white/90">
+                  <T>
+                    Позвоните нам — расскажем о программах, расписании и ответим на все вопросы.
+                  </T>
+                </p>
+              </div>
+              <div className="mt-6">
+                <Button
+                  href={organization.phoneHref}
+                  className="w-full !bg-white !text-sun-teal !shadow-none hover:!bg-sun-cream sm:w-auto"
+                >
+                  Позвонить сейчас
+                </Button>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
   )
 }
