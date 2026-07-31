@@ -135,15 +135,20 @@ export function HomePage() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
-              className="absolute -bottom-4 left-0 rounded-2xl bg-white p-4 shadow-xl shadow-foreground/5"
+              className="absolute -bottom-7 right-3 rounded-2xl bg-white p-4 shadow-xl shadow-foreground/5 sm:-bottom-8 sm:right-5"
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun-green-light">
                   <GraduationCap className="h-6 w-6 text-sun-green" />
                 </div>
                 <div>
-                  <p className="text-stat font-extrabold text-sun-dark">4–7</p>
-                  <p className="text-caption text-sun-muted"><T>лет — наш возраст</T></p>
+                  <p className="text-stat font-extrabold leading-tight">
+                    <span className="text-sun-green">4–7</span>
+                    <span className="text-sun-dark"> лет</span>
+                  </p>
+                  <p className="text-body font-bold leading-snug text-sun-dark">
+                    <T>наш возраст</T>
+                  </p>
                 </div>
               </div>
             </motion.div>

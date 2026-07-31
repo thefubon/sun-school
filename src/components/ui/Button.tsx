@@ -95,7 +95,7 @@ export function Button({
   const palette = variants[variant]
   const borderClass = 'border' in palette ? palette.border : ''
   const sizing = sizeStyles[size]
-  const surfaceClass = `rounded-full shadow-xl shadow-foreground/5 ${sizing.surface} ${borderClass} ${className}`
+  const surfaceClass = `rounded-full ${sizing.surface} ${borderClass} ${className}`
   const wrapperClass = `${wrapperBase} ${sizing.wrapper}`
   const content = typeof children === 'string' ? nbsp(children) : children
 
