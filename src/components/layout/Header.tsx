@@ -3,9 +3,8 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, Phone, X } from '@/components/ui/icons'
+import { Menu, X } from '@/components/ui/icons'
 import { motion, AnimatePresence } from 'framer-motion'
-import { organization } from '@/data/organization'
 import { Logo } from '@/components/ui/Logo'
 import { nbspDeep } from '@/utils/nbsp'
 
@@ -74,34 +73,33 @@ export function Header() {
             })}
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-3 xl:flex">
-            <a
-              href={organization.phoneHref}
-              className="flex items-center gap-2 whitespace-nowrap fl-text-sm/base font-bold text-sun-teal-dark transition-colors hover:text-sun-dark"
-            >
-              <Phone className="h-4 w-4 shrink-0" />
-              {organization.phone}
-            </a>
+          <div className="hidden shrink-0 xl:flex">
             <Link
               href="/contacts"
-              className="whitespace-nowrap rounded-full bg-sun-orange px-4 py-2.5 fl-text-sm/base font-bold text-white shadow-md shadow-sun-orange/20 transition-all hover:-translate-y-0.5 hover:bg-[#e88a3d]"
+              className="whitespace-nowrap rounded-full bg-sun-orange px-4 py-2.5 fl-text-sm/base font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#e88a3d]"
             >
               Записаться
             </Link>
           </div>
 
-          <button
-            type="button"
-            className="flex shrink-0 items-center gap-1.5 rounded-xl px-2 py-2 text-sun-dark xl:hidden"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
-          >
-            {!open && (
-              <span className="fl-text-sm/base font-semibold">Меню</span>
-            )}
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="flex shrink-0 items-center gap-2 xl:hidden">
+            <Link
+              href="/contacts"
+              className="whitespace-nowrap rounded-full bg-sun-orange px-3 py-2 fl-text-sm/base font-bold text-white transition-colors hover:bg-[#e88a3d]"
+            >
+              Записаться
+            </Link>
+            <button
+              type="button"
+              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-sun-teal-light px-3 py-2 fl-text-sm/base font-bold text-sun-teal-dark transition-colors hover:bg-sun-teal hover:text-white"
+              onClick={() => setOpen(!open)}
+              aria-expanded={open}
+              aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+            >
+              Меню
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -154,20 +152,6 @@ export function Header() {
                     </Link>
                   )
                 })}
-                <a
-                  href={organization.phoneHref}
-                  className="mt-2 flex items-center gap-2 rounded-2xl bg-sun-teal-light px-4 py-3 font-bold text-sun-teal-dark"
-                >
-                  <Phone className="h-4 w-4 shrink-0" />
-                  {organization.phone}
-                </a>
-                <Link
-                  href="/contacts"
-                  onClick={() => setOpen(false)}
-                  className="mt-2 rounded-2xl bg-sun-orange px-4 py-3 text-center font-bold text-white"
-                >
-                  Записаться
-                </Link>
               </nav>
             </motion.div>
           </>

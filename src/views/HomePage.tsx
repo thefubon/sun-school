@@ -165,9 +165,11 @@ export function HomePage() {
             <p className="max-w-xl text-lead leading-relaxed text-sun-muted">
               <T>Sun School — это место, где обучение превращается в приключение. Мы помогаем детям раскрывать таланты, учиться с радостью и уверенно шагать в будущее.</T>
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/programs">Наши программы</Button>
-              <Button href="/contacts" variant="outline">
+            <div className="mt-8 flex flex-col gap-6 md:flex-row md:flex-wrap md:gap-4">
+              <Button href="/programs" className="w-full md:w-auto">
+                Наши программы
+              </Button>
+              <Button href="/contacts" variant="outline" className="w-full md:w-auto">
                 Связаться с нами
               </Button>
             </div>
