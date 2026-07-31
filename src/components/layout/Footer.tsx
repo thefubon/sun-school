@@ -76,8 +76,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-8 text-center text-caption text-gray-400">
-          © {new Date().getFullYear()} Sun School. <T>Все права защищены.</T>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-caption text-gray-400 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} Sun School. <T>Все права защищены.</T>
+          </p>
+          <p>
+            <T>Сделано в</T>{' '}
+            <a
+              href="https://fubon.ru"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold transition-colors hover:text-white"
+            >
+              FUBON
+            </a>
+          </p>
         </div>
       </div>
     </footer>
