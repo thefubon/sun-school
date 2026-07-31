@@ -28,7 +28,7 @@ export function MenuLink({
     return (
       <TransitionLink
         {...props}
-        className={`group relative inline-flex items-center rounded-2xl px-4 py-3 text-body font-semibold leading-none max-sm:text-caption ${
+        className={`group relative inline-flex items-center rounded-2xl px-4 py-3 text-body font-extrabold leading-snug tracking-tight max-sm:text-caption ${
           active ? 'bg-sun-teal-light text-sun-teal-dark' : 'text-sun-muted'
         } ${className}`}
         onMouseEnter={() => setHovered(true)}
@@ -40,7 +40,7 @@ export function MenuLink({
           text={label}
           isHovered={hovered}
           stagger={25}
-          className="font-semibold"
+          className="font-extrabold leading-snug tracking-tight"
           revealColor={active ? undefined : 'var(--color-sun-orange)'}
         />
       </TransitionLink>
@@ -50,7 +50,7 @@ export function MenuLink({
   return (
     <TransitionLink
       {...props}
-      className={`group relative inline-flex h-9 items-center justify-center rounded-[18px] px-4 text-body font-semibold leading-none ${
+      className={`group relative inline-flex h-9 items-center justify-center rounded-[18px] px-4 text-body font-extrabold leading-snug tracking-tight ${
         active ? 'bg-sun-teal-light text-sun-teal-dark' : 'text-sun-muted'
       } ${className}`}
       onMouseEnter={() => setHovered(true)}
@@ -61,7 +61,7 @@ export function MenuLink({
       <RollingText
         text={label}
         isHovered={hovered}
-        className="font-semibold"
+        className="font-extrabold leading-snug tracking-tight"
         revealColor={active ? undefined : 'var(--color-sun-orange)'}
       />
     </TransitionLink>

@@ -29,7 +29,7 @@ const sizeStyles = {
   },
   header: {
     wrapper: 'h-10 min-h-[40px]',
-    surface: 'px-4 text-caption font-bold',
+    surface: 'px-4 text-body font-extrabold leading-snug tracking-tight',
   },
   icon: {
     wrapper: 'h-14 min-h-[56px] min-w-[56px] w-14',

@@ -59,7 +59,7 @@ export function RollingText({
             style={{ height: lineHeightEm }}
           >
             <motion.span
-              className="inline-block whitespace-pre font-[inherit] leading-none [backface-visibility:hidden]"
+              className="inline-block whitespace-pre font-[inherit] leading-[inherit] tracking-[inherit] [backface-visibility:hidden]"
               style={{
                 textShadow: `0 ${lineHeightEm} 0 ${revealColor ?? 'currentColor'}`,
               }}
