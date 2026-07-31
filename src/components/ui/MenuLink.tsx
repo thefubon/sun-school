@@ -29,14 +29,19 @@ export function MenuLink({
       <TransitionLink
         {...props}
         className={`group relative inline-flex items-center rounded-2xl px-4 py-3 text-body font-semibold leading-none max-sm:text-caption ${
-          active ? 'bg-sun-teal-light text-sun-teal-dark' : 'text-sun-muted hover:bg-gray-100'
+          active ? 'bg-sun-teal-light text-sun-teal-dark' : 'text-sun-muted'
         } ${className}`}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
       >
-        <RollingText text={label} isHovered={hovered} stagger={25} />
+        <RollingText
+          text={label}
+          isHovered={hovered}
+          stagger={25}
+          revealColor={active ? undefined : 'var(--color-sun-orange)'}
+        />
       </TransitionLink>
     )
   }
@@ -44,15 +49,19 @@ export function MenuLink({
   return (
     <TransitionLink
       {...props}
-      className={`group relative inline-flex h-9 items-center justify-center rounded-[18px] px-4 text-body font-semibold leading-none transition-colors duration-200 ${
-        active ? 'bg-sun-teal-light text-sun-teal-dark' : 'text-sun-muted hover:bg-gray-100'
+      className={`group relative inline-flex h-9 items-center justify-center rounded-[18px] px-4 text-body font-semibold leading-none ${
+        active ? 'bg-sun-teal-light text-sun-teal-dark' : 'text-sun-muted'
       } ${className}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
     >
-      <RollingText text={label} isHovered={hovered} />
+      <RollingText
+        text={label}
+        isHovered={hovered}
+        revealColor={active ? undefined : 'var(--color-sun-orange)'}
+      />
     </TransitionLink>
   )
 }

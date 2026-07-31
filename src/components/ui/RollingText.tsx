@@ -13,6 +13,8 @@ interface RollingTextProps {
   isHovered?: boolean
   stagger?: number
   lineHeight?: number
+  /** Color of the duplicate line revealed on hover (text-shadow). Defaults to currentColor. */
+  revealColor?: string
 }
 
 export function RollingText({
@@ -21,6 +23,7 @@ export function RollingText({
   isHovered: isHoveredProp,
   stagger = DEFAULT_STAGGER,
   lineHeight = DEFAULT_LINE_HEIGHT,
+  revealColor,
 }: RollingTextProps) {
   const prefersReducedMotion = useReducedMotion()
   const [internalHovered, setInternalHovered] = useState(false)
@@ -57,7 +60,9 @@ export function RollingText({
           >
             <motion.span
               className="inline-block whitespace-pre leading-none [backface-visibility:hidden]"
-              style={{ textShadow: `0 ${lineHeightEm} 0 currentColor` }}
+              style={{
+                textShadow: `0 ${lineHeightEm} 0 ${revealColor ?? 'currentColor'}`,
+              }}
               initial={{ y: '0%' }}
               animate={{ y: isHovered ? yOffset : '0%' }}
               transition={{ ...DEFAULT_TRANSITION, delay }}
