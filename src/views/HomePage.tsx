@@ -320,7 +320,7 @@ export function HomePage() {
           <h2 className="relative text-title-lg font-extrabold">
             <T>Приходите познакомиться с Sun School!</T>
           </h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-white/90">
+          <p className="relative mx-auto mt-4 max-w-xl text-lead text-white/90">
             <span className="block md:inline">{organization.address}</span>
             <span className="mx-2 hidden md:inline" aria-hidden="true">
               ·
