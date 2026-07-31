@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/icons'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { AnimatedSection, FadeIn, FloatingShape } from '@/components/ui/AnimatedSection'
+import { HeroFloatingIcons } from '@/components/ui/HeroFloatingIcons'
 import { Button } from '@/components/ui/Button'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { programs } from '@/data/programs'
@@ -83,7 +84,9 @@ export function HomePage() {
 
   return (
     <>
-      <section ref={heroRef} className="relative bg-white">
+      <section ref={heroRef} className="relative overflow-hidden bg-white">
+        <HeroFloatingIcons scrollYProgress={scrollYProgress} reduceMotion={isMobile} />
+
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-x-8 gap-y-8 px-4 pt-8 pb-24 md:gap-x-12 md:gap-y-6 md:px-6 md:py-16 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-y-5 lg:px-8 lg:py-24">
           <motion.div
             style={{ y: heroTextY }}
