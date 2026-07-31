@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { motion, useReducedMotion } from 'framer-motion'
 
 type TransitionPhase = 'idle' | 'cover' | 'reveal'
@@ -26,6 +26,12 @@ const curtainColors = ['#e8f4f3', '#f4f8e8', '#fef3e8', '#f0ebf5', '#fffbf5'] as
 const CURTAIN_EASE = [1, 0, 0.56, 1] as [number, number, number, number]
 const PANEL_DURATION = 0.38
 const STEP_GAP_MS = 100
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  document.documentElement.scrollTop = 0
+  document.body.scrollTop = 0
+}
 
 function panelExpanded(step: number, index: number) {
   if (step >= 3) return true
@@ -93,6 +99,7 @@ function CurtainOverlay({
 
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter()
+  const pathname = usePathname()
   const prefersReducedMotion = useReducedMotion()
   const [phase, setPhase] = useState<TransitionPhase>('idle')
   const [step, setStep] = useState(0)
@@ -108,6 +115,19 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     return () => clearTimers()
   }, [clearTimers])
+
+  useEffect(() => {
+    scrollToTop()
+  }, [pathname])
+
+  useEffect(() => {
+    if (phase === 'idle') return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [phase])
 
   useEffect(() => {
     if (phase === 'idle') {
@@ -135,6 +155,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
     if (phase === 'cover') {
       after(() => {
+        scrollToTop()
         if (pendingHref.current) {
           router.push(pendingHref.current)
           pendingHref.current = null
@@ -156,6 +177,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       if (isAnimating.current) return
 
       if (prefersReducedMotion) {
+        scrollToTop()
         router.push(href)
         return
       }
