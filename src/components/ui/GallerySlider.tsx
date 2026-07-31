@@ -45,7 +45,7 @@ export function GallerySlider() {
                   sizes="380px"
                 />
               </div>
-              <figcaption className="px-5 py-4">
+              <figcaption className="px-5 py-4 text-center">
                 <p className="text-body font-bold text-sun-dark">{slide.title}</p>
               </figcaption>
             </figure>
