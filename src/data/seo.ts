@@ -138,7 +138,7 @@ export function buildOrganizationJsonLd() {
     legalName: siteConfig.legalName,
     description: siteConfig.description,
     url: absoluteUrl('/'),
-    logo: absoluteUrl('/assets/logo.png'),
+    logo: absoluteUrl('/assets/logo.svg'),
     image: absoluteUrl(siteConfig.ogImage),
     telephone: organization.phone,
     address: {
@@ -177,7 +177,7 @@ export function buildWebSiteJsonLd() {
       name: siteConfig.name,
       logo: {
         '@type': 'ImageObject',
-        url: absoluteUrl('/assets/logo.png'),
+        url: absoluteUrl('/assets/logo.svg'),
       },
     },
   }
