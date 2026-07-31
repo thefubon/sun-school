@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useTransform, type MotionValue } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { BookOpen, Heart, Sparkles, Sun } from '@/components/ui/icons'
 
 const defaultIconOpacity = [0.3, 0.5, 0.35, 0.45, 0.3]
@@ -9,61 +9,55 @@ const softIconOpacity = [0.15, 0.28, 0.2, 0.25, 0.15]
 const icons = [
   {
     Icon: Sun,
-    className: 'left-[8%] top-[24%] text-sun-orange/40',
+    className: 'left-0 top-0 text-sun-orange/40',
     delay: 0,
-    size: 'h-14 w-14 md:h-20 md:w-20',
-    floatY: 28,
-    floatX: 14,
+    size: 'h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20',
+    floatY: 20,
+    floatX: 6,
     rotate: 12,
   },
   {
     Icon: BookOpen,
-    className: 'right-[10%] top-[26%] text-sun-teal-dark/20',
+    className: 'right-0 top-2 text-sun-teal-dark/20 md:top-4',
     delay: 1.2,
-    size: 'h-12 w-12 md:h-[4.5rem] md:w-[4.5rem]',
-    floatY: 24,
-    floatX: -12,
+    size: 'h-10 w-10 md:h-14 md:w-14 lg:h-[4.5rem] lg:w-[4.5rem]',
+    floatY: 18,
+    floatX: -6,
     rotate: 10,
     opacityRange: softIconOpacity,
   },
   {
     Icon: Heart,
-    className: 'left-[6%] bottom-[24%] text-sun-lavender/22',
+    className: 'bottom-10 left-0 text-sun-lavender/22 md:bottom-14',
     delay: 2.2,
-    size: 'h-14 w-14 md:h-20 md:w-20',
-    floatY: 32,
-    floatX: 10,
+    size: 'h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20',
+    floatY: 22,
+    floatX: 6,
     rotate: 14,
     opacityRange: softIconOpacity,
   },
   {
     Icon: Sparkles,
-    className: 'right-[14%] bottom-[22%] text-sun-green/40',
+    className: 'right-0 bottom-16 text-sun-green/40 md:bottom-20',
     delay: 3,
-    size: 'h-12 w-12 md:h-[4.5rem] md:w-[4.5rem]',
-    floatY: 26,
-    floatX: -14,
+    size: 'h-10 w-10 md:h-14 md:w-14 lg:h-[4.5rem] lg:w-[4.5rem]',
+    floatY: 19,
+    floatX: -6,
     rotate: 16,
   },
 ]
 
 interface HeroFloatingIconsProps {
-  scrollYProgress: MotionValue<number>
   reduceMotion?: boolean
 }
 
-export function HeroFloatingIcons({
-  scrollYProgress,
-  reduceMotion = false,
-}: HeroFloatingIconsProps) {
-  const layerY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 80])
-  const layerOpacity = useTransform(scrollYProgress, [0, 0.8], [1, reduceMotion ? 1 : 0.35])
+export function HeroFloatingIcons({ reduceMotion = false }: HeroFloatingIconsProps) {
+  if (reduceMotion) return null
 
   return (
-    <motion.div
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+    <div
+      className="pointer-events-none absolute -inset-10 z-30 hidden md:block md:-inset-14 lg:-inset-20"
       aria-hidden
-      style={{ y: layerY, opacity: layerOpacity }}
     >
       {icons.map(({ Icon, className, delay, size, floatY, floatX, rotate, opacityRange }) => (
         <motion.div
@@ -86,6 +80,6 @@ export function HeroFloatingIcons({
           <Icon className={size} strokeWidth={1.85} />
         </motion.div>
       ))}
-    </motion.div>
+    </div>
   )
 }

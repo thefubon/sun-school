@@ -84,9 +84,7 @@ export function HomePage() {
 
   return (
     <>
-      <section ref={heroRef} className="relative overflow-hidden bg-white">
-        <HeroFloatingIcons scrollYProgress={scrollYProgress} reduceMotion={isMobile} />
-
+      <section ref={heroRef} className="relative bg-white">
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-x-8 gap-y-8 px-4 pt-8 pb-24 md:gap-x-12 md:gap-y-6 md:px-6 md:py-16 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-y-5 lg:px-8 lg:py-24">
           <motion.div
             style={{ y: heroTextY }}
@@ -114,7 +112,8 @@ export function HomePage() {
               <Sparkles className="h-4 w-4" />
               <T>Детский образовательный центр</T>
             </span>
-            <div className="relative">
+            <div className="relative overflow-visible">
+              <HeroFloatingIcons reduceMotion={isMobile} />
               <div
                 aria-hidden
                 className="absolute -inset-3 rotate-2 rounded-[1.75rem] bg-sun-orange-light"
