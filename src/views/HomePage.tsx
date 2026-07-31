@@ -125,6 +125,7 @@ export function HomePage() {
                   src="/assets/images/hero.jpg"
                   alt="Счастливые дети в Sun School"
                   fetchPriority="high"
+                  quality={95}
                   sizes="(max-width: 1024px) 100vw, 576px"
                   className="aspect-[3/2] w-full"
                   imageClassName="object-cover object-[center_20%] scale-[1.28] translate-y-10"

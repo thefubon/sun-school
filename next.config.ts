@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: process.env.NODE_ENV === 'development',
     minimumCacheTTL: 60,
+    // High quality defaults; first value is used when `quality` is omitted on <Image>.
+    qualities: [92, 95, 100],
+    // WebP only — less aggressive than AVIF at the same quality setting.
+    formats: ['image/webp'],
+    // Widths aligned with layout (max-w-7xl ≈ 1280px) and 2× retina, not 4K downscales.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1280, 1920],
+    imageSizes: [256, 384, 512, 640, 768, 960],
     localPatterns: [
       {
         pathname: '/assets/**',

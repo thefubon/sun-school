@@ -11,6 +11,8 @@ type LazyImageProps = {
   priority?: boolean
   fetchPriority?: 'high' | 'low' | 'auto'
   sizes?: string
+  /** 92 = near-lossless for photos; only downscale/format, minimal recompression. */
+  quality?: number
 }
 
 export function LazyImage({
@@ -21,6 +23,7 @@ export function LazyImage({
   priority = false,
   fetchPriority,
   sizes = '(max-width: 768px) 100vw, 50vw',
+  quality = 92,
 }: LazyImageProps) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
@@ -31,6 +34,7 @@ export function LazyImage({
         priority={priority}
         fetchPriority={fetchPriority}
         sizes={sizes}
+        quality={quality}
         className={imageClassName}
       />
     </div>

@@ -40,6 +40,7 @@ export function MenuLink({
           text={label}
           isHovered={hovered}
           stagger={25}
+          className="font-semibold"
           revealColor={active ? undefined : 'var(--color-sun-orange)'}
         />
       </TransitionLink>
@@ -60,6 +61,7 @@ export function MenuLink({
       <RollingText
         text={label}
         isHovered={hovered}
+        className="font-semibold"
         revealColor={active ? undefined : 'var(--color-sun-orange)'}
       />
     </TransitionLink>
