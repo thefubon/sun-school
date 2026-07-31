@@ -69,7 +69,7 @@ export function InfoCard({
 }) {
   return (
     <div
-      className={`rounded-3xl border border-gray-100 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${className}`}
+      className={`rounded-3xl border border-gray-100 bg-white p-7 shadow-xl shadow-foreground/5 transition-all duration-300 hover:-translate-y-1 ${className}`}
     >
       {children}
     </div>

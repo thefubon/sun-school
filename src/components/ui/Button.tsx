@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { TransitionLink } from '@/components/ui/TransitionLink'
 import type { ReactNode } from 'react'
 import { nbsp } from '@/utils/nbsp'
 
@@ -14,9 +14,9 @@ interface ButtonProps {
 
 const variants = {
   primary:
-    'bg-sun-orange text-white hover:bg-[#e88a3d] shadow-lg shadow-sun-orange/25',
+    'bg-sun-orange text-white hover:bg-[#e88a3d] shadow-xl shadow-foreground/5',
   secondary:
-    'bg-sun-teal text-white hover:bg-[#6fa8a3] shadow-lg shadow-sun-teal/25',
+    'bg-sun-teal text-white hover:bg-[#6fa8a3] shadow-xl shadow-foreground/5',
   outline:
     'border-2 border-sun-teal text-sun-teal hover:bg-sun-teal-light bg-white',
 }
@@ -46,9 +46,9 @@ export function Button({
     }
 
     return (
-      <Link href={href} className={classes} onClick={onClick}>
+      <TransitionLink href={href} className={classes} onClick={onClick}>
         {content}
-      </Link>
+      </TransitionLink>
     )
   }
 

@@ -38,7 +38,7 @@ export function ProgramsPage() {
       </section>
 
       <AnimatedSection className="mx-auto max-w-7xl px-4 pb-16 md:px-6 md:pb-20 lg:px-8">
-        <div className="overflow-hidden rounded-[2rem] border border-gray-100 bg-white shadow-xl">
+        <div className="overflow-hidden rounded-[2rem] border border-gray-100 bg-white shadow-xl shadow-foreground/5">
           <div className="grid lg:grid-cols-5 lg:items-stretch">
             <div className="relative lg:col-span-2 lg:min-h-0">
               <div className="relative aspect-[4/3] min-h-[280px] overflow-hidden sm:aspect-[3/4] lg:absolute lg:inset-0 lg:aspect-auto lg:min-h-0">
@@ -104,7 +104,7 @@ export function ProgramsPage() {
         <div className="mt-12 grid gap-8 lg:grid-cols-3">
           {taskBlocks.map((block, i) => (
             <FadeIn key={block.title} delay={i * 0.1}>
-              <div className="h-full rounded-3xl border border-gray-100 bg-white p-6 shadow-sm">
+              <div className="h-full rounded-3xl border border-gray-100 bg-white p-6 shadow-xl shadow-foreground/5">
                 <h3 className="mb-4 text-h3 font-bold text-sun-dark">{block.title}</h3>
                 <ul className="space-y-3">
                   {program.tasks[block.key].map((item) => (

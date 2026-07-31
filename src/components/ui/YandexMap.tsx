@@ -26,7 +26,7 @@ function MapOverlayLink({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="pointer-events-auto inline-flex max-w-full items-start gap-2 rounded-2xl bg-white px-4 py-3 text-left shadow-lg transition-colors hover:bg-sun-cream"
+        className="pointer-events-auto inline-flex max-w-full items-start gap-2 rounded-2xl bg-white px-4 py-3 text-left shadow-xl shadow-foreground/5 transition-colors hover:bg-sun-cream"
       >
         <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun-orange" />
         <span className="min-w-0">
@@ -87,7 +87,7 @@ export function YandexMap({ className = '' }: { className?: string }) {
         href={mapViewUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute right-4 top-4 z-10 hidden rounded-full bg-white px-3 py-1.5 text-xs font-bold text-sun-teal-dark shadow-md transition-colors hover:bg-sun-cream md:inline-flex"
+        className="absolute right-4 top-4 z-10 hidden rounded-full bg-white px-3 py-1.5 text-xs font-bold text-sun-teal-dark shadow-xl shadow-foreground/5 transition-colors hover:bg-sun-cream md:inline-flex"
       >
         Открыть карту
       </a>

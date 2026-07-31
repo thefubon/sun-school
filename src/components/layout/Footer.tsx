@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { TransitionLink } from '@/components/ui/TransitionLink'
 import { Clock, MapPin, Phone } from '@/components/ui/icons'
 import { organization } from '@/data/organization'
 import { Logo } from '@/components/ui/Logo'
@@ -32,12 +32,12 @@ export function Footer() {
             <ul className="space-y-2">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <TransitionLink
                     href={link.href}
                     className="text-body text-gray-300 transition-colors hover:text-white"
                   >
                     {link.label}
-                  </Link>
+                  </TransitionLink>
                 </li>
               ))}
             </ul>

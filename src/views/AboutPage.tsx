@@ -29,7 +29,7 @@ export function AboutPage() {
       <section className="bg-sun-orange-light/30 py-8 md:py-16 lg:py-20">
         <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-3xl shadow-xl">
+            <div className="overflow-hidden rounded-3xl shadow-xl shadow-foreground/5">
               <LazyImage
                 src="/assets/images/about.jpg"
                 alt="Педагог и ребёнок на занятии в Sun School"

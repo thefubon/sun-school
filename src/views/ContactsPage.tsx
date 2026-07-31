@@ -99,13 +99,13 @@ export function ContactsPage() {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-5 lg:items-stretch lg:gap-8">
           <FadeIn delay={0.1} className="flex lg:col-span-3">
-            <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-3xl shadow-xl sm:min-h-[400px]">
+            <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-3xl shadow-xl shadow-foreground/5 sm:min-h-[400px]">
               <YandexMap className="absolute inset-0" />
             </div>
           </FadeIn>
 
           <FadeIn delay={0.18} className="flex flex-col gap-6 lg:col-span-2">
-            <div className="overflow-hidden rounded-3xl shadow-md">
+            <div className="overflow-hidden rounded-3xl shadow-xl shadow-foreground/5">
               <LazyImage
                 src="/assets/images/contacts.jpg"
                 alt="Дети на занятиях в Sun School"

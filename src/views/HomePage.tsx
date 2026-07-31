@@ -11,7 +11,7 @@ import {
   Sun,
   Users,
 } from '@/components/ui/icons'
-import Link from 'next/link'
+import { TransitionLink } from '@/components/ui/TransitionLink'
 import { AnimatedSection, FadeIn, FloatingShape } from '@/components/ui/AnimatedSection'
 import { HeroBackground } from '@/components/ui/HeroBackground'
 import { Button } from '@/components/ui/Button'
@@ -141,7 +141,7 @@ export function HomePage() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
-              className="absolute -bottom-4 left-0 rounded-2xl bg-white p-4 shadow-xl"
+              className="absolute -bottom-4 left-0 rounded-2xl bg-white p-4 shadow-xl shadow-foreground/5"
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun-green-light">
@@ -240,7 +240,7 @@ export function HomePage() {
             accent="orange"
           />
           <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-3xl shadow-xl">
+            <div className="overflow-hidden rounded-3xl shadow-xl shadow-foreground/5">
               <LazyImage
                 src={programs[0].image}
                 alt={programs[0].title}
@@ -255,7 +255,7 @@ export function HomePage() {
                   (tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-white px-4 py-2 fl-text-sm/base font-bold text-sun-dark shadow-sm ring-1 ring-sun-teal/30"
+                      className="rounded-full bg-white px-4 py-2 fl-text-sm/base font-bold text-sun-dark shadow-xl shadow-foreground/5 ring-1 ring-sun-teal/30"
                     >
                       {tag}
                     </span>
@@ -263,13 +263,13 @@ export function HomePage() {
                 )}
               </div>
               <p className="text-body leading-relaxed text-sun-dark/80">{programs[0].goal}</p>
-              <Link
+              <TransitionLink
                 href="/programs"
                 className="inline-flex items-center gap-2 font-bold text-sun-orange transition-colors hover:text-[#e88a3d]"
               >
                 <T>Подробнее о программе</T>
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </TransitionLink>
             </div>
           </div>
         </AnimatedSection>
@@ -285,7 +285,7 @@ export function HomePage() {
         <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:gap-6">
           {teamMembers.map((member, i) => (
             <FadeIn key={member.id} delay={i * 0.1}>
-              <div className="group overflow-hidden rounded-3xl bg-white shadow-sm transition-all hover:-translate-y-2 hover:shadow-xl">
+              <div className="group overflow-hidden rounded-3xl bg-white shadow-xl shadow-foreground/5 transition-all hover:-translate-y-2">
                 <div className="relative overflow-hidden">
                   <LazyImage
                     src={member.image}

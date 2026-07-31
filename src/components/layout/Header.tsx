@@ -1,11 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from '@/components/ui/icons'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Logo } from '@/components/ui/Logo'
+import { TransitionLink } from '@/components/ui/TransitionLink'
 import { nbspDeep } from '@/utils/nbsp'
 
 const navLinks = nbspDeep([
@@ -47,18 +47,18 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[60] border-b border-gray-100 bg-white shadow-xl shadow-sun-teal/10 xl:relative xl:sticky xl:top-0 ${open ? 'max-xl:hidden' : ''}`}
+        className={`fixed inset-x-0 top-0 z-[60] border-b border-gray-100 bg-white shadow-xl shadow-foreground/5 xl:relative xl:sticky xl:top-0 ${open ? 'max-xl:hidden' : ''}`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 xl:px-8 xl:py-4">
-          <Link href="/" className="shrink-0">
+          <TransitionLink href="/" className="shrink-0">
             <Logo />
-          </Link>
+          </TransitionLink>
 
           <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
             {navLinks.map((link) => {
               const active = isActivePath(pathname, link.href)
               return (
-                <Link
+                <TransitionLink
                   key={link.href}
                   href={link.href}
                   className={`whitespace-nowrap rounded-full px-3 py-2 fl-text-sm/base font-semibold transition-colors ${
@@ -68,27 +68,27 @@ export function Header() {
                   }`}
                 >
                   {link.label}
-                </Link>
+                </TransitionLink>
               )
             })}
           </nav>
 
           <div className="hidden shrink-0 xl:flex">
-            <Link
+            <TransitionLink
               href="/contacts"
               className="whitespace-nowrap rounded-full bg-sun-orange px-4 py-2.5 fl-text-sm/base font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#e88a3d]"
             >
               Записаться
-            </Link>
+            </TransitionLink>
           </div>
 
           <div className="flex shrink-0 items-center gap-2 xl:hidden">
-            <Link
+            <TransitionLink
               href="/contacts"
               className="whitespace-nowrap rounded-full bg-sun-orange px-3 py-2 fl-text-sm/base font-bold text-white transition-colors hover:bg-[#e88a3d]"
             >
               Записаться
-            </Link>
+            </TransitionLink>
             <button
               type="button"
               className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-sun-teal-light px-3 py-2 fl-text-sm/base font-bold text-sun-teal-dark transition-colors hover:bg-sun-teal hover:text-white"
@@ -121,12 +121,12 @@ export function Header() {
               animate={{ y: 0 }}
               exit={{ y: '-100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-              className="fixed inset-x-0 top-0 z-50 overflow-hidden border-b border-gray-100 bg-white shadow-xl xl:hidden"
+              className="fixed inset-x-0 top-0 z-50 overflow-hidden border-b border-gray-100 bg-white shadow-xl shadow-foreground/5 xl:hidden"
             >
               <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-                <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
+                <TransitionLink href="/" className="shrink-0" onClick={() => setOpen(false)}>
                   <Logo />
-                </Link>
+                </TransitionLink>
                 <button
                   type="button"
                   className="shrink-0 rounded-xl p-2 text-sun-dark"
@@ -140,7 +140,7 @@ export function Header() {
                 {navLinks.map((link) => {
                   const active = isActivePath(pathname, link.href)
                   return (
-                    <Link
+                    <TransitionLink
                       key={link.href}
                       href={link.href}
                       onClick={() => setOpen(false)}
@@ -149,7 +149,7 @@ export function Header() {
                       }`}
                     >
                       {link.label}
-                    </Link>
+                    </TransitionLink>
                   )
                 })}
               </nav>

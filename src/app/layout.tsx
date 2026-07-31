@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Nunito } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { PageTransitionProvider } from '@/components/layout/PageTransitionProvider'
 import { YandexMetrica } from '@/components/analytics/YandexMetrica'
 import { PwaRegister } from '@/components/PwaRegister'
 import { getSiteUrl, siteConfig } from '@/data/seo'
@@ -77,11 +78,13 @@ export default function RootLayout({
       <body className={`${nunito.className} antialiased`}>
         <YandexMetrica />
         <PwaRegister />
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1 overflow-x-hidden pt-14 xl:pt-0">{children}</main>
-          <Footer />
-        </div>
+        <PageTransitionProvider>
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1 overflow-x-hidden pt-14 xl:pt-0">{children}</main>
+            <Footer />
+          </div>
+        </PageTransitionProvider>
       </body>
     </html>
   )
