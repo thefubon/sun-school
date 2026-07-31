@@ -14,8 +14,8 @@ export function Logo({ variant = 'default', className = '' }: LogoProps) {
       <Image
         src={assetUrl('/assets/logo-mobile.png')}
         alt="Sun School"
-        width={222}
-        height={65}
+        width={139}
+        height={38}
         priority
         className={`h-8 w-auto object-contain object-left md:hidden ${variantClass} ${className}`}
       />
