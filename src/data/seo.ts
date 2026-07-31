@@ -31,12 +31,22 @@ export const siteConfig = {
   },
 }
 
-const siteUrl =
-  (process.env.NEXT_PUBLIC_SITE_URL as string | undefined)?.replace(/\/$/, '') ??
-  'https://sunschool.pro'
+const defaultSiteUrl = 'https://sunschool.pro'
+
+function normalizeSiteUrl(url: string) {
+  return url.trim().replace(/\/$/, '')
+}
+
+const siteUrl = normalizeSiteUrl(
+  (process.env.NEXT_PUBLIC_SITE_URL as string | undefined) ?? defaultSiteUrl,
+)
 
 export function getSiteUrl() {
   return siteUrl
+}
+
+export function getSiteHost() {
+  return siteUrl.replace(/^https?:\/\//, '')
 }
 
 export function absoluteUrl(path: string) {

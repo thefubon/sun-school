@@ -3,7 +3,7 @@ import { Nunito } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { PwaRegister } from '@/components/PwaRegister'
-import { siteConfig } from '@/data/seo'
+import { getSiteUrl, siteConfig } from '@/data/seo'
 import './globals.css'
 
 const nunito = Nunito({
@@ -14,9 +14,7 @@ const nunito = Nunito({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? 'https://sunschool.pro',
-  ),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: siteConfig.defaultTitle,
     template: `%s | ${siteConfig.titleSuffix}`,
@@ -27,6 +25,17 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  alternates: {
+    types: {
+      'application/xml': [{ url: '/sitemap.xml', title: 'Sitemap' }],
+    },
   },
   openGraph: {
     siteName: siteConfig.name,

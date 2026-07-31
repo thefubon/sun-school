@@ -1,14 +1,25 @@
 import type { MetadataRoute } from 'next'
-import { getSiteUrl } from '@/data/seo'
+import { getSiteHost, getSiteUrl } from '@/data/seo'
 
 export default function robots(): MetadataRoute.Robots {
   const siteUrl = getSiteUrl()
 
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+      },
+      {
+        userAgent: 'Googlebot',
+        allow: '/',
+      },
+      {
+        userAgent: 'Yandex',
+        allow: '/',
+      },
+    ],
     sitemap: `${siteUrl}/sitemap.xml`,
+    host: getSiteHost(),
   }
 }
