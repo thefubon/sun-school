@@ -1,60 +1,155 @@
 'use client'
 
 import { TransitionLink } from '@/components/ui/TransitionLink'
+import { OriginButtonSurface } from '@/components/ui/OriginButtonSurface'
 import type { ReactNode } from 'react'
 import { nbsp } from '@/utils/nbsp'
 
 interface ButtonProps {
   children: ReactNode
   href?: string
-  variant?: 'primary' | 'secondary' | 'outline'
+  variant?: 'primary' | 'secondary' | 'outline' | 'white' | 'soft-teal' | 'soft-orange' | 'ghost'
+  size?: 'default' | 'compact' | 'header' | 'icon'
   className?: string
   onClick?: () => void
+  type?: 'button' | 'submit' | 'reset'
+  disabled?: boolean
+  'aria-label'?: string
+  'aria-expanded'?: boolean
 }
 
+const sizeStyles = {
+  default: {
+    wrapper: 'h-14 min-h-[56px]',
+    surface: 'px-7 text-button font-bold',
+  },
+  compact: {
+    wrapper: 'h-9 min-h-9',
+    surface: 'px-4 text-caption font-bold',
+  },
+  header: {
+    wrapper: 'h-10 min-h-[40px]',
+    surface: 'px-4 text-caption font-bold',
+  },
+  icon: {
+    wrapper: 'h-14 min-h-[56px] min-w-[56px] w-14',
+    surface: 'px-0',
+  },
+} as const
+
 const variants = {
-  primary:
-    'bg-sun-orange text-white hover:bg-[#e88a3d] shadow-xl shadow-foreground/5',
-  secondary:
-    'bg-sun-teal text-white hover:bg-[#6fa8a3] shadow-xl shadow-foreground/5',
-  outline:
-    'border-2 border-sun-teal text-sun-teal hover:bg-sun-teal-light bg-white',
-}
+  primary: {
+    rectangle: '#f29d52',
+    circle: '#e88a3d',
+    text: 'text-white',
+  },
+  secondary: {
+    rectangle: '#81b8b3',
+    circle: '#3a7570',
+    text: 'text-white',
+  },
+  outline: {
+    rectangle: '#ffffff',
+    circle: '#81b8b3',
+    text: 'text-sun-teal-dark transition-colors group-hover:text-white',
+    border: 'border-2 border-sun-teal',
+  },
+  white: {
+    rectangle: '#ffffff',
+    circle: '#81b8b3',
+    text: 'text-sun-teal-dark transition-colors group-hover:text-white',
+    border: 'border border-sun-teal/20',
+  },
+  'soft-teal': {
+    rectangle: '#e8f4f3',
+    circle: '#3a7570',
+    text: 'text-sun-teal-dark transition-colors group-hover:text-white',
+  },
+  'soft-orange': {
+    rectangle: '#fef3e8',
+    circle: '#e88a3d',
+    text: 'text-sun-dark transition-colors group-hover:text-white',
+  },
+  ghost: {
+    rectangle: '#ffffff',
+    circle: '#e8f4f3',
+    text: 'text-sun-dark',
+    border: 'border border-gray-200',
+  },
+} as const
+
+const wrapperBase = 'inline-flex shrink-0 rounded-full'
 
 export function Button({
   children,
   href,
   variant = 'primary',
+  size = 'default',
   className = '',
   onClick,
+  type = 'button',
+  disabled = false,
+  'aria-label': ariaLabel,
+  'aria-expanded': ariaExpanded,
 }: ButtonProps) {
-  const base =
-    'inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 fl-text-base/lg font-bold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0'
-
-  const classes = `${base} ${variants[variant]} ${className}`
+  const palette = variants[variant]
+  const borderClass = 'border' in palette ? palette.border : ''
+  const sizing = sizeStyles[size]
+  const surfaceClass = `rounded-full shadow-xl shadow-foreground/5 ${sizing.surface} ${borderClass} ${className}`
+  const wrapperClass = `${wrapperBase} ${sizing.wrapper}`
   const content = typeof children === 'string' ? nbsp(children) : children
+
+  const surface = (
+    <OriginButtonSurface
+      rectangleColor={palette.rectangle}
+      circleColor={palette.circle}
+      textClassName={palette.text}
+      className={surfaceClass}
+    >
+      {content}
+    </OriginButtonSurface>
+  )
 
   if (href) {
     const isExternal = href.startsWith('http') || href.startsWith('tel:') || href.startsWith('mailto:')
 
     if (isExternal) {
+      const openInNewTab = href.startsWith('http')
       return (
-        <a href={href} className={classes} onClick={onClick}>
-          {content}
+        <a
+          href={href}
+          className={wrapperClass}
+          onClick={onClick}
+          aria-label={ariaLabel}
+          {...(openInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          {surface}
         </a>
       )
     }
 
     return (
-      <TransitionLink href={href} className={classes} onClick={onClick}>
-        {content}
+      <TransitionLink
+        href={href}
+        className={wrapperClass}
+        onClick={onClick}
+        aria-label={ariaLabel}
+      >
+        {surface}
       </TransitionLink>
     )
   }
 
   return (
-    <button type="button" className={classes} onClick={onClick}>
-      {content}
+    <button
+      type={type}
+      className={`${wrapperClass} disabled:pointer-events-none disabled:opacity-50`}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+    >
+      {surface}
     </button>
   )
 }

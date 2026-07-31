@@ -57,9 +57,9 @@ export function TeamPage() {
                   </div>
 
                   <div
-                    className={`flex flex-col justify-center p-8 lg:col-span-3 lg:p-10 ${index % 2 === 1 ? 'lg:order-1' : ''}`}
+                    className={`flex flex-col justify-center px-6 pt-9 pb-7 sm:p-8 lg:col-span-3 lg:p-10 ${index % 2 === 1 ? 'lg:order-1' : ''}`}
                   >
-                    <h2 className="fl-text-xl/3xl font-extrabold text-sun-dark">
+                    <h2 className="text-title-xl font-extrabold text-sun-dark">
                       {member.name}
                     </h2>
 

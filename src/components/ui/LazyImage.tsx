@@ -9,6 +9,7 @@ type LazyImageProps = {
   className?: string
   imageClassName?: string
   priority?: boolean
+  fetchPriority?: 'high' | 'low' | 'auto'
   sizes?: string
 }
 
@@ -18,6 +19,7 @@ export function LazyImage({
   className = '',
   imageClassName = 'object-cover',
   priority = false,
+  fetchPriority,
   sizes = '(max-width: 768px) 100vw, 50vw',
 }: LazyImageProps) {
   return (
@@ -27,6 +29,7 @@ export function LazyImage({
         alt={alt}
         fill
         priority={priority}
+        fetchPriority={fetchPriority}
         sizes={sizes}
         className={imageClassName}
       />

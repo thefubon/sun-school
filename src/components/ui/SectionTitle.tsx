@@ -35,7 +35,7 @@ export function SectionTitle({
     <div className={`mb-6 ${widthClass} md:mb-10 lg:mb-12 ${alignClass}`}>
       {badge && (
         <span
-          className={`mb-3 inline-block rounded-full px-4 py-1.5 fl-text-sm/base font-semibold ${colorMap[accent]}`}
+          className={`mb-3 inline-block rounded-full px-4 py-1.5 text-caption sm:text-body font-semibold ${colorMap[accent]}`}
           style={{
             backgroundColor:
               accent === 'teal'

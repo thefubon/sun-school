@@ -9,6 +9,7 @@ import {
 import { LazyImage } from '@/components/ui/LazyImage'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { Button } from '@/components/ui/Button'
 import { englishProgram } from '@/data/programs'
 import { T } from '@/components/ui/T'
 import { nbspDeep } from '@/utils/nbsp'
@@ -54,12 +55,12 @@ export function ProgramsPage() {
                   <p className="text-body font-semibold uppercase tracking-wider text-white/80">
                     {program.subtitle}
                   </p>
-                  <h2 className="mt-2 fl-text-xl/3xl font-extrabold">{program.title}</h2>
+                  <h2 className="mt-3 text-title-xl font-extrabold sm:mt-2">{program.title}</h2>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-6 p-8 lg:col-span-3 lg:p-10">
+            <div className="space-y-6 px-6 pt-10 pb-8 sm:p-8 lg:col-span-3 lg:p-10">
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {[
                   { icon: Users, label: 'Возраст', value: program.age },
@@ -79,24 +80,23 @@ export function ProgramsPage() {
               </div>
 
               <div>
-                <h3 className="mb-2 text-h3 font-bold text-sun-dark">Направленность</h3>
+                <h3 className="mb-3 text-h3 font-bold text-sun-dark sm:mb-2">Направленность</h3>
                 <p className="text-body text-sun-muted">{program.direction}</p>
               </div>
 
               <div>
-                <h3 className="mb-2 text-h3 font-bold text-sun-dark">Цель программы</h3>
+                <h3 className="mb-3 text-h3 font-bold text-sun-dark sm:mb-2">Цель программы</h3>
                 <p className="text-body leading-relaxed text-sun-muted">{program.goal}</p>
               </div>
 
-              <a
+              <Button
                 href="/documents/program-english-beginners.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-sun-orange-light px-5 py-2.5 text-body font-bold text-sun-orange transition-colors hover:bg-sun-orange hover:text-white"
+                variant="soft-orange"
+                className="gap-2"
               >
                 <Download className="h-4 w-4" />
                 <T>Скачать программу (PDF)</T>
-              </a>
+              </Button>
             </div>
           </div>
         </div>

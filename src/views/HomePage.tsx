@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/icons'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { AnimatedSection, FadeIn, FloatingShape } from '@/components/ui/AnimatedSection'
-import { HeroBackground } from '@/components/ui/HeroBackground'
 import { Button } from '@/components/ui/Button'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { programs } from '@/data/programs'
@@ -84,10 +83,8 @@ export function HomePage() {
 
   return (
     <>
-      <section ref={heroRef} className="relative overflow-hidden bg-white">
-        <HeroBackground scrollYProgress={scrollYProgress} reduceMotion={isMobile} />
-
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-x-8 gap-y-5 px-4 pt-8 pb-24 md:gap-x-12 md:gap-y-6 md:px-6 md:py-16 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-y-5 lg:px-8 lg:py-24">
+      <section ref={heroRef} className="relative bg-white">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-x-8 gap-y-8 px-4 pt-8 pb-24 md:gap-x-12 md:gap-y-6 md:px-6 md:py-16 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-y-5 lg:px-8 lg:py-24">
           <motion.div
             style={{ y: heroTextY }}
             initial={{ opacity: 0, x: -30 }}
@@ -95,26 +92,22 @@ export function HomePage() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 lg:col-start-1 lg:row-start-1"
           >
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-sun-orange-light px-4 py-2 fl-text-sm/base font-bold text-sun-orange lg:hidden">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-sun-orange-light px-4 py-2 text-body font-bold text-sun-orange lg:hidden">
               <Sparkles className="h-4 w-4" />
               <T>Детский образовательный центр</T>
             </span>
-            <h1 className="text-balance text-display font-extrabold leading-[1.12] text-sun-dark">
-              {nbsp('Солнце знаний для')}{' '}
+            <h1 className="text-balance text-display font-extrabold leading-[1.12]">
               <span className="bg-gradient-to-r from-sun-teal via-sun-orange to-sun-lavender bg-clip-text text-transparent">
-                {nbsp('вашего ребёнка')}
+                {nbsp('Солнце знаний для вашего ребёнка')}
               </span>
             </h1>
           </motion.div>
 
           <motion.div
             style={{ y: heroImageY }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
             className="relative order-2 flex flex-col gap-4 pb-14 md:pb-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-10 lg:self-center"
           >
-            <span className="hidden items-center gap-2 self-start rounded-full bg-sun-orange-light px-4 py-2 fl-text-sm/base font-bold text-sun-orange lg:inline-flex">
+            <span className="hidden items-center gap-2 self-start rounded-full bg-sun-orange-light px-4 py-2 text-body font-bold text-sun-orange lg:inline-flex">
               <Sparkles className="h-4 w-4" />
               <T>Детский образовательный центр</T>
             </span>
@@ -131,7 +124,7 @@ export function HomePage() {
                 <LazyImage
                   src="/assets/images/hero.jpg"
                   alt="Счастливые дети в Sun School"
-                  priority
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 100vw, 576px"
                   className="aspect-[3/2] w-full"
                   imageClassName="object-cover object-[center_20%] scale-[1.28] translate-y-10"
@@ -148,7 +141,7 @@ export function HomePage() {
                   <GraduationCap className="h-6 w-6 text-sun-green" />
                 </div>
                 <div>
-                  <p className="fl-text-xl/2xl font-extrabold text-sun-dark">4–7</p>
+                  <p className="text-stat font-extrabold text-sun-dark">4–7</p>
                   <p className="text-caption text-sun-muted"><T>лет — наш возраст</T></p>
                 </div>
               </div>
@@ -205,8 +198,8 @@ export function HomePage() {
                     </div>
                   </div>
                 </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h3 className="mb-2 text-h3 font-bold leading-snug text-sun-dark">
+                <div className="flex flex-1 flex-col px-5 pt-8 pb-5 sm:p-6">
+                  <h3 className="mb-3 text-h3 font-bold leading-snug text-sun-dark sm:mb-2">
                     {feature.title}
                   </h3>
                   <p className="text-body text-sun-muted">{feature.text}</p>
@@ -239,7 +232,7 @@ export function HomePage() {
             subtitle="Дополнительная общеразвивающая программа для малышей, которые только начинают знакомство с английским языком."
             accent="orange"
           />
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="grid items-center gap-12 md:gap-10 lg:grid-cols-2">
             <div className="overflow-hidden rounded-3xl shadow-xl shadow-foreground/5">
               <LazyImage
                 src={programs[0].image}
@@ -255,7 +248,7 @@ export function HomePage() {
                   (tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-white px-4 py-2 fl-text-sm/base font-bold text-sun-dark shadow-xl shadow-foreground/5 ring-1 ring-sun-teal/30"
+                      className="rounded-full bg-white px-4 py-2 text-body font-bold text-sun-dark shadow-xl shadow-foreground/5 ring-1 ring-sun-teal/30"
                     >
                       {tag}
                     </span>
@@ -296,11 +289,11 @@ export function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                 </div>
-                <div className="p-3 lg:p-5">
+                <div className="px-3 pt-4 pb-4 sm:p-4 lg:p-5">
                   <h3 className="text-sm font-bold leading-snug text-sun-dark lg:text-base">
                     {member.name}
                   </h3>
-                  <p className="mt-1 text-xs leading-snug text-sun-muted lg:text-caption">
+                  <p className="mt-2 text-xs leading-snug text-sun-muted lg:mt-1 lg:text-body">
                     {member.role}
                   </p>
                 </div>
@@ -321,7 +314,7 @@ export function HomePage() {
             color="bg-white/10"
             className="right-10 top-10 h-32 w-32"
           />
-          <h2 className="relative fl-text-2xl/4xl font-extrabold">
+          <h2 className="relative text-title-lg font-extrabold">
             <T>Приходите познакомиться с Sun School!</T>
           </h2>
           <p className="relative mx-auto mt-4 max-w-xl text-white/90">
@@ -337,10 +330,7 @@ export function HomePage() {
             </a>
           </p>
           <div className="relative mt-8">
-            <Button
-              href="/contacts"
-              className="!bg-white !text-sun-teal !shadow-none hover:!bg-sun-cream"
-            >
+            <Button href="/contacts" variant="white">
               Записаться на консультацию
             </Button>
           </div>

@@ -18,7 +18,7 @@ export function Footer() {
       <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-sun-teal/10 blur-3xl" />
       <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-sun-orange/10 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16 lg:px-8">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <Logo variant="inverted" className="mb-4" />
@@ -28,7 +28,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 fl-text-base/lg font-bold text-sun-green">Навигация</h3>
+            <h3 className="mb-4 text-body font-bold text-sun-green">Навигация</h3>
             <ul className="space-y-2">
               {footerLinks.map((link) => (
                 <li key={link.href}>
@@ -44,7 +44,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 fl-text-base/lg font-bold text-sun-orange">Контакты</h3>
+            <h3 className="mb-4 text-body font-bold text-sun-orange">Контакты</h3>
             <ul className="space-y-3 text-body text-gray-300">
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun-teal" />
@@ -67,7 +67,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 fl-text-base/lg font-bold text-sun-lavender">Реквизиты</h3>
+            <h3 className="mb-4 text-body font-bold text-sun-lavender">Реквизиты</h3>
             <ul className="space-y-2 text-body text-gray-300">
               <li>{organization.shortName}</li>
               <li>ИНН: {organization.inn}</li>

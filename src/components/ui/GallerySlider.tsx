@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { ArrowLeft, ArrowRight } from '@/components/ui/icons'
+import { Button } from '@/components/ui/Button'
 import { gallerySlides } from '@/data/gallery'
 import { LazyImage } from '@/components/ui/LazyImage'
 
@@ -53,22 +54,22 @@ export function GallerySlider() {
       </div>
 
       <div className="mt-6 hidden justify-center gap-2 sm:flex">
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="icon"
           aria-label="Предыдущий слайд"
           onClick={() => scroll('left')}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-sun-dark transition-colors hover:border-sun-teal/30 hover:bg-sun-teal-light"
         >
           <ArrowLeft className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
           aria-label="Следующий слайд"
           onClick={() => scroll('right')}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-sun-dark transition-colors hover:border-sun-teal/30 hover:bg-sun-teal-light"
         >
           <ArrowRight className="h-5 w-5" />
-        </button>
+        </Button>
       </div>
     </div>
   )

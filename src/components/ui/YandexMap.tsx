@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { MapPin, Navigation } from '@/components/ui/icons'
 import { organization } from '@/data/organization'
+import { Button } from '@/components/ui/Button'
 import {
   getYandexMapAppUrl,
   getYandexMapViewUrl,
@@ -83,14 +84,13 @@ export function YandexMap({ className = '' }: { className?: string }) {
         <MapOverlayLink href={mapRouteUrl} label="Построить маршрут" />
       </div>
 
-      <a
+      <Button
         href={mapViewUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute right-4 top-4 z-10 hidden rounded-full bg-white px-3 py-1.5 text-xs font-bold text-sun-teal-dark shadow-xl shadow-foreground/5 transition-colors hover:bg-sun-cream md:inline-flex"
+        variant="white"
+        className="absolute right-4 top-4 z-10 hidden md:inline-flex"
       >
         Открыть карту
-      </a>
+      </Button>
     </div>
   )
 }

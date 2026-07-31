@@ -38,7 +38,7 @@ const contactCards = [
       <>
         <a
           href={organization.phoneHref}
-          className="block fl-text-lg/xl font-extrabold text-sun-orange transition-colors hover:text-[#e88a3d]"
+          className="block text-accent font-extrabold text-sun-orange transition-colors hover:text-[#e88a3d]"
         >
           {organization.phone}
         </a>
@@ -117,7 +117,7 @@ export function ContactsPage() {
             <div className="flex flex-1 flex-col justify-between rounded-3xl bg-gradient-to-br from-sun-teal to-sun-lavender p-6 text-white md:p-8">
               <div>
                 <Mail className="mb-3 h-7 w-7 opacity-80" />
-                <h3 className="fl-text-lg/xl font-bold">Хотите узнать больше?</h3>
+                <h3 className="text-accent font-bold">Хотите узнать больше?</h3>
                 <p className="mt-2 text-body leading-relaxed text-white/90">
                   <T>
                     Позвоните нам — расскажем о программах, расписании и ответим на все вопросы.
@@ -125,10 +125,7 @@ export function ContactsPage() {
                 </p>
               </div>
               <div className="mt-6">
-                <Button
-                  href={organization.phoneHref}
-                  className="w-full !bg-white !text-sun-teal !shadow-none hover:!bg-sun-cream sm:w-auto"
-                >
+                <Button href={organization.phoneHref} variant="white" className="w-full sm:w-auto">
                   Позвонить сейчас
                 </Button>
               </div>

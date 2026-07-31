@@ -28,7 +28,7 @@ export function AboutPage() {
     <>
       <section className="bg-sun-orange-light/30 py-8 md:py-16 lg:py-20">
         <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="grid items-center gap-12 md:gap-10 lg:grid-cols-2">
             <div className="overflow-hidden rounded-3xl shadow-xl shadow-foreground/5">
               <LazyImage
                 src="/assets/images/about.jpg"
@@ -40,10 +40,10 @@ export function AboutPage() {
             </div>
             <div>
               <h1 className="text-h2 font-extrabold text-sun-dark">Наша миссия</h1>
-              <p className="mt-4 text-lead leading-relaxed text-sun-muted">
+              <p className="mt-5 text-body leading-relaxed text-sun-muted md:mt-4">
                 <T>Sun School — это пространство, где каждый ребёнок раскрывает свой потенциал в атмосфере тепла, заботы и профессиональной поддержки. Мы верим, что обучение должно приносить радость, а знания — закладываться через игру, общение и живой интерес.</T>
               </p>
-              <p className="mt-4 text-lead leading-relaxed text-sun-muted">
+              <p className="mt-4 text-body leading-relaxed text-sun-muted">
                 <T>Наш центр работает в формате 5-дневной недели и предлагает дополнительные образовательные программы для детей дошкольного возраста.</T>
               </p>
             </div>
