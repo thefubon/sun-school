@@ -142,11 +142,8 @@ export function HomePage() {
                   <GraduationCap className="h-6 w-6 text-sun-green" />
                 </div>
                 <div>
-                  <p className="text-stat font-extrabold leading-tight">
-                    <span className="text-sun-green">4–7</span>
-                    <span className="text-sun-dark"> лет</span>
-                  </p>
-                  <p className="text-body font-bold leading-snug text-sun-dark">
+                  <p className="text-stat font-extrabold leading-tight text-sun-green">4–7 лет</p>
+                  <p className="text-body font-bold leading-snug text-sun-green">
                     <T>наш возраст</T>
                   </p>
                 </div>
