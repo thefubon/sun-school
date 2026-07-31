@@ -97,7 +97,7 @@ export function HomePage() {
               <T>Детский образовательный центр</T>
             </span>
             <h1 className="text-balance text-display font-extrabold leading-[1.12]">
-              <span className="bg-gradient-to-r from-sun-teal via-sun-orange to-sun-lavender bg-clip-text text-transparent">
+              <span className="hero-title-gradient">
                 {nbsp('Солнце знаний для вашего ребёнка')}
               </span>
             </h1>

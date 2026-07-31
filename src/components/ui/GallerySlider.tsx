@@ -35,7 +35,7 @@ export function GallerySlider() {
             data-slide
             className="w-[min(85vw,420px)] shrink-0 snap-start p-2 sm:w-[380px]"
           >
-            <figure className="rounded-3xl bg-white shadow-xl shadow-foreground/5 ring-1 ring-foreground/5">
+            <figure className="rounded-3xl bg-white shadow-xl shadow-foreground/5">
               <div className="overflow-hidden rounded-t-3xl">
                 <LazyImage
                   src={slide.image}
