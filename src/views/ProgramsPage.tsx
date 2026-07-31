@@ -91,10 +91,10 @@ export function ProgramsPage() {
 
               <Button
                 href="/documents/program-english-beginners.pdf"
-                variant="soft-orange"
+                variant="primary"
                 className="gap-2"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-5 w-5 shrink-0" strokeWidth={2.25} />
                 <T>Скачать программу (PDF)</T>
               </Button>
             </div>
