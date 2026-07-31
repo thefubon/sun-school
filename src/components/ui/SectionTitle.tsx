@@ -15,6 +15,7 @@ interface SectionTitleProps {
   align?: 'left' | 'center'
   accent?: keyof typeof colorMap
   headingLevel?: 'h1' | 'h2'
+  fullWidth?: boolean
 }
 
 export function SectionTitle({
@@ -24,12 +25,14 @@ export function SectionTitle({
   align = 'center',
   accent = 'teal',
   headingLevel = 'h2',
+  fullWidth = false,
 }: SectionTitleProps) {
   const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left'
+  const widthClass = fullWidth ? 'max-w-none' : 'max-w-3xl'
   const Heading = headingLevel
 
   return (
-    <div className={`mb-6 max-w-3xl md:mb-10 lg:mb-12 ${alignClass}`}>
+    <div className={`mb-6 ${widthClass} md:mb-10 lg:mb-12 ${alignClass}`}>
       {badge && (
         <span
           className={`mb-3 inline-block rounded-full px-4 py-1.5 fl-text-sm/base font-semibold ${colorMap[accent]}`}

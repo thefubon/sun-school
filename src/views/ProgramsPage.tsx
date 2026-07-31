@@ -84,13 +84,6 @@ export function ProgramsPage() {
               </div>
 
               <div>
-                <h3 className="mb-2 text-h3 font-bold text-sun-dark">Расписание</h3>
-                <p className="text-body text-sun-muted">
-                  {program.schedule}. {program.groupSize}.
-                </p>
-              </div>
-
-              <div>
                 <h3 className="mb-2 text-h3 font-bold text-sun-dark">Цель программы</h3>
                 <p className="text-body leading-relaxed text-sun-muted">{program.goal}</p>
               </div>

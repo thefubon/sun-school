@@ -9,8 +9,6 @@ export interface Program {
   age: string
   duration: string
   hours: string
-  schedule: string
-  groupSize: string
   goal: string
   tasks: {
     learning: string[]
@@ -33,8 +31,6 @@ export const englishProgram: Program = nbspDeep({
   age: '4–7 лет',
   duration: '1 год',
   hours: '72 часа в год',
-  schedule: '2 раза в неделю по 45 минут',
-  groupSize: 'До 10 человек',
   goal: 'Обучение элементарным навыкам общения на английском языке в рамках 200 английских лексических единиц, расширение английского словарного запаса.',
   tasks: {
     learning: [

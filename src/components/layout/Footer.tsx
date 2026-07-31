@@ -6,7 +6,7 @@ import { nbspDeep } from '@/utils/nbsp'
 import { T } from '@/components/ui/T'
 
 const footerLinks = nbspDeep([
-  { href: '/about', label: 'Основные сведения' },
+  { href: '/about', label: 'Сведения об организации' },
   { href: '/programs', label: 'Образовательные программы' },
   { href: '/team', label: 'Педагогический состав' },
   { href: '/contacts', label: 'Контакты' },
@@ -77,7 +77,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-8 text-center text-caption text-gray-400">
-          © {new Date().getFullYear()} Sun School. {organization.fullName}
+          © {new Date().getFullYear()} Sun School. <T>Все права защищены.</T>
         </div>
       </div>
     </footer>

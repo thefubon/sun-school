@@ -55,12 +55,13 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <AnimatedSection>
             <SectionTitle
-              badge="О нас"
-              title="Основные сведения"
+              badge="Сведения об организации"
+              title="Сведения об организации, осуществляющей образовательную деятельность"
               subtitle="Информация об образовательной организации в соответствии с требованиями законодательства РФ."
               align="left"
               accent="lavender"
               headingLevel="h2"
+              fullWidth
             />
             <div className="rounded-3xl border border-sun-lavender/20 bg-white/80 p-6 backdrop-blur-sm md:p-8">
               <p className="text-lead font-semibold text-sun-dark">

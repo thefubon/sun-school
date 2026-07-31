@@ -17,7 +17,7 @@ export default function Page() {
           buildOrganizationJsonLd(),
           buildBreadcrumbJsonLd([
             { name: 'Главная', path: '/' },
-            { name: 'Основные сведения', path: '/about' },
+            { name: 'Сведения об организации', path: '/about' },
           ]),
         ]}
       />

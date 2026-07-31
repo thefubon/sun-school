@@ -11,7 +11,7 @@ import { nbspDeep } from '@/utils/nbsp'
 
 const navLinks = nbspDeep([
   { href: '/', label: 'Главная' },
-  { href: '/about', label: 'О нас' },
+  { href: '/about', label: 'Сведения об организации' },
   { href: '/programs', label: 'Программы' },
   { href: '/team', label: 'Педагоги' },
   { href: '/contacts', label: 'Контакты' },

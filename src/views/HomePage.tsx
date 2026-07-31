@@ -249,7 +249,7 @@ export function HomePage() {
             </div>
             <div className="space-y-4">
               <div className="flex flex-wrap gap-3">
-                {[programs[0].age, programs[0].duration, programs[0].schedule].map(
+                {[programs[0].age, programs[0].duration, programs[0].hours].map(
                   (tag) => (
                     <span
                       key={tag}
