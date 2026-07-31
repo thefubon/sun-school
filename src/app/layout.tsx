@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Nunito } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { YandexMetrica } from '@/components/analytics/YandexMetrica'
 import { PwaRegister } from '@/components/PwaRegister'
 import { getSiteUrl, siteConfig } from '@/data/seo'
 import './globals.css'
@@ -74,6 +75,7 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body className={`${nunito.className} antialiased`}>
+        <YandexMetrica />
         <PwaRegister />
         <div className="flex min-h-screen flex-col">
           <Header />
