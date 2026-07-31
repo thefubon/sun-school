@@ -55,7 +55,7 @@ export function absoluteUrl(path: string) {
   return `${base}${assetUrl(normalized)}`
 }
 
-export function formatPageTitle(title: string) {
+export function pageTitleWithSuffix(title: string) {
   return `${title} | ${siteConfig.titleSuffix}`
 }
 
@@ -77,7 +77,7 @@ export const pagesSeo = {
     image: siteConfig.ogImage,
   },
   about: {
-    title: formatPageTitle('Сведения об организации, осуществляющей образовательную деятельность'),
+    title: 'Сведения об организации, осуществляющей образовательную деятельность',
     description:
       'Сведения об организации, осуществляющей образовательную деятельность Sun School: адрес на Филёвской в Москве, режим работы, реквизиты, учредитель и контакты.',
     path: '/about',
@@ -89,7 +89,7 @@ export const pagesSeo = {
     ],
   },
   programs: {
-    title: formatPageTitle('Образовательные программы'),
+    title: 'Образовательные программы',
     description: `${englishProgram.title} — дополнительная программа для детей ${englishProgram.age}. ${englishProgram.duration}, ${englishProgram.hours}. Sun School, Москва.`,
     path: '/programs',
     keywords: [
@@ -102,7 +102,7 @@ export const pagesSeo = {
     image: englishProgram.heroImage,
   },
   team: {
-    title: formatPageTitle('Педагогический состав'),
+    title: 'Педагогический состав',
     description:
       'Педагогический состав Sun School: опытные воспитатели, педагоги и психологи с профильным образованием. Заботливый подход к каждому ребёнку.',
     path: '/team',
@@ -115,7 +115,7 @@ export const pagesSeo = {
     image: '/assets/images/team-aliya.png',
   },
   contacts: {
-    title: formatPageTitle('Контакты'),
+    title: 'Контакты',
     description: `Контакты Sun School: ${organization.address}. Телефон ${organization.phone}. ${organization.schedule.hours}. Запишитесь на консультацию.`,
     path: '/contacts',
     keywords: [

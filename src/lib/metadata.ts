@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
-import { siteConfig, type PageSeo } from '@/data/seo'
+import { pageTitleWithSuffix, siteConfig, type PageSeo } from '@/data/seo'
 
 export function createMetadata(page: PageSeo): Metadata {
   const image = page.image ?? siteConfig.ogImage
+  const fullTitle = page.path === '/' ? page.title : pageTitleWithSuffix(page.title)
 
   return {
-    title: page.title,
+    title: page.path === '/' ? { absolute: page.title } : page.title,
     description: page.description,
     keywords: page.keywords ?? siteConfig.keywords,
     robots: {
@@ -22,7 +23,7 @@ export function createMetadata(page: PageSeo): Metadata {
       canonical: page.path,
     },
     openGraph: {
-      title: page.title,
+      title: fullTitle,
       description: page.description,
       url: page.path,
       siteName: siteConfig.name,
@@ -31,13 +32,13 @@ export function createMetadata(page: PageSeo): Metadata {
       images: [
         {
           url: image,
-          alt: page.title,
+          alt: fullTitle,
         },
       ],
     },
     twitter: {
       card: siteConfig.twitterCard,
-      title: page.title,
+      title: fullTitle,
       description: page.description,
       images: [image],
     },
