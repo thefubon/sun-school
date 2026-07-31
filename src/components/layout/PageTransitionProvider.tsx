@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { motion, useReducedMotion } from 'framer-motion'
 
 type TransitionPhase = 'idle' | 'cover' | 'reveal'
@@ -24,7 +24,7 @@ const PageTransitionContext = createContext<PageTransitionContextValue | null>(n
 const curtainColors = ['#e8f4f3', '#f4f8e8', '#fef3e8', '#f0ebf5', '#fffbf5'] as const
 
 const CURTAIN_EASE = [1, 0, 0.56, 1] as [number, number, number, number]
-const PANEL_DURATION = 0.38
+const PANEL_DURATION = 0.44
 const STEP_GAP_MS = 100
 
 function scrollToTop() {
@@ -99,7 +99,6 @@ function CurtainOverlay({
 
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter()
-  const pathname = usePathname()
   const prefersReducedMotion = useReducedMotion()
   const [phase, setPhase] = useState<TransitionPhase>('idle')
   const [step, setStep] = useState(0)
@@ -115,10 +114,6 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     return () => clearTimers()
   }, [clearTimers])
-
-  useEffect(() => {
-    scrollToTop()
-  }, [pathname])
 
   useEffect(() => {
     if (phase === 'idle') return
