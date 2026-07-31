@@ -53,12 +53,7 @@ const contactCards = [
     color: 'green' as const,
     title: 'График работы',
     content: (
-      <>
-        <p className="text-lead font-semibold text-sun-dark">{organization.schedule.hours}</p>
-        <p className="mt-2 text-body leading-relaxed text-sun-muted">
-          {organization.schedule.mode}
-        </p>
-      </>
+      <p className="text-lead font-semibold text-sun-dark">{organization.schedule.hours}</p>
     ),
   },
 ]
