@@ -56,6 +56,9 @@ export const metadata: Metadata = {
     icon: [{ url: '/favicon.png', type: 'image/png', sizes: '128x128' }],
     apple: [{ url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' }],
   },
+  verification: {
+    yandex: 'c1dd2bbbe5f43c03',
+  },
 }
 
 export const viewport: Viewport = {
