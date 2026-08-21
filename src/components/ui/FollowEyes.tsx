@@ -3,8 +3,26 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { motion, useReducedMotion, useSpring } from 'framer-motion'
 
+const eyeSizes = {
+  sm: {
+    wrap: 'gap-1',
+    eye: 'h-3 w-3',
+    pupil: 'h-1.5 w-1.5',
+    maxOffset: 3,
+  },
+  lg: {
+    wrap: 'gap-2.5',
+    eye: 'h-6 w-6 md:h-7 md:w-7',
+    pupil: 'h-3 w-3 md:h-3.5 md:w-3.5',
+    maxOffset: 6,
+  },
+} as const
+
+type EyeSize = keyof typeof eyeSizes
+
 interface FollowEyesProps {
   className?: string
+  size?: EyeSize
 }
 
 function usePupilOffset(
@@ -34,27 +52,35 @@ function usePupilOffset(
   return { x, y }
 }
 
-function Eye({ mouse }: { mouse: { x: number; y: number } }) {
+function Eye({
+  mouse,
+  size,
+}: {
+  mouse: { x: number; y: number }
+  size: EyeSize
+}) {
   const eyeRef = useRef<HTMLSpanElement>(null)
-  const pupil = usePupilOffset(eyeRef, mouse)
+  const sizing = eyeSizes[size]
+  const pupil = usePupilOffset(eyeRef, mouse, sizing.maxOffset)
 
   return (
     <span
       ref={eyeRef}
-      className="relative inline-flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-white"
+      className={`relative inline-flex shrink-0 items-center justify-center rounded-full bg-white ${sizing.eye}`}
     >
       <motion.span
-        className="h-1.5 w-1.5 rounded-full bg-sun-dark"
+        className={`rounded-full bg-sun-dark ${sizing.pupil}`}
         style={{ x: pupil.x, y: pupil.y }}
       />
     </span>
   )
 }
 
-export function FollowEyes({ className = '' }: FollowEyesProps) {
+export function FollowEyes({ className = '', size = 'sm' }: FollowEyesProps) {
   const prefersReducedMotion = useReducedMotion()
   const [enabled, setEnabled] = useState(false)
   const [mouse, setMouse] = useState({ x: 0, y: 0 })
+  const sizing = eyeSizes[size]
 
   useEffect(() => {
     setEnabled(window.matchMedia('(pointer: fine)').matches)
@@ -73,17 +99,17 @@ export function FollowEyes({ className = '' }: FollowEyesProps) {
 
   if (prefersReducedMotion || !enabled) {
     return (
-      <span className={`inline-flex items-center gap-1 ${className}`} aria-hidden>
-        <span className="h-3 w-3 rounded-full bg-white" />
-        <span className="h-3 w-3 rounded-full bg-white" />
+      <span className={`inline-flex items-center ${sizing.wrap} ${className}`} aria-hidden>
+        <span className={`rounded-full bg-white ${sizing.eye}`} />
+        <span className={`rounded-full bg-white ${sizing.eye}`} />
       </span>
     )
   }
 
   return (
-    <span className={`inline-flex items-center gap-1 ${className}`} aria-hidden>
-      <Eye mouse={mouse} />
-      <Eye mouse={mouse} />
+    <span className={`inline-flex items-center ${sizing.wrap} ${className}`} aria-hidden>
+      <Eye mouse={mouse} size={size} />
+      <Eye mouse={mouse} size={size} />
     </span>
   )
 }
