@@ -56,6 +56,19 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: '/documents/:path*',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/pdf',
+          },
+          {
+            key: 'Content-Disposition',
+            value: 'inline',
+          },
+        ],
+      },
     ]
   },
 }

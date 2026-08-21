@@ -2,7 +2,7 @@ import {
   BookMarked,
   CheckCircle,
   Clock,
-  Download,
+  FileText,
   Target,
   Users,
 } from '@/components/ui/icons'
@@ -94,8 +94,8 @@ export function ProgramsPage() {
                 variant="primary"
                 className="gap-2"
               >
-                <Download className="h-5 w-5 shrink-0" strokeWidth={2.25} />
-                <T>Скачать программу (PDF)</T>
+                <FileText className="h-5 w-5 shrink-0" strokeWidth={2.25} />
+                <T>Открыть программу (PDF)</T>
               </Button>
             </div>
           </div>
