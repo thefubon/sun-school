@@ -17,6 +17,11 @@ function isModifiedClick(event: MouseEvent<HTMLAnchorElement>) {
   return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0
 }
 
+function isStaticFileHref(href: string) {
+  const path = href.split(/[?#]/)[0] ?? ''
+  return /\.[a-z0-9]{2,5}$/i.test(path)
+}
+
 export function TransitionLink({ href, onClick, ...props }: TransitionLinkProps) {
   const pathname = usePathname()
   const { navigate } = usePageTransition()
@@ -26,7 +31,7 @@ export function TransitionLink({ href, onClick, ...props }: TransitionLinkProps)
     hrefString.startsWith('tel:') ||
     hrefString.startsWith('mailto:')
 
-  if (isExternal) {
+  if (isExternal || isStaticFileHref(hrefString)) {
     return <a href={hrefString} {...props} onClick={onClick} />
   }
 

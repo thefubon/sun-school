@@ -112,9 +112,10 @@ export function Button({
 
   if (href) {
     const isExternal = href.startsWith('http') || href.startsWith('tel:') || href.startsWith('mailto:')
+    const isStaticFile = /\.[a-z0-9]{2,5}$/i.test(href.split(/[?#]/)[0] ?? '')
 
-    if (isExternal) {
-      const openInNewTab = href.startsWith('http')
+    if (isExternal || isStaticFile) {
+      const openInNewTab = href.startsWith('http') || isStaticFile
       return (
         <a
           href={href}
