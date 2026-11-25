@@ -104,6 +104,9 @@ export function ContactsPage() {
               <LazyImage
                 src="/assets/images/contacts.jpg"
                 alt="Дети на занятиях в Sun School"
+                priority
+                loading="eager"
+                fetchPriority="high"
                 className="aspect-[4/3] w-full"
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />

@@ -44,6 +44,9 @@ export function TeamPage() {
                       <LazyImage
                         src={member.image}
                         alt={member.name}
+                        priority={index === 0}
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={index === 0 ? 'high' : 'auto'}
                         className="absolute inset-0 size-full"
                         imageClassName="object-cover object-[center_20%]"
                         sizes="(max-width: 1024px) 100vw, 40vw"

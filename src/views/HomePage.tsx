@@ -126,6 +126,8 @@ export function HomePage() {
                 <LazyImage
                   src="/assets/images/hero.jpg"
                   alt="Счастливые дети в Sun School"
+                  priority
+                  loading="eager"
                   fetchPriority="high"
                   quality={95}
                   sizes="(max-width: 1024px) 100vw, 576px"

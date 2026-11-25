@@ -46,6 +46,9 @@ export function ProgramsPage() {
                 <LazyImage
                   src={program.heroImage}
                   alt={program.title}
+                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   className="absolute inset-0 size-full"
                   imageClassName="object-cover object-[center_20%]"
                   sizes="(max-width: 1024px) 100vw, 40vw"

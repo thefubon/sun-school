@@ -9,6 +9,7 @@ type LazyImageProps = {
   className?: string
   imageClassName?: string
   priority?: boolean
+  loading?: 'eager' | 'lazy'
   fetchPriority?: 'high' | 'low' | 'auto'
   sizes?: string
   /** 92 = near-lossless for photos; only downscale/format, minimal recompression. */
@@ -21,6 +22,7 @@ export function LazyImage({
   className = '',
   imageClassName = 'object-cover',
   priority = false,
+  loading,
   fetchPriority,
   sizes = '(max-width: 768px) 100vw, 50vw',
   quality = 92,
@@ -32,6 +34,7 @@ export function LazyImage({
         alt={alt}
         fill
         priority={priority}
+        loading={loading}
         fetchPriority={fetchPriority}
         sizes={sizes}
         quality={quality}
