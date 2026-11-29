@@ -34,7 +34,7 @@ export async function GET(request: Request) {
 
     doc.roundedRect(left, 79, width, 100, 19).fill('#ffe68c')
     doc.font('Heading').fontSize(29).fillColor(ink).text('Мои вопросы', 55, 94)
-    doc.font('Body').fontSize(13).text('К первой встрече в детском саду', 56, 138)
+    doc.font('Body').fontSize(13).text('К первой встрече в детском образовательном центре', 56, 138)
     // A little open notebook, drawn as vectors so it stays sharp in print.
     doc.save().translate(486, 128).rotate(-9)
     doc.roundedRect(-32, -23, 64, 47, 6).fill('#b994da')

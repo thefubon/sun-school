@@ -10,7 +10,7 @@ const surfaces = {
 export function TeamPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 md:py-8">
-      <GardenHero tone="peach" title="Наши педагоги" description="Покажите ребёнку, кто встретит его в саду. Здесь можно познакомиться с командой и узнать об образовании каждого педагога." image="/assets/images/garden/teacher.png">
+      <GardenHero tone="peach" title="Наши педагоги" description="Покажите ребёнку, кто встретит его в центре. Здесь можно познакомиться с командой и узнать об образовании каждого педагога." image="/assets/images/garden/teacher.png">
         <a href="#profiles"><T>Познакомиться с командой</T></a>
       </GardenHero>
       <section id="profiles" aria-label="Педагогический состав" className="mt-5 grid scroll-mt-24 items-start gap-4 md:mt-8 lg:grid-cols-2 lg:gap-6">

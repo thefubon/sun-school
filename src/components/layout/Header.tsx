@@ -11,7 +11,7 @@ import { FollowEyes } from '@/components/ui/FollowEyes'
 
 const navLinks = [
   { href: '/', label: 'Главная', icon: Home },
-  { href: '/about', label: 'О саде', icon: Compass },
+  { href: '/about', label: 'О центре', icon: Compass },
   { href: '/programs', label: 'Программы', icon: BookOpen },
   { href: '/games', label: 'Игры', icon: Puzzle },
   { href: '/team', label: 'Педагоги', icon: Users },

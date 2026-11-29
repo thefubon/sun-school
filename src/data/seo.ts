@@ -6,10 +6,10 @@ import { assetUrl } from '@/utils/assetUrl'
 export const siteConfig = {
   name: 'Sun Lilia',
   legalName: organization.fullName,
-  defaultTitle: 'Sun Lilia — детский сад с английским в Москве',
+  defaultTitle: 'Sun Lilia — детский образовательный центр в Москве',
   titleSuffix: 'Sun Lilia',
   description:
-    'Детский сад с английским Sun Lilia на Филёвской в Москве. Развивающие программы, английский для дошкольников, опытные педагоги. Запись по телефону.',
+    'Детский образовательный центр Sun Lilia на Филёвской в Москве. Развивающие программы, английский для дошкольников, опытные педагоги. Запись по телефону.',
   locale: 'ru_RU',
   language: 'ru',
   keywords: [
@@ -111,7 +111,7 @@ export const pagesSeo = {
       ...siteConfig.keywords,
       'педагоги Sun Lilia',
       'воспитатели детского центра',
-      'команда детского сада',
+      'команда детского образовательного центра',
     ],
     image: '/assets/images/team-portraits/aliya.png',
   },

@@ -10,7 +10,7 @@ const iconMap = { map: MapPin, phone: Phone, clock: Clock, calendar: Calendar, u
 export function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-5 sm:px-6 md:space-y-9 md:py-8">
-      <GardenHero tone="mint" title="О нашем саде" description="Sun Lilia — детский сад с английским на Филёвской в Москве. Здесь дети учатся через игру, общение и живой интерес."
+      <GardenHero tone="mint" title="О нашем центре" description="Sun Lilia — детский образовательный центр на Филёвской в Москве. Здесь дети учатся через игру, общение и живой интерес."
         image="/assets/images/restored/about.png" alt="Педагог играет с ребёнком в Sun Lilia" photo>
         <TransitionLink href="/visit"><T>Прийти в гости</T></TransitionLink><a href="#organization"><T>Сведения об организации</T></a>
       </GardenHero>

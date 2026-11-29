@@ -23,7 +23,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Logo className="mb-4" />
             <p className="text-body leading-relaxed text-sun-muted">
-              <T>Детский сад с английским в Москве, на Филёвской.</T>
+              <T>Детский образовательный центр в Москве, на Филёвской.</T>
             </p>
           </div>
 

@@ -18,7 +18,7 @@ export function HomePage() {
           <div className={styles.welcome}>
             <section className={styles.hero} aria-labelledby="sun-heading">
               <div className={styles.intro}>
-                <p className={styles.location}><T>Детский сад с английским</T></p>
+                <p className={styles.location}><T>Детский образовательный центр</T></p>
                 <h1 id="sun-heading">Английский<br />с детства</h1>
                 <p className={styles.lead}><T>Первые слова в играх, песнях и разговорах.</T></p>
                 <a className={styles.heroLink} href={organization.phoneHref} aria-label="Записаться на экскурсию">
@@ -54,7 +54,7 @@ export function HomePage() {
         </section>
 
         <section id="day" className={styles.day} aria-labelledby="day-heading">
-          <div className={styles.sectionTitle}><h2 id="day-heading"><T>Один день в саду</T></h2><p><T>Что происходит между утренним «Hello!» и встречей с родителями?</T></p></div>
+          <div className={styles.sectionTitle}><h2 id="day-heading"><T>Один день в центре</T></h2><p><T>Что происходит между утренним «Hello!» и встречей с родителями?</T></p></div>
           <GallerySlider />
         </section>
 

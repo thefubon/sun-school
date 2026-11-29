@@ -12,7 +12,7 @@ const filters = ['Все', 'Детям', 'Родителям'] as const
 const entries = [
   { href: '/programs', label: 'Первые слова', detail: 'Английский для начинающих', group: 'Детям', image: 'lion', tone: 'lilac' },
   { href: '/visit', label: 'Первый визит', detail: 'Что узнать перед экскурсией', group: 'Родителям', image: 'reader', tone: 'yellow' },
-  { href: '#day', label: 'Жизнь сада', detail: 'Прогулки, опыты и праздники', group: 'Детям', image: 'planet', tone: 'mint' },
+  { href: '#day', label: 'Жизнь центра', detail: 'Прогулки, опыты и праздники', group: 'Детям', image: 'planet', tone: 'mint' },
   { href: '/team', label: 'Наши педагоги', detail: 'Кто будет рядом с ребёнком', group: 'Родителям', image: 'teacher', tone: 'peach' },
 ]
 
@@ -22,7 +22,7 @@ export function GardenDirectory() {
 
   return (
     <nav className={styles.shortcuts} aria-labelledby="directory-heading">
-      <h2 id="directory-heading">Знакомство с садом</h2>
+      <h2 id="directory-heading">Знакомство с центром</h2>
       <div className={styles.filters} role="group" aria-label="Для кого">
         {filters.map(item => (
           <button key={item} type="button" aria-pressed={item === filter} onClick={() => setFilter(item)}>
