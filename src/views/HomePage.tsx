@@ -17,7 +17,7 @@ export function HomePage() {
           <div className={styles.welcome}>
             <section className={styles.hero} aria-labelledby="sun-heading">
               <div className={styles.intro}>
-                <p className={styles.location}>Детский сад и школа английского</p>
+                <p className={styles.location}>Детский сад с английским</p>
                 <h1 id="sun-heading">Английский<br />с детства</h1>
                 <p className={styles.lead}>Первые слова в играх, песнях и разговорах.</p>
                 <a className={styles.heroLink} href={organization.phoneHref} aria-label="Записаться на экскурсию">
