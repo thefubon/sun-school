@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/Button'
+import { nbsp, nbspDeep } from '@/utils/nbsp'
 
-const letters = [
+const letters = nbspDeep([
   {
     sender: 'Медвежонок', stamp: '🐻', clue: 'Моя игрушка укатилась со двора! Вот английское слово на её коробке.',
     word: 'ball', hint: 'Моя пропажа отскакивает от пола. Иногда прямо под диван!',
@@ -31,7 +32,7 @@ const letters = [
       { picture: '🔘 🔘 🔘', name: 'Три пуговицы', reply: 'Здесь одна лишняя. Кажется, это запаска от пальто!' },
     ],
   },
-]
+])
 
 export function LostAndFound() {
   const [round, setRound] = useState(0)
@@ -55,10 +56,9 @@ export function LostAndFound() {
     return (
       <section className="rounded-[2rem] bg-sun-teal-light p-6 sm:p-12">
         <p aria-hidden="true" className="text-5xl">🐻 🦊 🦆</p>
-        <h2 ref={heading} tabIndex={-1} className="mt-6 scroll-mt-24 text-h2 font-bold">Все находки дома!</h2>
+        <h2 ref={heading} tabIndex={-1} className="mt-6 scroll-mt-24 text-h2 font-bold">{nbsp('Все находки дома!')}</h2>
         <p className="mt-3 max-w-xl text-lead">
-          Теперь очередь взрослого искать. Пусть ребёнок спрячет мяч и даст вам подсказку.
-          Можно шёпотом, чтобы медвежонок не нашёл его первым.
+          {nbsp('Теперь очередь взрослого искать. Пусть ребёнок спрячет мяч и даст вам подсказку. Можно шёпотом, чтобы медвежонок не нашёл его первым.')}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button variant="secondary" onClick={() => goToRound(0)}>Сыграть ещё раз</Button>
@@ -73,7 +73,7 @@ export function LostAndFound() {
       <div className="grid items-start gap-6 md:grid-cols-[1fr_1.45fr] lg:gap-12">
         <div key={round} className="relative rounded-2xl bg-white p-5 sm:p-7">
           <div className="flex items-center justify-between gap-3 border-b border-dashed border-gray-300 pb-4">
-            <p className="text-sm font-semibold">Записка {round + 1} из {letters.length}</p>
+            <p className="text-sm font-semibold">{nbsp(`Записка ${round + 1} из ${letters.length}`)}</p>
             <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-sun-orange-light text-4xl">{letter.stamp}</span>
           </div>
           <h2 ref={heading} tabIndex={-1} className="mt-4 scroll-mt-24 text-h3 font-bold">{letter.sender} пишет</h2>
@@ -85,7 +85,7 @@ export function LostAndFound() {
           </details>
         </div>
         <div className="md:py-5">
-          <h3 className="mb-4 text-h3 font-bold">Какую находку вернём?</h3>
+          <h3 className="mb-4 text-h3 font-bold">{nbsp('Какую находку вернём?')}</h3>
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {letter.choices.map((choice, i) => (
               <button key={choice.name} type="button" aria-disabled={Boolean(answer?.found)}

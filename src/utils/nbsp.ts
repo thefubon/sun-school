@@ -48,6 +48,10 @@ const HANGING_WORDS = [
   'или',
   'так',
   'уже',
+  'перед',
+  'между',
+  'после',
+  'около',
 ]
 
 export function nbsp(text: string): string {
@@ -61,6 +65,9 @@ export function nbsp(text: string): string {
     )
     result = result.replace(pattern, `$1$2${NBSP}`)
   }
+
+  // Тире не остаётся последним знаком в строке: оно переносится вместе со следующим словом.
+  result = result.replace(/([—–])[ \t]+/g, `$1${NBSP}`)
 
   return result
 }

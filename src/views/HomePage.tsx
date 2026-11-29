@@ -6,6 +6,7 @@ import { TransitionLink } from '@/components/ui/TransitionLink'
 import { organization } from '@/data/organization'
 import { englishProgram } from '@/data/programs'
 import { teamMembers } from '@/data/team'
+import { T } from '@/components/ui/T'
 import { assetUrl } from '@/utils/assetUrl'
 import styles from './HomePage.module.css'
 
@@ -17,25 +18,25 @@ export function HomePage() {
           <div className={styles.welcome}>
             <section className={styles.hero} aria-labelledby="sun-heading">
               <div className={styles.intro}>
-                <p className={styles.location}>Детский сад с английским</p>
+                <p className={styles.location}><T>Детский сад с английским</T></p>
                 <h1 id="sun-heading">Английский<br />с детства</h1>
-                <p className={styles.lead}>Первые слова в играх, песнях и разговорах.</p>
+                <p className={styles.lead}><T>Первые слова в играх, песнях и разговорах.</T></p>
                 <a className={styles.heroLink} href={organization.phoneHref} aria-label="Записаться на экскурсию">
-                  <span className={styles.roundArrow}><Forward /></span><span>На экскурсию</span>
+                  <span className={styles.roundArrow}><Forward /></span><span><T>На экскурсию</T></span>
                 </a>
               </div>
               <div className={styles.stars} aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
               <img className={styles.heroArt} src={assetUrl('/assets/images/sun-lilia-girl.png')} alt="Девочка с сиреневым рюкзаком машет рукой" fetchPriority="high" />
             </section>
             <div className={styles.facts}>
-              <div><span><BookOpen /></span><strong>{englishProgram.age}</strong><small>Возраст участников</small></div>
-              <div><span><Clock /></span><strong>{englishProgram.hours}</strong><small>Английский для начинающих</small></div>
+              <div><span><BookOpen /></span><strong>{englishProgram.age}</strong><small><T>Возраст участников</T></small></div>
+              <div><span><Clock /></span><strong>{englishProgram.hours}</strong><small><T>Английский для начинающих</T></small></div>
             </div>
             <TransitionLink className={styles.game} href="/games">
               <span className={styles.gamePortrait} aria-hidden="true">
                 <img src={assetUrl('/assets/images/garden/game-dino.png')} alt="" />
               </span>
-              <span><strong>Игровая комната</strong><small>Счёт, английский, парные картинки и загадки</small></span>
+              <span><strong>Игровая комната</strong><small><T>Счёт, английский, парные картинки и загадки</T></small></span>
               <span className={styles.tileArrow}><ArrowRight /></span>
             </TransitionLink>
           </div>
@@ -46,19 +47,19 @@ export function HomePage() {
           <LazyImage src={englishProgram.image} alt="Дети на занятии английским" className={styles.programPhoto} sizes="(max-width: 1024px) 100vw, (max-width: 1380px) 44vw, 584px" />
           <div className={styles.programCopy}>
             <h2 id="program-heading">Первые слова<br />по-английски</h2>
-            <p>От «Hello!» до рассказа о своей семье. На занятиях дети разыгрывают диалоги, считают игрушки и запоминают новые слова в песнях.</p>
+            <p><T>От «Hello!» до рассказа о своей семье. На занятиях дети разыгрывают диалоги, считают игрушки и запоминают новые слова в песнях.</T></p>
             <ul className={styles.tags}><li>{englishProgram.age}</li><li>{englishProgram.duration}</li><li>{englishProgram.hours}</li></ul>
-            <TransitionLink className={styles.cta} href="/programs">Посмотреть программу <ArrowRight /></TransitionLink>
+            <TransitionLink className={styles.cta} href="/programs"><T>Посмотреть программу</T> <ArrowRight /></TransitionLink>
           </div>
         </section>
 
         <section id="day" className={styles.day} aria-labelledby="day-heading">
-          <div className={styles.sectionTitle}><h2 id="day-heading">Один день в саду</h2><p>Что происходит между утренним «Hello!» и встречей с родителями?</p></div>
+          <div className={styles.sectionTitle}><h2 id="day-heading"><T>Один день в саду</T></h2><p><T>Что происходит между утренним «Hello!» и встречей с родителями?</T></p></div>
           <GallerySlider />
         </section>
 
         <section className={styles.team} aria-labelledby="team-heading">
-          <div className={styles.sectionTitle}><h2 id="team-heading">Кто рядом с детьми</h2><TransitionLink className={styles.textLink} href="/team">О команде <ArrowRight /></TransitionLink></div>
+          <div className={styles.sectionTitle}><h2 id="team-heading"><T>Кто рядом с детьми</T></h2><TransitionLink className={styles.textLink} href="/team"><T>О команде</T> <ArrowRight /></TransitionLink></div>
           <div className={styles.people}>
             {teamMembers.map(member => (
               <div key={member.id}>
@@ -70,8 +71,8 @@ export function HomePage() {
         </section>
 
         <section className={styles.visit}>
-          <div><h2>Зайдёте в гости?</h2><p>{organization.address}<br />{organization.schedule.days}, {organization.schedule.time}.</p></div>
-          <div className={styles.actions}><a className={styles.cta} href={organization.phoneHref}>{organization.phone} <ArrowRight /></a><TransitionLink className={styles.textLink} href="/visit">Подготовиться к экскурсии</TransitionLink></div>
+          <div><h2><T>Зайдёте в гости?</T></h2><p>{organization.address}<br />{organization.schedule.days}, {organization.schedule.time}.</p></div>
+          <div className={styles.actions}><a className={styles.cta} href={organization.phoneHref}>{organization.phone} <ArrowRight /></a><TransitionLink className={styles.textLink} href="/visit"><T>Подготовиться к экскурсии</T></TransitionLink></div>
         </section>
       </div>
     </div>

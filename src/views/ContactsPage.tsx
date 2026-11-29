@@ -117,7 +117,7 @@ export function ContactsPage() {
             <div className="flex flex-1 flex-col justify-between rounded-3xl bg-[#ffe68c] p-6 text-sun-dark md:p-8">
               <div>
                 <Mail className="mb-3 h-7 w-7 opacity-80" />
-                <h2 className="text-accent font-bold">Хотите узнать больше?</h2>
+                <h2 className="text-accent font-bold"><T>Хотите узнать больше?</T></h2>
                 <p className="mt-2 text-body leading-relaxed text-sun-muted">
                   <T>
                     Позвоните нам — расскажем о программах, расписании и ответим на все вопросы.
@@ -125,11 +125,11 @@ export function ContactsPage() {
                 </p>
               </div>
               <div className="mt-6">
-                <a href={organization.phoneHref} className="inline-flex rounded-full bg-sun-dark px-6 py-3 font-bold text-white">Позвонить сейчас</a>
+                <a href={organization.phoneHref} className="inline-flex rounded-full bg-sun-dark px-6 py-3 font-bold text-white"><T>Позвонить сейчас</T></a>
               </div>
               <p className="mt-4">
                 <TransitionLink href="/visit" className="font-bold text-sun-dark underline underline-offset-4">
-                  Подготовить вопросы к звонку
+                  <T>Подготовить вопросы к звонку</T>
                 </TransitionLink>
               </p>
             </div>

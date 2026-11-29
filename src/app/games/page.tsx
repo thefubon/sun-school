@@ -4,6 +4,8 @@ import { newGames } from '@/data/games'
 import { pagesSeo } from '@/data/seo'
 import { createMetadata } from '@/lib/metadata'
 import { assetUrl } from '@/utils/assetUrl'
+import { T } from '@/components/ui/T'
+import { nbsp } from '@/utils/nbsp'
 
 export const metadata = createMetadata(pagesSeo.games)
 
@@ -22,7 +24,7 @@ export default function GamesPage() {
       <header className="flex items-center justify-between gap-2 overflow-hidden rounded-[2rem] bg-[#ede6fc] px-5 sm:px-10">
         <div className="py-8">
           <h1 className="text-display font-extrabold leading-none tracking-tight">Игровая комната</h1>
-          <p className="mt-3 max-w-md text-base sm:text-lead">Поиграйте вместе. Кто быстрее найдёт пару, посчитает яблоки или узнает лисёнка по-английски?</p>
+          <p className="mt-3 max-w-md text-base sm:text-lead"><T>Поиграйте вместе. Кто быстрее найдёт пару, посчитает яблоки или узнает лисёнка по-английски?</T></p>
         </div>
         <img src={assetUrl('/assets/images/game-room-reader.png')} alt="Мальчик с книгой и кубиками приглашает поиграть"
           width={1254} height={1254} fetchPriority="high" className="w-[32%] max-w-64 shrink-0 self-end object-contain" />
@@ -34,8 +36,8 @@ export default function GamesPage() {
             <span aria-hidden="true" className="shrink-0 text-4xl sm:text-5xl">{game.art}</span>
             <div className="min-w-0 flex-1">
               <p className="text-sm text-sun-muted">{game.topic}</p>
-              <h2 className="text-h3 font-extrabold leading-tight tracking-tight group-hover:underline">{game.title}</h2>
-              <p className="mt-1 text-sm leading-snug sm:text-base">{game.description}</p>
+              <h2 className="text-h3 font-extrabold leading-tight tracking-tight group-hover:underline">{nbsp(game.title)}</h2>
+              <p className="mt-1 text-sm leading-snug sm:text-base">{nbsp(game.description)}</p>
             </div>
             <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-white"><Forward className="size-4" /></span>
           </TransitionLink>

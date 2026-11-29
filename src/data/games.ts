@@ -1,4 +1,6 @@
-export const newGames = [
+import { nbspDeep } from '@/utils/nbsp'
+
+export const newGames = nbspDeep([
   {
     slug: 'count', title: 'Яблочный счёт', topic: 'Счёт',
     description: 'Сложи яблоки из двух корзинок и выбери число.',
@@ -14,4 +16,4 @@ export const newGames = [
     description: 'Открывай по две карточки и ищи одинаковые картинки.',
     art: '🦋', color: 'bg-[#eae1fa]',
   },
-] as const
+] as const)

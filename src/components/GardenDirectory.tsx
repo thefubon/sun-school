@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ArrowRight } from '@/components/ui/icons'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { assetUrl } from '@/utils/assetUrl'
+import { nbsp } from '@/utils/nbsp'
 import styles from '@/views/HomePage.module.css'
 
 const filters = ['Все', 'Детям', 'Родителям'] as const
@@ -34,7 +35,7 @@ export function GardenDirectory() {
           const content = (
             <>
               <img src={assetUrl('/assets/images/garden/' + entry.image + '.png')} alt="" className={styles.tileArt} />
-              <span><strong>{entry.label}</strong><small>{entry.detail}</small></span>
+              <span><strong>{nbsp(entry.label)}</strong><small>{nbsp(entry.detail)}</small></span>
               <span className={styles.tileArrow} aria-hidden="true"><ArrowRight /></span>
             </>
           )

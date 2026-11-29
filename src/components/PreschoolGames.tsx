@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { TransitionLink } from '@/components/ui/TransitionLink'
+import { nbsp } from '@/utils/nbsp'
 
 const action = 'mt-4 rounded-full bg-sun-dark px-6 py-3 font-bold text-white'
 const choice = 'rounded-2xl border-2 bg-white p-3 font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5'
@@ -25,9 +26,9 @@ function Finish({ message, restart }: { message: string; restart: () => void }) 
   return (
     <div className="rounded-3xl bg-white p-6 text-center sm:p-10">
       <span aria-hidden="true" className="text-5xl">🌟</span>
-      <h2 className="mt-3 text-h2 font-extrabold" role="status">{message}</h2>
-      <button className={action} onClick={restart}>Сыграть ещё раз</button>
-      <div className="mt-4"><TransitionLink href="/games" className="font-bold underline">Выбрать другую игру</TransitionLink></div>
+      <h2 className="mt-3 text-h2 font-extrabold" role="status">{nbsp(message)}</h2>
+      <button className={action} onClick={restart}>{nbsp('Сыграть ещё раз')}</button>
+      <div className="mt-4"><TransitionLink href="/games" className="font-bold underline">{nbsp('Выбрать другую игру')}</TransitionLink></div>
     </div>
   )
 }
@@ -62,7 +63,7 @@ function SayWord({ word }: { word: string }) {
   return (
     <div className="mt-2">
       <button onClick={speak} className="rounded-full bg-white px-4 py-2 font-bold">♪ Послушать слово</button>
-      {unavailable && <p role="status" className="mt-2 text-sm">Прочитайте слово вместе со взрослым.</p>}
+      {unavailable && <p role="status" className="mt-2 text-sm">{nbsp('Прочитайте слово вместе со взрослым.')}</p>}
     </div>
   )
 }
@@ -79,7 +80,7 @@ export function AnimalAndAppleGame({ mode }: { mode: 'count' | 'animals' }) {
   }
 
   if (index === total) {
-    return <Finish message={isCount ? 'Все яблоки посчитаны!' : 'Ты узнал всех зверей!'} restart={() => move(0)} />
+    return <Finish message={nbsp(isCount ? 'Все яблоки посчитаны!' : 'Ты узнал всех зверей!')} restart={() => move(0)} />
   }
 
   const basket = counting[index]
@@ -89,18 +90,18 @@ export function AnimalAndAppleGame({ mode }: { mode: 'count' | 'animals' }) {
     : animalOptions[index].map(i => creatures[i])
   const answer = isCount ? String(basket.left + basket.right) : animal.label
   const correct = picked === answer
-  const reply = correct
+  const reply = nbsp(correct
     ? (isCount ? `Верно! ${basket.left} + ${basket.right} = ${answer}.` : `Верно! ${animal.word} — ${animal.label.toLowerCase()}.`)
-    : (isCount ? 'Посчитай яблоки в обеих корзинках ещё раз.' : 'Это другой зверь. Попробуй ещё раз!')
+    : (isCount ? 'Посчитай яблоки в обеих корзинках ещё раз.' : 'Это другой зверь. Попробуй ещё раз!'))
 
   return (
     <section aria-label={isCount ? 'Игра на счёт' : 'Игра на английские слова'}>
       <div className="mb-4 flex items-center justify-between gap-4">
-        <span className="font-bold" aria-live="polite">Задание {index + 1} из {total}</span>
+        <span className="font-bold" aria-live="polite">{nbsp(`Задание ${index + 1} из ${total}`)}</span>
         <progress aria-label="Решено заданий" max={total} value={index + Number(correct)} className="h-3 w-24 accent-sun-teal-dark" />
       </div>
       <div className="rounded-3xl bg-white p-5 text-center sm:p-8">
-        <h2 className="text-h3 font-extrabold">{isCount ? 'Сколько всего яблок?' : 'Какой зверь спрятался в слове?'}</h2>
+        <h2 className="text-h3 font-extrabold">{nbsp(isCount ? 'Сколько всего яблок?' : 'Какой зверь спрятался в слове?')}</h2>
         {isCount ? (
           <div className="my-5 flex items-center justify-center gap-2 text-3xl sm:gap-5 sm:text-4xl">
             <span aria-label={`Красных яблок: ${basket.left}`} role="img" className="max-w-24 rounded-2xl bg-red-50 p-2 leading-snug"> {'🍎'.repeat(basket.left)} </span>
@@ -123,7 +124,7 @@ export function AnimalAndAppleGame({ mode }: { mode: 'count' | 'animals' }) {
           ))}
         </div>
         <p role="status" className="mt-4 min-h-6 font-semibold">{picked !== null && reply}</p>
-        {correct && <button className={action} onClick={() => move(index + 1)}>{index + 1 === total ? 'Завершить игру' : 'Следующее задание'}</button>}
+        {correct && <button className={action} onClick={() => move(index + 1)}>{nbsp(index + 1 === total ? 'Завершить игру' : 'Следующее задание')}</button>}
       </div>
     </section>
   )
@@ -154,35 +155,35 @@ export function PicturePairs() {
     setDeck(shuffleDeck())
     setOpen([])
     setMatched([])
-    setMessage('Открой первую карточку.')
+    setMessage(nbsp('Открой первую карточку.'))
   }
 
   function flip(i: number) {
     if (open.length === 2 || open.includes(i) || matched.includes(deck[i])) return
     if (open.length === 0) {
       setOpen([i])
-      setMessage('Теперь открой вторую.')
+      setMessage(nbsp('Теперь открой вторую.'))
     } else if (deck[open[0]] === deck[i]) {
       setMatched([...matched, deck[i]])
       setOpen([])
-      setMessage('Есть пара! Открой следующую карточку.')
+      setMessage(nbsp('Есть пара! Открой следующую карточку.'))
     } else {
       setOpen([...open, i])
-      setMessage('Картинки разные. Запомни, где они лежат.')
+      setMessage(nbsp('Картинки разные. Запомни, где они лежат.'))
     }
   }
 
-  if (matched.length === pairs.length) return <Finish message="Все три пары найдены!" restart={start} />
+  if (matched.length === pairs.length) return <Finish message={nbsp('Все три пары найдены!')} restart={start} />
   if (!deck.length) return (
     <div className="rounded-3xl bg-white p-6 text-center">
       <p className="text-4xl" aria-hidden="true">🦋 🐢 🐠</p>
-      <p className="mt-4 text-lg font-bold">У каждой картинки есть двойник. Найди все три пары!</p>
+      <p className="mt-4 text-lg font-bold">{nbsp('У каждой картинки есть двойник. Найди все три пары!')}</p>
       <button className={action} onClick={start}>Перемешать и начать</button>
     </div>
   )
   return (
     <section aria-label="Парные картинки">
-      <p className="mb-4 font-bold">Найдено пар: {matched.length} из {pairs.length}</p>
+      <p className="mb-4 font-bold">{nbsp(`Найдено пар: ${matched.length} из ${pairs.length}`)}</p>
       <div className="grid grid-cols-3 gap-3">
         {deck.map((value, i) => {
           const found = matched.includes(value)
@@ -197,7 +198,7 @@ export function PicturePairs() {
         })}
       </div>
       <p role="status" className="mt-4 font-semibold">{message}</p>
-      {open.length === 2 && <button className={action} onClick={() => { setOpen([]); setMessage('Открой ещё две карточки.') }}>Закрыть и попробовать ещё</button>}
+      {open.length === 2 && <button className={action} onClick={() => { setOpen([]); setMessage(nbsp('Открой ещё две карточки.')) }}>{nbsp('Закрыть и попробовать ещё')}</button>}
     </section>
   )
 }

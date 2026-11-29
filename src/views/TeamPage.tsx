@@ -1,5 +1,6 @@
 import { GardenHero } from '@/components/ui/GardenHero'
 import { LazyImage } from '@/components/ui/LazyImage'
+import { T } from '@/components/ui/T'
 import { teamMembers } from '@/data/team'
 
 const surfaces = {
@@ -10,7 +11,7 @@ export function TeamPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 md:py-8">
       <GardenHero tone="peach" title="Наши педагоги" description="Покажите ребёнку, кто встретит его в саду. Здесь можно познакомиться с командой и узнать об образовании каждого педагога." image="/assets/images/garden/teacher.png">
-        <a href="#profiles">Познакомиться с командой</a>
+        <a href="#profiles"><T>Познакомиться с командой</T></a>
       </GardenHero>
       <section id="profiles" aria-label="Педагогический состав" className="mt-5 grid scroll-mt-24 items-start gap-4 md:mt-8 lg:grid-cols-2 lg:gap-6">
         {teamMembers.map(member => (
@@ -30,7 +31,7 @@ export function TeamPage() {
             </div>
             <details className="group mx-4 mb-4 rounded-2xl bg-white/80 sm:mx-6 sm:mb-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 p-4 font-bold [&::-webkit-details-marker]:hidden">
-                О педагоге <span aria-hidden="true" className="text-xl group-open:rotate-45 motion-safe:transition-transform">+</span>
+                <T>О педагоге</T> <span aria-hidden="true" className="text-xl group-open:rotate-45 motion-safe:transition-transform">+</span>
               </summary>
               <div className="space-y-3 px-4 pb-5">
                 <h3 className="font-extrabold">Образование</h3>

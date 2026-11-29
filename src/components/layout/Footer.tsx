@@ -84,7 +84,7 @@ export function Footer() {
             © {new Date().getFullYear()} Sun Lilia. <T>Все права защищены.</T>
           </p>
           <p>
-            <T>Сделано в</T>{' '}
+            Сделано в{'\u00A0'}
             <a
               href="https://fubon.ru"
               target="_blank"

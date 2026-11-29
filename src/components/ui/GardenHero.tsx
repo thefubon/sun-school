@@ -2,6 +2,7 @@
 
 import type { PointerEvent, ReactNode } from 'react'
 import { assetUrl } from '@/utils/assetUrl'
+import { nbsp } from '@/utils/nbsp'
 import styles from './GardenHero.module.css'
 
 interface Props {
@@ -33,8 +34,8 @@ export function GardenHero({ tone, title, description, image, photo, alt = '', c
   return (
     <header className={styles.hero} data-tone={tone} onPointerMove={moveScene} onPointerLeave={resetScene}>
       <div className={styles.copy}>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <h1>{nbsp(title)}</h1>
+        <p>{nbsp(description)}</p>
         <div className={styles.actions}>{children}</div>
       </div>
       <div className={styles.art} data-photo={photo || undefined}>

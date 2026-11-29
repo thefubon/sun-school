@@ -1,7 +1,9 @@
 import { GardenHero } from '@/components/ui/GardenHero'
 import { LazyImage } from '@/components/ui/LazyImage'
 import { TransitionLink } from '@/components/ui/TransitionLink'
+import { T } from '@/components/ui/T'
 import { englishProgram as program } from '@/data/programs'
+import { nbsp } from '@/utils/nbsp'
 
 const tasks = [
   { key: 'learning', title: 'Обучающие задачи' },
@@ -13,8 +15,8 @@ export function ProgramsPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-5 sm:px-6 md:space-y-9 md:py-8">
       <GardenHero tone="lilac" title={program.title} description="На занятиях дети здороваются, называют игрушки и пробуют рассказать о себе. Новые слова закрепляем в играх, коротких диалогах и песнях." image="/assets/images/garden/lion.png">
-        <a href="#topics">Что изучаем</a>
-        <a href="/documents/program-english-beginners.pdf" target="_blank" rel="noopener noreferrer">Программа в PDF</a>
+        <a href="#topics"><T>Что изучаем</T></a>
+        <a href="/documents/program-english-beginners.pdf" target="_blank" rel="noopener noreferrer"><T>Программа в PDF</T></a>
       </GardenHero>
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
@@ -33,7 +35,7 @@ export function ProgramsPage() {
         <LazyImage src={program.heroImage} alt="Занятие для дошкольников" className="min-h-56 rounded-3xl" imageClassName="object-cover object-[50%_30%]" sizes="(max-width: 1024px) 100vw, 43vw" />
         <div className="rounded-3xl bg-[#f7f5f9] p-6 sm:p-9">
           <h2 className="text-h2 font-extrabold tracking-tight">О программе</h2>
-          <p className="mt-3">{program.subtitle}. Направленность — {program.direction.toLocaleLowerCase('ru')}.</p>
+          <p className="mt-3">{nbsp(`${program.subtitle}. Направленность — ${program.direction.toLocaleLowerCase('ru')}.`)}</p>
           <h3 className="mt-4 font-extrabold">Цель программы</h3><p className="mt-1 text-sun-muted">{program.goal}</p>
           {tasks.map(task => (
             <details key={task.key} className="mt-3 rounded-xl bg-white px-4 py-2">
@@ -64,7 +66,7 @@ export function ProgramsPage() {
         ))}
       </div>
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#f0e7fb] p-6">
-        <div><h2 className="text-h3 font-extrabold">Попробуйте задание дома</h2><p className="mt-1">Читайте записки вместе с ребёнком и помогите медвежонку найти мяч.</p></div>
+        <div><h2 className="text-h3 font-extrabold"><T>Попробуйте задание дома</T></h2><p className="mt-1"><T>Читайте записки вместе с ребёнком и помогите медвежонку найти мяч.</T></p></div>
         <TransitionLink href="/play" className="rounded-full bg-sun-dark px-5 py-3 font-bold text-white">Открыть «Бюро находок»</TransitionLink>
       </section>
     </div>
