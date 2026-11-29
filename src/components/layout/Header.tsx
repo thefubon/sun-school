@@ -16,6 +16,7 @@ const navLinks = nbspDeep([
   { href: '/about', label: 'Сведения об организации' },
   { href: '/programs', label: 'Программы' },
   { href: '/team', label: 'Педагоги' },
+  { href: '/visit', label: 'Родителям' },
   { href: '/contacts', label: 'Контакты' },
 ])
 

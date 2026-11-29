@@ -1,7 +1,8 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion'
 
 const DEFAULT_TRANSITION = { type: 'spring' as const, duration: 0.4, bounce: 0 }
 const DEFAULT_STAGGER = 35
@@ -25,7 +26,7 @@ export function RollingText({
   lineHeight = DEFAULT_LINE_HEIGHT,
   revealColor,
 }: RollingTextProps) {
-  const prefersReducedMotion = useReducedMotion()
+  const prefersReducedMotion = usePrefersReducedMotion()
   const [internalHovered, setInternalHovered] = useState(false)
   const reactId = useId()
   const scopeClass = `rolling-text-${reactId.replace(/:/g, '')}`

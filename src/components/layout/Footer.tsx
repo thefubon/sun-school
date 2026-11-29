@@ -9,6 +9,8 @@ const footerLinks = nbspDeep([
   { href: '/about', label: 'Сведения об организации' },
   { href: '/programs', label: 'Образовательные программы' },
   { href: '/team', label: 'Педагогический состав' },
+  { href: '/visit', label: 'Первое знакомство' },
+  { href: '/play', label: 'Игра «Бюро находок»' },
   { href: '/contacts', label: 'Контакты' },
 ])
 

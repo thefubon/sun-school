@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, Navigation, Phone } from '@/components/ui/icons'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
 import { Button } from '@/components/ui/Button'
+import { TransitionLink } from '@/components/ui/TransitionLink'
 import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'
 import { YandexMap } from '@/components/ui/YandexMap'
 import { organization } from '@/data/organization'
@@ -127,6 +128,11 @@ export function ContactsPage() {
                   Позвонить сейчас
                 </Button>
               </div>
+              <p className="mt-4">
+                <TransitionLink href="/visit" className="font-bold text-white underline underline-offset-4">
+                  Подготовить вопросы к звонку
+                </TransitionLink>
+              </p>
             </div>
           </FadeIn>
         </div>

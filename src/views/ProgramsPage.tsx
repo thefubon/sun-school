@@ -104,6 +104,17 @@ export function ProgramsPage() {
           </div>
         </div>
 
+        <section className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-sun-teal-light p-6 md:p-8">
+          <div className="max-w-2xl">
+            <h2 className="text-h3 font-bold text-sun-dark">Как звучит задание по английскому?</h2>
+            <p className="mt-2 text-sun-muted">
+              «Мой мяч укатился! Поможешь найти ball?» В семейной игре ребёнок узнаёт слово
+              по картинке, а взрослый читает записки от игрушек. Можно подсказать или поменяться ролями.
+            </p>
+          </div>
+          <Button href="/play">Открыть «Бюро находок»</Button>
+        </section>
+
         <div className="mt-12 grid gap-8 lg:grid-cols-3">
           {taskBlocks.map((block, i) => (
             <FadeIn key={block.title} delay={i * 0.1}>

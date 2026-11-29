@@ -7,7 +7,8 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react'
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion'
 
 interface OriginButtonSurfaceProps {
   rectangleColor: string
@@ -25,7 +26,7 @@ export function OriginButtonSurface({
   children,
 }: OriginButtonSurfaceProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const prefersReducedMotion = useReducedMotion()
+  const prefersReducedMotion = usePrefersReducedMotion()
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 })
   const [maxDimension, setMaxDimension] = useState(800)
   const scale = useMotionValue(0)

@@ -31,7 +31,7 @@ export const siteConfig = {
   },
 }
 
-const defaultSiteUrl = 'https://sunschool.pro'
+const defaultSiteUrl = 'https://sun-lilia.ru'
 
 function normalizeSiteUrl(url: string) {
   return url.trim().replace(/\/$/, '')
@@ -113,6 +113,17 @@ export const pagesSeo = {
       'команда детского сада',
     ],
     image: '/assets/images/team-aliya.png',
+  },
+  play: {
+    title: 'Бюро находок — игра для детей и родителей',
+    description: 'Семейная игра Sun School по темам английского для дошкольников. Читайте записки и помогайте игрушкам отыскать пропажу.',
+    path: '/play',
+  },
+  visit: {
+    title: 'Первое знакомство с центром',
+    description: 'Подготовьтесь к знакомству с Sun School. Выберите вопросы о группе, режиме и занятиях, сохраните список и договоритесь о встрече.',
+    path: '/visit',
+    image: '/assets/images/about.jpg',
   },
   contacts: {
     title: 'Контакты',

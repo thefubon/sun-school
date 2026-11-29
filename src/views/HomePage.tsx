@@ -231,6 +231,19 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16 lg:px-8">
+        <div className="grid items-center gap-6 rounded-[2rem] bg-sun-orange-light p-6 sm:p-9 lg:grid-cols-[1fr_auto]">
+          <div>
+            <h2 className="text-h2 font-extrabold text-sun-dark">Поиграем в «Бюро находок»?</h2>
+            <p className="mt-3 max-w-2xl text-lead text-sun-muted">
+              Медвежонок потерял игрушку. Прочитайте его записку вслух и предложите ребёнку
+              выбрать находку. По дороге вам встретятся лисёнок и утёнок с такой же просьбой.
+            </p>
+          </div>
+          <div><Button href="/play">Начать игру</Button></div>
+        </div>
+      </section>
+
       <section className="bg-sun-teal-light/40 py-16 md:py-20">
         <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <SectionTitle

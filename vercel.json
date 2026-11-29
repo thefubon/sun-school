@@ -6,8 +6,20 @@
   "redirects": [
     {
       "source": "/:path*",
+      "has": [{ "type": "host", "value": "sunschool.pro" }],
+      "destination": "https://sun-lilia.ru/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
       "has": [{ "type": "host", "value": "www.sunschool.pro" }],
-      "destination": "https://sunschool.pro/:path*",
+      "destination": "https://sun-lilia.ru/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.sun-lilia.ru" }],
+      "destination": "https://sun-lilia.ru/:path*",
       "permanent": true
     }
   ]
