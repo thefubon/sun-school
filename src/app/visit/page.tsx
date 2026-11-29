@@ -42,7 +42,7 @@ export default function Page() {
         </details>
         </div>
         <div>
-          <LazyImage src="/assets/images/about.jpg" alt="Воспитатель и ребёнок вместе играют на ковре" className="aspect-[3/2] rounded-3xl" imageClassName="object-cover object-[50%_58%]" sizes="(max-width: 1024px) 90vw, 450px" />
+          <LazyImage src="/assets/images/restored/about.png" alt="Воспитатель и ребёнок вместе играют на ковре" className="aspect-[3/2] rounded-3xl" imageClassName="object-cover object-[50%_25%]" sizes="(max-width: 1024px) 90vw, 450px" />
           <p className="mt-3 text-sm font-bold">{organization.schedule.hours} · <a className="underline" href={organization.phoneHref}>{organization.phone}</a></p>
         </div>
       </section>

@@ -2,7 +2,6 @@ import { TransitionLink } from '@/components/ui/TransitionLink'
 import { Clock, MapPin, Phone } from '@/components/ui/icons'
 import { organization } from '@/data/organization'
 import { Logo } from '@/components/ui/Logo'
-import { FooterWordmark } from './FooterWordmark'
 import { nbspDeep } from '@/utils/nbsp'
 import { T } from '@/components/ui/T'
 
@@ -79,8 +78,6 @@ export function Footer() {
             </ul>
           </div>
         </div>
-
-        <FooterWordmark />
 
         <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-[#e0dbe3] pt-8 text-caption text-sun-muted sm:flex-row">
           <p>

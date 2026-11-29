@@ -6,6 +6,7 @@ const assetVersion =
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  allowedDevOrigins: ['sun-lilia.ru'],
   env: {
     NEXT_PUBLIC_ASSET_VERSION: assetVersion,
   },

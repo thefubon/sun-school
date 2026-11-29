@@ -113,7 +113,7 @@ export const pagesSeo = {
       'воспитатели детского центра',
       'команда детского сада',
     ],
-    image: '/assets/images/team-aliya.png',
+    image: '/assets/images/team-portraits/aliya.png',
   },
   games: {
     title: 'Игровая комната для дошкольников',
@@ -130,7 +130,7 @@ export const pagesSeo = {
     title: 'Первое знакомство с центром',
     description: 'Подготовьтесь к знакомству с Sun Lilia. Выберите вопросы о группе, режиме и занятиях, сохраните список и договоритесь о встрече.',
     path: '/visit',
-    image: '/assets/images/about.jpg',
+    image: '/assets/images/restored/about.png',
   },
   contacts: {
     title: 'Контакты',
@@ -142,7 +142,7 @@ export const pagesSeo = {
       'запись в детский центр Москва',
       'Sun Lilia телефон',
     ],
-    image: '/assets/images/contacts.jpg',
+    image: '/assets/images/restored/gallery-outdoor.png',
   },
 } satisfies Record<string, PageSeo>
 

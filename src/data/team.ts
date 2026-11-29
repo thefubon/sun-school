@@ -21,7 +21,7 @@ export const teamMembers: TeamMember[] = nbspDeep([
       'Государственное образовательное учреждение высшего профессионального образования «Нижегородский коммерческий институт». Факультет «Финансы и кредит».',
     ],
     color: 'lavender',
-    image: '/assets/images/team-aliya.png',
+    image: '/assets/images/team-portraits/aliya.png',
   },
   {
     id: 'lyubov',
@@ -35,7 +35,7 @@ export const teamMembers: TeamMember[] = nbspDeep([
     about:
       'Педагог с современным подходом, использую психологические техники для мотивации детей и создания комфортной атмосферы. Общий педагогический путь начался с детской мечты — помогать малышам расти и развиваться.',
     color: 'teal',
-    image: '/assets/images/team-lyubov.png',
+    image: '/assets/images/team-portraits/lyubov.png',
   },
   {
     id: 'elena',
@@ -51,7 +51,7 @@ export const teamMembers: TeamMember[] = nbspDeep([
       'Повышение квалификации «Организация подготовки детей к школе» (2018)',
     ],
     color: 'orange',
-    image: '/assets/images/team-elena.png',
+    image: '/assets/images/team-portraits/elena.png',
   },
   {
     id: 'meri',
@@ -61,6 +61,6 @@ export const teamMembers: TeamMember[] = nbspDeep([
       'Институт среднего профессионального образования им. К.Д. Ушинского (2023).',
     ],
     color: 'green',
-    image: '/assets/images/team-meri.png',
+    image: '/assets/images/team-portraits/meri.png',
   },
 ])

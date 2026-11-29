@@ -43,7 +43,7 @@ export function HomePage() {
         </div>
 
         <section className={styles.program} aria-labelledby="program-heading">
-          <LazyImage src={englishProgram.image} alt="Дети на занятии английским" className={styles.programPhoto} sizes="(max-width: 720px) 100vw, 46vw" />
+          <LazyImage src={englishProgram.image} alt="Дети на занятии английским" className={styles.programPhoto} sizes="(max-width: 1024px) 100vw, (max-width: 1380px) 44vw, 584px" />
           <div className={styles.programCopy}>
             <h2 id="program-heading">Первые слова<br />по-английски</h2>
             <p>От «Hello!» до рассказа о своей семье. На занятиях дети разыгрывают диалоги, считают игрушки и запоминают новые слова в песнях.</p>

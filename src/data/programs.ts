@@ -81,7 +81,7 @@ export const englishProgram: Program = nbspDeep({
     'Ситуативные диалоги',
   ],
   image: '/assets/images/program.jpg',
-  heroImage: '/assets/images/program-hero.jpg',
+  heroImage: '/assets/images/restored/program-hero.png',
 })
 
 export const programs = [englishProgram]

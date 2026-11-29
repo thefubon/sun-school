@@ -12,11 +12,17 @@ export function TeamPage() {
       <GardenHero tone="peach" title="Наши педагоги" description="Покажите ребёнку, кто встретит его в саду. Здесь можно познакомиться с командой и узнать об образовании каждого педагога." image="/assets/images/garden/teacher.png">
         <a href="#profiles">Познакомиться с командой</a>
       </GardenHero>
-      <section id="profiles" aria-label="Педагогический состав" className="mt-5 grid scroll-mt-24 items-start gap-4 sm:grid-cols-2 md:mt-8 lg:gap-6">
+      <section id="profiles" aria-label="Педагогический состав" className="mt-5 grid scroll-mt-24 items-start gap-4 md:mt-8 lg:grid-cols-2 lg:gap-6">
         {teamMembers.map(member => (
           <article key={member.id} className={`overflow-hidden rounded-[1.8rem] ${surfaces[member.color]}`}>
-            <div className="flex items-center gap-4 p-4 sm:gap-5 sm:p-6">
-              <LazyImage src={member.image} alt={member.name} className="aspect-[4/5] w-[34%] max-w-40 shrink-0 rounded-2xl" imageClassName="object-cover object-[50%_24%]" sizes="(max-width: 640px) 28vw, 160px" />
+            <div className="flex items-center gap-4 p-4 max-[439px]:flex-col max-[439px]:text-center sm:gap-5 sm:p-6">
+              <LazyImage
+                src={member.image}
+                alt={member.name}
+                className="aspect-[4/5] w-[40%] max-w-52 shrink-0 rounded-2xl max-[439px]:w-52"
+                imageClassName="object-contain"
+                sizes="(max-width: 439px) 208px, (max-width: 600px) 40vw, 208px"
+              />
               <div className="min-w-0">
                 <p className="mb-2 text-sm font-semibold text-sun-muted">{member.role}</p>
                 <h2 className="text-h3 font-extrabold leading-tight tracking-tight">{member.name}</h2>

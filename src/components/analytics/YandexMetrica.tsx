@@ -2,7 +2,7 @@
 
 import Script from 'next/script'
 
-const counterId = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID ?? '111203201'
+const counterId = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID ?? '114764137'
 
 export function YandexMetrica() {
   if (process.env.NODE_ENV !== 'production') return null

@@ -10,25 +10,25 @@ export interface GallerySlide {
 export const gallerySlides = nbspDeep([
   {
     id: 'outdoor',
-    image: '/assets/images/gallery/gallery-outdoor.jpg',
+    image: '/assets/images/restored/gallery-outdoor.png',
     alt: 'Дети на прогулке и групповой игре',
     title: 'Прогулки и игры на свежем воздухе',
   },
   {
     id: 'sport',
-    image: '/assets/images/gallery/gallery-sport.jpg',
+    image: '/assets/images/restored/gallery-sport.png',
     alt: 'Дети на спортивном занятии с ракетками',
     title: 'Активные игры и спорт',
   },
   {
     id: 'science',
-    image: '/assets/images/gallery/gallery-science.jpg',
+    image: '/assets/images/restored/gallery-science.png',
     alt: 'Ребёнок на увлекательном эксперименте',
     title: 'Увлекательные эксперименты',
   },
   {
     id: 'celebration',
-    image: '/assets/images/gallery/gallery-celebration.jpg',
+    image: '/assets/images/restored/gallery-celebration.png',
     alt: 'Семья с ребёнком на празднике в Sun Lilia',
     title: 'Семейные мероприятия',
   },

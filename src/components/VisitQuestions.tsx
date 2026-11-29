@@ -1,20 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import { Download } from '@/components/ui/icons'
+import { visitTopics } from '@/data/visit-topics'
 import { organization } from '@/data/organization'
-
-const topics = [
-  { label: 'Первые дни', question: 'Кто встретит ребёнка в первый день? Как вы знакомите его с группой, если он пока хочет побыть рядом со мной?' },
-  { label: 'Стоимость', question: 'Сколько стоит подходящий нам формат? Что входит в эту сумму и как учитываются пропуски?' },
-  { label: 'Распорядок', question: 'Как чередуются занятия, прогулки и отдых в группе нашего возраста? Когда можно приводить и забирать ребёнка?' },
-  { label: 'Питание', question: 'Как организовано питание? С кем заранее обсудить особенности рациона ребёнка?' },
-  { label: 'Английский', question: 'Как проходит занятие для начинающих? Что может делать ребёнок, пока ему хочется только слушать?' },
-  { label: 'Свободные места', question: 'Есть ли места для ребёнка нашего возраста и когда можно прийти познакомиться с педагогом?' },
-]
 
 export function VisitQuestions() {
   const [selected, setSelected] = useState<string[]>([])
-  const questions = topics.filter(topic => selected.includes(topic.label))
+  const questions = visitTopics.filter(topic => selected.includes(topic.label))
   const note = ['Мои вопросы в Sun Lilia', organization.phone, organization.schedule.hours, '',
     ...questions.map((topic, i) => `${i + 1}. ${topic.question}`)].join('\n')
 
@@ -24,7 +17,7 @@ export function VisitQuestions() {
         <legend className="text-h2 font-extrabold tracking-tight">О чём хотите спросить?</legend>
         <p className="mt-3 max-w-md text-sun-muted">Отметьте важные для вас темы. Готовый список можно скачать и взять на встречу.</p>
         <div className="mt-5 flex flex-wrap gap-2">
-          {topics.map(({ label }) => (
+          {visitTopics.map(({ label }) => (
             <label key={label} className="flex cursor-pointer items-center gap-2 rounded-full border border-transparent bg-white px-4 py-3 text-sm font-semibold has-checked:border-sun-dark has-checked:bg-brand-yellow motion-safe:transition-colors">
               <input type="checkbox" checked={selected.includes(label)} className="size-4 accent-sun-dark"
                 onChange={event => {
@@ -46,10 +39,17 @@ export function VisitQuestions() {
             <ol className="mt-4 list-decimal space-y-3 pl-5 marker:font-bold">
               {questions.map(topic => <li key={topic.label} className="question-note pl-1">{topic.question}</li>)}
             </ol>
-            <a download="Вопросы в Sun Lilia.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(note)}`}
-              className="mt-6 inline-flex rounded-full bg-sun-teal-dark px-5 py-3 font-semibold text-white">
-              Скачать список
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href={`/visit/questions.pdf?topics=${questions.map(topic => topic.id).join(',')}`}
+                download="Sun-Lilia-voprosy.pdf"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-sun-dark px-5 py-3 font-bold text-white hover:bg-sun-teal-dark">
+                <Download className="size-5" /> Скачать PDF
+              </a>
+              <a download="Вопросы в Sun Lilia.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(note)}`}
+                className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-sun-muted underline underline-offset-4">
+                Скачать список в TXT
+              </a>
+            </div>
           </>
         )}
       </div>

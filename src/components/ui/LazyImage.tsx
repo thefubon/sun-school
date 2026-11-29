@@ -31,6 +31,7 @@ export function LazyImage({
     <div className={`relative overflow-hidden ${className}`}>
       <Image
         src={assetUrl(src)}
+        unoptimized={src.startsWith('/assets/images/restored/') || src.startsWith('/assets/images/team-portraits/') || undefined}
         alt={alt}
         fill
         priority={priority}

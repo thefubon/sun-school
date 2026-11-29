@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { Home, Compass, BookOpen, Users, Heart, MapPin, Menu, X } from '@/components/ui/icons'
+import { Home, Compass, BookOpen, Puzzle, Users, Heart, MapPin, Menu, X } from '@/components/ui/icons'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Logo } from '@/components/ui/Logo'
 import { TransitionLink } from '@/components/ui/TransitionLink'
@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/', label: 'Главная', icon: Home },
   { href: '/about', label: 'О саде', icon: Compass },
   { href: '/programs', label: 'Программы', icon: BookOpen },
+  { href: '/games', label: 'Игры', icon: Puzzle },
   { href: '/team', label: 'Педагоги', icon: Users },
   { href: '/visit', label: 'Родителям', icon: Heart },
   { href: '/contacts', label: 'Контакты', icon: MapPin },
@@ -20,6 +21,7 @@ const navLinks = [
 
 function isActivePath(pathname: string, href: string) {
   if (href === '/') return pathname === '/'
+  if (pathname === '/play') return href === '/games'
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
@@ -112,7 +114,7 @@ export function Header() {
               animate={{ y: 0 }}
               exit={{ y: '-100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-              className="fixed inset-x-0 top-0 z-50 overflow-hidden border-b border-[#f0eef2] bg-white lg:hidden"
+              className="fixed inset-x-0 top-0 z-50 max-h-dvh overflow-y-auto border-b border-[#f0eef2] bg-white lg:hidden"
             >
               <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
                 <TransitionLink href="/" className="inline-flex shrink-0 items-center" onClick={() => setOpen(false)}>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="334" height="147" viewBox="0 0 334 147" role="img" aria-label="SUN">
+<title>SUN</title>
+<g transform="matrix(1.04729730 0 0 1.04729730 6.76351 3.62162)">
+<g fill="none" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+    <path id="S" stroke="#008F86" d="M75 31C64 16 37 16 26 30C11 49 27 62 50 67C73 72 86 83 76 100C66 117 35 118 18 101"/>
+    <path id="U" stroke="#FABC22" d="M116 23V77C116 100 129 112 149 112C170 112 183 99 183 77V23"/>
+    <path id="N" stroke="#008F86" d="M221 111V23L288 111V23"/>
+  </g>
+</g>
+</svg>

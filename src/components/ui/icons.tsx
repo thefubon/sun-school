@@ -24,6 +24,7 @@ import {
   Mail01Icon,
   Menu01Icon,
   Navigation03Icon,
+  PuzzleIcon,
   QuoteDownIcon,
   SparklesIcon,
   Sun01Icon,
@@ -50,6 +51,7 @@ export const Home = createIcon(Home09Icon)
 export const Compass = createIcon(Compass01Icon)
 export const Sun = createIcon(Sun01Icon)
 export const BookOpen = createIcon(BookOpen01Icon)
+export const Puzzle = createIcon(PuzzleIcon)
 export const Heart = createIcon(FavouriteIcon)
 export const Sparkles = createIcon(SparklesIcon)
 export const Users = createIcon(UserGroupIcon)
