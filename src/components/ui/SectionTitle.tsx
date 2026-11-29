@@ -2,10 +2,10 @@ import type { ReactNode } from 'react'
 import { nbsp } from '../../utils/nbsp'
 
 const colorMap = {
-  teal: 'text-sun-teal',
-  orange: 'text-sun-orange',
-  lavender: 'text-sun-lavender',
-  green: 'text-sun-green',
+  teal: 'text-sun-teal bg-sun-teal-light',
+  orange: 'text-sun-orange bg-sun-orange-light',
+  lavender: 'text-sun-lavender bg-sun-lavender-light',
+  green: 'text-sun-green bg-sun-green-light',
 }
 
 interface SectionTitleProps {
@@ -36,16 +36,6 @@ export function SectionTitle({
       {badge && (
         <span
           className={`mb-3 inline-block rounded-full px-4 py-1.5 text-caption sm:text-body font-semibold ${colorMap[accent]}`}
-          style={{
-            backgroundColor:
-              accent === 'teal'
-                ? '#e8f4f3'
-                : accent === 'orange'
-                  ? '#fef3e8'
-                  : accent === 'lavender'
-                    ? '#f0ebf5'
-                    : '#f4f8e8',
-          }}
         >
           {nbsp(badge)}
         </span>

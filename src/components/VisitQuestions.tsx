@@ -15,17 +15,17 @@ const topics = [
 export function VisitQuestions() {
   const [selected, setSelected] = useState<string[]>([])
   const questions = topics.filter(topic => selected.includes(topic.label))
-  const note = ['Мои вопросы в Sun School', organization.phone, organization.schedule.hours, '',
+  const note = ['Мои вопросы в Sun Lilia', organization.phone, organization.schedule.hours, '',
     ...questions.map((topic, i) => `${i + 1}. ${topic.question}`)].join('\n')
 
   return (
-    <section className="grid gap-6 border-y border-gray-200 py-8 md:grid-cols-2 md:gap-12 md:py-12">
+    <section className="grid gap-5 rounded-[2rem] bg-[#e2f4e7] p-5 sm:p-8 md:grid-cols-2 md:gap-8">
       <fieldset className="min-w-0">
         <legend className="text-h2 font-extrabold tracking-tight">О чём хотите спросить?</legend>
         <p className="mt-3 max-w-md text-sun-muted">Отметьте важные для вас темы. Готовый список можно скачать и взять на встречу.</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {topics.map(({ label }) => (
-            <label key={label} className="flex cursor-pointer items-center gap-2 rounded-full border border-gray-300 px-4 py-3 text-sm font-semibold has-checked:border-sun-dark has-checked:bg-sun-teal-light">
+            <label key={label} className="flex cursor-pointer items-center gap-2 rounded-full border border-transparent bg-white px-4 py-3 text-sm font-semibold has-checked:border-sun-dark has-checked:bg-brand-yellow motion-safe:transition-colors">
               <input type="checkbox" checked={selected.includes(label)} className="size-4 accent-sun-dark"
                 onChange={event => {
                   const checked = event.target.checked
@@ -36,7 +36,7 @@ export function VisitQuestions() {
           ))}
         </div>
       </fieldset>
-      <div className="rounded-3xl bg-sun-orange-light p-5 sm:p-8">
+      <div className="rounded-3xl bg-white p-5 sm:p-8">
         <h3 className="text-h3 font-bold">Мои вопросы</h3>
         <p role="status" className="mt-2 text-sm text-sun-muted">
           {questions.length ? `Тем в списке: ${questions.length}` : 'Выберите первую тему — здесь появятся вопросы для разговора.'}
@@ -44,9 +44,9 @@ export function VisitQuestions() {
         {questions.length > 0 && (
           <>
             <ol className="mt-4 list-decimal space-y-3 pl-5 marker:font-bold">
-              {questions.map(topic => <li key={topic.label} className="pl-1">{topic.question}</li>)}
+              {questions.map(topic => <li key={topic.label} className="question-note pl-1">{topic.question}</li>)}
             </ol>
-            <a download="Вопросы в Sun School.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(note)}`}
+            <a download="Вопросы в Sun Lilia.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(note)}`}
               className="mt-6 inline-flex rounded-full bg-sun-teal-dark px-5 py-3 font-semibold text-white">
               Скачать список
             </a>

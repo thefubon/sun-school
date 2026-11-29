@@ -64,7 +64,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#81b8b3',
+  themeColor: '#fdf9ef',
   colorScheme: 'light',
 }
 
@@ -81,7 +81,7 @@ export default function RootLayout({
         <PageTransitionProvider>
           <div className="flex min-h-screen flex-col">
             <Header />
-            <main className="flex-1 overflow-x-hidden pt-14 xl:pt-0">{children}</main>
+            <main className="flex-1 overflow-x-hidden pt-14 lg:pt-0">{children}</main>
             <Footer />
           </div>
         </PageTransitionProvider>

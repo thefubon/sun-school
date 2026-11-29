@@ -4,6 +4,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
+  ArrowRight02Icon,
   BookBookmark01Icon,
   BookOpen01Icon,
   Briefcase01Icon,
@@ -17,6 +18,8 @@ import {
   FavouriteIcon,
   File01Icon,
   GraduationCapIcon,
+  Home09Icon,
+  Compass01Icon,
   Location01Icon,
   Mail01Icon,
   Menu01Icon,
@@ -43,6 +46,8 @@ function createIcon(icon: IconSvgElement) {
   }
 }
 
+export const Home = createIcon(Home09Icon)
+export const Compass = createIcon(Compass01Icon)
 export const Sun = createIcon(Sun01Icon)
 export const BookOpen = createIcon(BookOpen01Icon)
 export const Heart = createIcon(FavouriteIcon)
@@ -50,6 +55,7 @@ export const Sparkles = createIcon(SparklesIcon)
 export const Users = createIcon(UserGroupIcon)
 export const GraduationCap = createIcon(GraduationCapIcon)
 export const ArrowRight = createIcon(ArrowRight01Icon)
+export const Forward = createIcon(ArrowRight02Icon)
 export const ArrowLeft = createIcon(ArrowLeft01Icon)
 export const MapPin = createIcon(Location01Icon)
 export const Phone = createIcon(CallIcon)

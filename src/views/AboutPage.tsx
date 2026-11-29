@@ -1,119 +1,45 @@
-import {
-  Building2,
-  Calendar,
-  Clock,
-  FileText,
-  MapPin,
-  Phone,
-  User,
-} from '@/components/ui/icons'
-import { LazyImage } from '@/components/ui/LazyImage'
-import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
-import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'
+import { Building2, Calendar, Clock, FileText, MapPin, Phone, User } from '@/components/ui/icons'
+import { GardenHero } from '@/components/ui/GardenHero'
+import { TransitionLink } from '@/components/ui/TransitionLink'
 import { basicInfoItems, organization } from '@/data/organization'
-import { T } from '@/components/ui/T'
 
-const iconMap = {
-  map: MapPin,
-  phone: Phone,
-  clock: Clock,
-  calendar: Calendar,
-  user: User,
-  file: FileText,
-  building: Building2,
-}
+const iconMap = { map: MapPin, phone: Phone, clock: Clock, calendar: Calendar, user: User, file: FileText, building: Building2 }
 
 export function AboutPage() {
   return (
-    <>
-      <section className="bg-sun-orange-light/30 py-8 md:py-16 lg:py-20">
-        <AnimatedSection className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-          <div className="grid items-center gap-12 md:gap-10 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-3xl shadow-xl shadow-foreground/5">
-              <LazyImage
-                src="/assets/images/about.jpg"
-                alt="Педагог и ребёнок на занятии в Sun School"
-                priority
-                loading="eager"
-                fetchPriority="high"
-                className="aspect-square w-full"
-                imageClassName="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </div>
-            <div>
-              <h1 className="text-h2 font-extrabold text-sun-dark">Наша миссия</h1>
-              <p className="mt-5 text-body leading-relaxed text-sun-muted md:mt-4">
-                <T>Sun School — это пространство, где каждый ребёнок раскрывает свой потенциал в атмосфере тепла, заботы и профессиональной поддержки. Мы верим, что обучение должно приносить радость, а знания — закладываться через игру, общение и живой интерес.</T>
-              </p>
-              <p className="mt-4 text-body leading-relaxed text-sun-muted">
-                <T>Наш центр работает в формате 5-дневной недели и предлагает дополнительные образовательные программы для детей дошкольного возраста.</T>
-              </p>
-            </div>
-          </div>
-        </AnimatedSection>
-      </section>
-
-      <section className="bg-gradient-to-br from-sun-lavender-light/50 via-white to-sun-teal-light/30 py-8 md:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-          <AnimatedSection>
-            <SectionTitle
-              badge="Сведения об организации"
-              title="Сведения об организации, осуществляющей образовательную деятельность"
-              subtitle="Информация об образовательной организации в соответствии с требованиями законодательства РФ."
-              align="left"
-              accent="lavender"
-              headingLevel="h2"
-              fullWidth
-            />
-            <div className="rounded-3xl border border-sun-lavender/20 bg-white/80 p-6 backdrop-blur-sm md:p-8">
-              <p className="text-lead font-semibold text-sun-dark">
-                {organization.fullName}
-              </p>
-              <p className="mt-2 text-body text-sun-muted">
-                <T>Образовательная деятельность осуществляется по адресу:</T>{' '}
-                <strong className="text-sun-dark">{organization.address}</strong>
-              </p>
-            </div>
-          </AnimatedSection>
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-5 sm:px-6 md:space-y-9 md:py-8">
+      <GardenHero tone="mint" title="О нашем саде" description="Sun Lilia — детский сад и школа английского на Филёвской в Москве. Здесь дети учатся через игру, общение и живой интерес."
+        image="/assets/images/about.jpg" alt="Педагог играет с ребёнком в Sun Lilia" photo>
+        <TransitionLink href="/visit">Прийти в гости</TransitionLink><a href="#organization">Сведения об организации</a>
+      </GardenHero>
+      <section className="grid gap-4 md:grid-cols-[1.35fr_1fr]">
+        <div className="rounded-3xl bg-[#fff4d1] p-6 sm:p-9">
+          <h2 className="text-h2 font-extrabold tracking-tight">Наша миссия</h2>
+          <p className="mt-3 max-w-2xl text-lead">Sun Lilia — это пространство, где каждый ребёнок раскрывает свой потенциал в атмосфере тепла, заботы и профессиональной поддержки.</p>
+          <p className="mt-3 text-sun-muted">Мы верим, что обучение должно приносить радость, а знания — закладываться через игру, общение и живой интерес.</p>
+        </div>
+        <div className="flex flex-col justify-center rounded-3xl bg-[#f1eafa] p-6 sm:p-9">
+          <Clock className="mb-3 size-8" /><h2 className="text-h3 font-extrabold">Когда мы открыты</h2>
+          <p className="mt-2 text-xl">{organization.schedule.days}, {organization.schedule.time}.</p>
+          <p className="mt-2 text-sun-muted">В центре проходят дополнительные образовательные программы для дошкольников.</p>
         </div>
       </section>
-
-      <AnimatedSection className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-16 lg:px-8">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {basicInfoItems.map((item, i) => {
+      <section id="organization" className="scroll-mt-24">
+        <h2 className="max-w-4xl text-h2 font-extrabold tracking-tight">Сведения об организации, осуществляющей образовательную деятельность</h2>
+        <p className="mt-3 font-bold">{organization.fullName}</p>
+        <p className="mt-1 text-sun-muted">Адрес образовательной деятельности — {organization.address}.</p>
+        <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {basicInfoItems.map(item => {
             const Icon = iconMap[item.icon]
             return (
-              <FadeIn key={item.title} delay={i * 0.05}>
-                <InfoCard className="h-full">
-                  <div className="flex gap-4">
-                    <IconBubble color={item.color}>
-                      <Icon className="h-5 w-5" />
-                    </IconBubble>
-                    <div className="min-w-0">
-                      <h3 className="mb-1 text-caption font-semibold text-sun-muted">
-                        {item.title}
-                      </h3>
-                      {'href' in item && item.href ? (
-                        <a
-                          href={item.href}
-                          className="font-bold text-sun-teal-dark transition-colors hover:text-sun-dark"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="font-semibold leading-relaxed text-sun-dark">
-                          {item.value}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </InfoCard>
-              </FadeIn>
+              <div key={item.title} className="rounded-3xl bg-[#f7f6f9] p-5">
+                <dt className="flex items-center gap-3 text-sm font-bold text-sun-muted"><Icon className="size-5 shrink-0" />{item.title}</dt>
+                <dd className="mt-3 font-semibold">{'href' in item && item.href ? <a className="underline" href={item.href}>{item.value}</a> : item.value}</dd>
+              </div>
             )
           })}
-        </div>
-      </AnimatedSection>
-    </>
+        </dl>
+      </section>
+    </div>
   )
 }

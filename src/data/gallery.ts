@@ -29,7 +29,7 @@ export const gallerySlides = nbspDeep([
   {
     id: 'celebration',
     image: '/assets/images/gallery/gallery-celebration.jpg',
-    alt: 'Семья с ребёнком на празднике в Sun School',
+    alt: 'Семья с ребёнком на празднике в Sun Lilia',
     title: 'Семейные мероприятия',
   },
 ] satisfies GallerySlide[])

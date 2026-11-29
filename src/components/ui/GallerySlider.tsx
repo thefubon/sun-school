@@ -14,26 +14,26 @@ export function GallerySlider() {
     if (!track) return
 
     const slide = track.querySelector<HTMLElement>('[data-slide]')
-    const gap = 24
+    const gap = parseFloat(getComputedStyle(track).columnGap)
     const amount = slide ? slide.offsetWidth + gap : track.clientWidth * 0.85
 
     track.scrollBy({
       left: direction === 'left' ? -amount : amount,
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
   }
 
   return (
-    <div className="md:mx-auto md:max-w-7xl md:px-6 lg:px-8">
+    <div>
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-pl-4 scroll-pr-4 px-4 pb-8 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] md:gap-6 md:scroll-pl-3 md:scroll-pr-3 md:px-3 lg:px-4 [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-[var(--gallery-inset)] px-[var(--gallery-inset)] pb-8 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] md:gap-6 [&::-webkit-scrollbar]:hidden"
       >
         {gallerySlides.map((slide) => (
           <div
             key={slide.id}
             data-slide
-            className="w-[min(85vw,420px)] shrink-0 snap-start p-2 sm:w-[380px]"
+            className="w-[min(76vw,380px)] shrink-0 snap-start"
           >
             <figure className="rounded-3xl bg-white shadow-xl shadow-foreground/5">
               <div className="overflow-hidden rounded-t-3xl">

@@ -28,8 +28,8 @@ const sizeStyles = {
     surface: 'px-4 text-caption font-bold',
   },
   header: {
-    wrapper: 'h-10 min-h-[40px]',
-    surface: 'px-4 text-body font-extrabold leading-snug tracking-tight',
+    wrapper: 'h-10 min-h-10 lg:h-12',
+    surface: 'px-4 text-body font-extrabold leading-snug tracking-tight lg:px-5 lg:text-[17px]',
   },
   icon: {
     wrapper: 'h-14 min-h-[56px] min-w-[56px] w-14',
@@ -39,40 +39,40 @@ const sizeStyles = {
 
 const variants = {
   primary: {
-    rectangle: '#f29d52',
-    circle: '#e88a3d',
-    text: 'text-white',
+    rectangle: 'var(--color-brand-orange)',
+    circle: '#f8af83',
+    text: 'text-sun-dark',
   },
   secondary: {
-    rectangle: '#81b8b3',
-    circle: '#3a7570',
-    text: 'text-white',
+    rectangle: 'var(--color-brand-mint)',
+    circle: '#83d99c',
+    text: 'text-sun-dark',
   },
   outline: {
     rectangle: '#ffffff',
-    circle: '#81b8b3',
-    text: 'text-sun-teal-dark transition-colors group-hover:text-white',
+    circle: 'var(--color-brand-mint)',
+    text: 'text-sun-teal-dark transition-colors group-hover:text-sun-dark',
     border: 'border-2 border-sun-teal',
   },
   white: {
     rectangle: '#ffffff',
-    circle: '#81b8b3',
-    text: 'text-sun-teal-dark transition-colors group-hover:text-white',
+    circle: 'var(--color-brand-mint)',
+    text: 'text-sun-teal-dark transition-colors group-hover:text-sun-dark',
     border: 'border border-sun-teal/20',
   },
   'soft-teal': {
-    rectangle: '#e8f4f3',
-    circle: '#3a7570',
-    text: 'text-sun-teal-dark transition-colors group-hover:text-white',
+    rectangle: '#e2f7e6',
+    circle: '#83d99c',
+    text: 'text-sun-teal-dark transition-colors group-hover:text-sun-dark',
   },
   'soft-orange': {
-    rectangle: '#fef3e8',
-    circle: '#e88a3d',
-    text: 'text-sun-dark transition-colors group-hover:text-white',
+    rectangle: '#ffebdc',
+    circle: '#f8af83',
+    text: 'text-sun-dark transition-colors group-hover:text-sun-dark',
   },
   ghost: {
     rectangle: '#ffffff',
-    circle: '#e8f4f3',
+    circle: '#e2f7e6',
     text: 'text-sun-dark',
     border: 'border border-gray-200',
   },

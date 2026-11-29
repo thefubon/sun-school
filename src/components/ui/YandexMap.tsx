@@ -22,7 +22,7 @@ function MapOverlayLink({
   label: string
 }) {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/50 via-black/20 to-transparent p-4">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-4">
       <a
         href={href}
         target="_blank"
@@ -64,7 +64,7 @@ export function YandexMap({ className = '' }: { className?: string }) {
             onError={() => setStaticMapFailed(true)}
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-sun-teal-light to-sun-teal/20 px-6 text-center">
+          <div className="flex h-full w-full flex-col items-center justify-center bg-sun-teal-light px-6 text-center">
             <MapPin className="mb-3 h-10 w-10 text-sun-teal-dark" />
             <p className="text-body font-semibold text-sun-dark">{organization.address}</p>
           </div>
@@ -73,7 +73,7 @@ export function YandexMap({ className = '' }: { className?: string }) {
       </div>
 
       <iframe
-        title="Карта Sun School"
+        title="Карта Sun Lilia"
         src={getYandexMapWidgetUrl()}
         className="hidden h-full w-full border-0 md:block"
         referrerPolicy="no-referrer-when-downgrade"

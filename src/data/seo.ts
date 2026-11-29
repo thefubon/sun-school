@@ -1,18 +1,19 @@
 import { organization } from './organization'
 import { englishProgram } from './programs'
+import { newGames } from './games'
 import { assetUrl } from '@/utils/assetUrl'
 
 export const siteConfig = {
-  name: 'Sun School',
+  name: 'Sun Lilia',
   legalName: organization.fullName,
-  defaultTitle: 'Sun School — детский образовательный центр в Москве',
-  titleSuffix: 'Sun School',
+  defaultTitle: 'Sun Lilia — детский сад и школа английского в Москве',
+  titleSuffix: 'Sun Lilia',
   description:
-    'Sun School — детский образовательный центр на Филёвской, Москва. Развивающие программы, английский для дошкольников, опытные педагоги. Запись по телефону.',
+    'Детский сад и школа английского Sun Lilia на Филёвской в Москве. Развивающие программы, английский для дошкольников, опытные педагоги. Запись по телефону.',
   locale: 'ru_RU',
   language: 'ru',
   keywords: [
-    'Sun School',
+    'Sun Lilia',
     'детский образовательный центр Москва',
     'дошкольное образование',
     'развивающие программы для детей',
@@ -20,7 +21,7 @@ export const siteConfig = {
     'Филёвский парк',
     'детский центр Москва',
   ],
-  ogImage: '/assets/images/hero.jpg',
+  ogImage: '/assets/images/sun-lilia-girl.png',
   twitterCard: 'summary_large_image' as const,
   phone: organization.phone,
   address: organization.address,
@@ -79,18 +80,18 @@ export const pagesSeo = {
   about: {
     title: 'Сведения об организации, осуществляющей образовательную деятельность',
     description:
-      'Сведения об организации, осуществляющей образовательную деятельность Sun School: адрес на Филёвской в Москве, режим работы, реквизиты, учредитель и контакты.',
+      'Сведения об организации, осуществляющей образовательную деятельность Sun Lilia: адрес на Филёвской в Москве, режим работы, реквизиты, учредитель и контакты.',
     path: '/about',
     keywords: [
       ...siteConfig.keywords,
       'основные сведения образовательной организации',
-      'Sun School реквизиты',
+      'Sun Lilia реквизиты',
       'детский центр Филёвская',
     ],
   },
   programs: {
     title: 'Образовательные программы',
-    description: `${englishProgram.title} — дополнительная программа для детей ${englishProgram.age}. ${englishProgram.duration}, ${englishProgram.hours}. Sun School, Москва.`,
+    description: `${englishProgram.title} — дополнительная программа для детей ${englishProgram.age}. ${englishProgram.duration}, ${englishProgram.hours}. Sun Lilia, Москва.`,
     path: '/programs',
     keywords: [
       ...siteConfig.keywords,
@@ -104,42 +105,51 @@ export const pagesSeo = {
   team: {
     title: 'Педагогический состав',
     description:
-      'Педагогический состав Sun School: опытные воспитатели, педагоги и психологи с профильным образованием. Заботливый подход к каждому ребёнку.',
+      'Педагогический состав Sun Lilia: опытные воспитатели, педагоги и психологи с профильным образованием. Заботливый подход к каждому ребёнку.',
     path: '/team',
     keywords: [
       ...siteConfig.keywords,
-      'педагоги Sun School',
+      'педагоги Sun Lilia',
       'воспитатели детского центра',
       'команда детского сада',
     ],
     image: '/assets/images/team-aliya.png',
   },
+  games: {
+    title: 'Игровая комната для дошкольников',
+    description: 'Семейные игры Sun Lilia. Считайте яблоки, узнавайте животных по-английски, открывайте парные карточки и разгадывайте записки.',
+    path: '/games',
+    image: '/assets/images/game-room-reader.png',
+  },
   play: {
     title: 'Бюро находок — игра для детей и родителей',
-    description: 'Семейная игра Sun School по темам английского для дошкольников. Читайте записки и помогайте игрушкам отыскать пропажу.',
+    description: 'Семейная игра Sun Lilia по темам английского для дошкольников. Читайте записки и помогайте игрушкам отыскать пропажу.',
     path: '/play',
   },
   visit: {
     title: 'Первое знакомство с центром',
-    description: 'Подготовьтесь к знакомству с Sun School. Выберите вопросы о группе, режиме и занятиях, сохраните список и договоритесь о встрече.',
+    description: 'Подготовьтесь к знакомству с Sun Lilia. Выберите вопросы о группе, режиме и занятиях, сохраните список и договоритесь о встрече.',
     path: '/visit',
     image: '/assets/images/about.jpg',
   },
   contacts: {
     title: 'Контакты',
-    description: `Контакты Sun School: ${organization.address}. Телефон ${organization.phone}. ${organization.schedule.hours}. Запишитесь на консультацию.`,
+    description: `Контакты Sun Lilia: ${organization.address}. Телефон ${organization.phone}. ${organization.schedule.hours}. Запишитесь на консультацию.`,
     path: '/contacts',
     keywords: [
       ...siteConfig.keywords,
-      'контакты Sun School',
+      'контакты Sun Lilia',
       'запись в детский центр Москва',
-      'Sun School телефон',
+      'Sun Lilia телефон',
     ],
     image: '/assets/images/contacts.jpg',
   },
 } satisfies Record<string, PageSeo>
 
-export const sitemapPaths = Object.values(pagesSeo).map((page) => page.path)
+export const sitemapPaths = [
+  ...Object.values(pagesSeo).map(page => page.path),
+  ...newGames.map(game => `/games/${game.slug}`),
+]
 
 export function buildOrganizationJsonLd() {
   return {

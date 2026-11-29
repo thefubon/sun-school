@@ -28,19 +28,23 @@
   --text-button: clamp(1rem, 0.964rem + 0.179vw, 1.125rem);
   --text-button--line-height: 1.25;
 
-  --color-sun-teal: #81b8b3;
-  --color-sun-teal-dark: #3a7570;
-  --color-sun-teal-light: #e8f4f3;
-  --color-sun-orange: #f29d52;
-  --color-sun-orange-light: #fef3e8;
-  --color-sun-lavender: #a795b8;
-  --color-sun-lavender-light: #f0ebf5;
-  --color-sun-green: #c3d275;
-  --color-sun-green-light: #f4f8e8;
-  --color-sun-cream: #fffbf5;
-  --color-sun-dark: #2d3748;
-  --color-sun-muted: #475569;
-  --color-foreground: #2d3748;
+  --color-brand-lilac: #ce97fb;
+  --color-brand-yellow: #fadb73;
+  --color-brand-mint: #aaefb9;
+  --color-brand-orange: #fb9e6d;
+  --color-sun-teal: #38775a;
+  --color-sun-teal-dark: #25573d;
+  --color-sun-teal-light: #dcf6e2;
+  --color-sun-orange: #975024;
+  --color-sun-orange-light: #ffebdc;
+  --color-sun-lavender: #795193;
+  --color-sun-lavender-light: #f2e5fd;
+  --color-sun-green: #74601c;
+  --color-sun-green-light: #fff3c3;
+  --color-sun-cream: #fdf9ef;
+  --color-sun-dark: #2c122f;
+  --color-sun-muted: #584c56;
+  --color-foreground: #2c122f;
 }
 
 @layer base {
@@ -93,29 +97,7 @@
   }
 
   .hero-title-gradient {
-    background: linear-gradient(
-      110deg,
-      var(--color-sun-teal) 0%,
-      var(--color-sun-orange) 28%,
-      var(--color-sun-lavender) 56%,
-      var(--color-sun-green) 78%,
-      var(--color-sun-teal) 100%
-    );
-    background-size: 250% 250%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation: hero-title-gradient 16s ease-in-out infinite alternate;
-  }
-
-  @keyframes hero-title-gradient {
-    0% {
-      background-position: 0% 50%;
-    }
-    100% {
-      background-position: 100% 50%;
-    }
+    color: var(--color-sun-dark);
   }
 
 }
@@ -125,9 +107,15 @@
     scroll-behavior: auto;
   }
 
-  .hero-title-gradient {
-    animation: none;
-    background-size: 100% 100%;
-    background-position: 0% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .question-note {
+    animation: note-in .25s ease-out both;
+  }
+
+  @keyframes note-in {
+    from { transform: translateY(5px); opacity: .4; }
+    to { transform: translateY(0); opacity: 1; }
   }
 }

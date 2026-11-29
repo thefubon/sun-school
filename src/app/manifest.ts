@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: 'portrait',
     lang: siteConfig.language,
     dir: 'ltr',
-    background_color: '#ffffff',
-    theme_color: '#81b8b3',
+    background_color: '#fdf9ef',
+    theme_color: '#fdf9ef',
     categories: ['education', 'kids'],
     icons: [
       {

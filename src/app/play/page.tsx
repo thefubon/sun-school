@@ -1,3 +1,4 @@
+import { TransitionLink } from '@/components/ui/TransitionLink'
 import { LostAndFound } from '@/components/LostAndFound'
 import { Button } from '@/components/ui/Button'
 import { pagesSeo } from '@/data/seo'
@@ -8,6 +9,7 @@ export const metadata = createMetadata(pagesSeo.play)
 export default function Page() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-16">
+      <TransitionLink href="/games" className="mb-4 inline-block font-bold text-sun-muted underline underline-offset-4">← Все игры</TransitionLink>
       <header className="mb-8 max-w-3xl md:mb-12">
         <h1 className="text-display font-extrabold tracking-tight">Бюро находок</h1>
         <p className="mt-4 max-w-2xl text-lead text-sun-muted">
@@ -20,7 +22,7 @@ export default function Page() {
         <div className="max-w-xl">
           <h2 className="text-h3 font-bold">От игры к занятию</h2>
           <p className="mt-2 text-sun-muted">
-            Игрушки, цвета и счёт входят в программу английского Sun School.
+            Игрушки, цвета и счёт входят в программу английского Sun Lilia.
             Посмотрите, какие ещё темы дети осваивают через игры и короткие диалоги.
           </p>
         </div>

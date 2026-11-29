@@ -20,8 +20,7 @@ interface PageTransitionContextValue {
 
 const PageTransitionContext = createContext<PageTransitionContextValue | null>(null)
 
-/** Soft hero palette — light tints from Sun School brand (matches HeroBackground) */
-const curtainColors = ['#e8f4f3', '#f4f8e8', '#fef3e8', '#f0ebf5', '#fffbf5'] as const
+const curtainColors = ['#fdf9ef', '#f2e5fd', '#fff3c3', '#dcf6e2', '#ffebdc'] as const
 
 const CURTAIN_EASE = [1, 0, 0.56, 1] as [number, number, number, number]
 const PANEL_DURATION = 0.44

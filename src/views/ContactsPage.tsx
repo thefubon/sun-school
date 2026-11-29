@@ -1,8 +1,7 @@
 import { Clock, Mail, MapPin, Navigation, Phone } from '@/components/ui/icons'
 import { AnimatedSection, FadeIn } from '@/components/ui/AnimatedSection'
-import { Button } from '@/components/ui/Button'
 import { TransitionLink } from '@/components/ui/TransitionLink'
-import { IconBubble, InfoCard, SectionTitle } from '@/components/ui/SectionTitle'
+import { IconBubble, SectionTitle } from '@/components/ui/SectionTitle'
 import { YandexMap } from '@/components/ui/YandexMap'
 import { organization } from '@/data/organization'
 import { getYandexMapAppUrl } from '@/lib/yandex-maps'
@@ -15,6 +14,7 @@ const contactCards = [
   {
     icon: MapPin,
     color: 'teal' as const,
+    surface: 'bg-[#def4e7]',
     title: 'Адрес',
     content: (
       <>
@@ -34,12 +34,13 @@ const contactCards = [
   {
     icon: Phone,
     color: 'orange' as const,
+    surface: 'bg-[#ffe4d2]',
     title: 'Телефон',
     content: (
       <>
         <a
           href={organization.phoneHref}
-          className="block text-accent font-extrabold text-sun-orange transition-colors hover:text-[#e88a3d]"
+          className="block text-h3 font-extrabold text-sun-dark hover:underline"
         >
           {organization.phone}
         </a>
@@ -51,7 +52,8 @@ const contactCards = [
   },
   {
     icon: Clock,
-    color: 'green' as const,
+    color: 'lavender' as const,
+    surface: 'bg-[#ece2fa]',
     title: 'График работы',
     content: (
       <p className="text-lead font-semibold text-sun-dark">{organization.schedule.hours}</p>
@@ -61,34 +63,33 @@ const contactCards = [
 
 export function ContactsPage() {
   return (
-    <>
-      <section className="bg-gradient-to-br from-sun-teal-light/40 via-white to-sun-orange-light/25 pb-10 md:pb-20">
-        <div className="mx-auto max-w-7xl px-4 pt-6 md:px-6 md:pt-12 lg:px-8">
-          <AnimatedSection className="[&_.max-w-3xl]:mb-5 md:[&_.max-w-3xl]:mb-8">
-            <SectionTitle
-              badge="Контакты"
-              title="Мы всегда рады встрече!"
-              subtitle="Приходите познакомиться с нашим центром, задайте вопросы или запишитесь на занятия."
-              align="left"
-              accent="teal"
-              headingLevel="h1"
-            />
+    <section className="bg-white pb-10 md:pb-20">
+      <div className="mx-auto max-w-7xl px-4 pt-6 md:px-6 md:pt-12 lg:px-8">
+        <AnimatedSection className="[&_.max-w-3xl]:mb-5 md:[&_.max-w-3xl]:mb-8">
+          <SectionTitle
+            badge="Контакты"
+            title="Мы всегда рады встрече!"
+            subtitle="Приходите познакомиться с нашим центром, задайте вопросы или запишитесь на занятия."
+            align="left"
+            accent="teal"
+            headingLevel="h1"
+          />
         </AnimatedSection>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {contactCards.map((card, index) => (
             <FadeIn key={card.title} delay={index * 0.08}>
-              <InfoCard className="h-full">
+              <article className={`h-full rounded-3xl p-6 sm:p-8 ${card.surface}`}>
                 <div className="flex h-full flex-col gap-4">
                   <IconBubble color={card.color}>
                     <card.icon className="h-5 w-5" />
                   </IconBubble>
                   <div className="flex flex-1 flex-col">
-                    <h3 className="text-h3 font-bold text-sun-dark">{card.title}</h3>
+                    <h2 className="text-h3 font-bold text-sun-dark">{card.title}</h2>
                     <div className="mt-2 flex-1">{card.content}</div>
                   </div>
                 </div>
-              </InfoCard>
+              </article>
             </FadeIn>
           ))}
         </div>
@@ -104,7 +105,7 @@ export function ContactsPage() {
             <div className="overflow-hidden rounded-3xl shadow-xl shadow-foreground/5">
               <LazyImage
                 src="/assets/images/contacts.jpg"
-                alt="Дети на занятиях в Sun School"
+                alt="Дети на занятиях в Sun Lilia"
                 priority
                 loading="eager"
                 fetchPriority="high"
@@ -113,23 +114,21 @@ export function ContactsPage() {
               />
             </div>
 
-            <div className="flex flex-1 flex-col justify-between rounded-3xl bg-gradient-to-br from-sun-teal to-sun-lavender p-6 text-white md:p-8">
+            <div className="flex flex-1 flex-col justify-between rounded-3xl bg-[#ffe68c] p-6 text-sun-dark md:p-8">
               <div>
                 <Mail className="mb-3 h-7 w-7 opacity-80" />
-                <h3 className="text-accent font-bold">Хотите узнать больше?</h3>
-                <p className="mt-2 text-body leading-relaxed text-white/90">
+                <h2 className="text-accent font-bold">Хотите узнать больше?</h2>
+                <p className="mt-2 text-body leading-relaxed text-sun-muted">
                   <T>
                     Позвоните нам — расскажем о программах, расписании и ответим на все вопросы.
                   </T>
                 </p>
               </div>
               <div className="mt-6">
-                <Button href={organization.phoneHref} variant="white" className="w-full sm:w-auto">
-                  Позвонить сейчас
-                </Button>
+                <a href={organization.phoneHref} className="inline-flex rounded-full bg-sun-dark px-6 py-3 font-bold text-white">Позвонить сейчас</a>
               </div>
               <p className="mt-4">
-                <TransitionLink href="/visit" className="font-bold text-white underline underline-offset-4">
+                <TransitionLink href="/visit" className="font-bold text-sun-dark underline underline-offset-4">
                   Подготовить вопросы к звонку
                 </TransitionLink>
               </p>
@@ -138,6 +137,5 @@ export function ContactsPage() {
         </div>
       </div>
     </section>
-    </>
   )
 }

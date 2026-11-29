@@ -24,7 +24,7 @@ const shortcuts = nbspDeep([
   {
     href: '/team',
     title: 'Педагоги',
-    text: 'Познакомьтесь с командой Sun School.',
+    text: 'Познакомьтесь с командой Sun Lilia.',
     icon: Users,
     color: 'teal' as const,
   },
@@ -104,7 +104,7 @@ export function NotFoundPage() {
             <T>Кажется, эта страница ушла на переменку</T>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lead leading-relaxed text-sun-muted">
-            <T>Такого адреса нет, но в Sun School всегда есть куда заглянуть — на главную, к программам или к педагогам.</T>
+            <T>Такого адреса нет, но в Sun Lilia всегда есть куда заглянуть — на главную, к программам или к педагогам.</T>
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
