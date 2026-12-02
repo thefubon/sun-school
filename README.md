@@ -17,7 +17,7 @@ PDF для каждой комбинации тем визита создают�
 
 GitHub Actions собирает и проверяет каждое обновление ветки main, затем публикует
 содержимое `out/` на GitHub Pages. Домен sun-lilia.ru указывается в Settings → Pages.
-Сайт собирается для корня собственного домена. Основная запись DNS указывает
+Сайт собирается для корня собственного домена. Бесплатные DNS-серверы ns1.reg.ru и ns2.reg.ru обслуживают зону домена. Основная запись DNS указывает
 на GitHub Pages, для www используется CNAME на thefubon.github.io.
 
 [Настройка домена и HTTPS в GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
