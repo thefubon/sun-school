@@ -13,7 +13,7 @@ export const metadata = createMetadata(pagesSeo.visit)
 export default function Page() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 md:py-8">
-      <GardenHero tone="yellow" title="Первое знакомство" description="Как ребёнка встретят утром? Кто будет рядом, пока он осваивается? Соберите вопросы и договоритесь о встрече в Sun Lilia." image="/assets/images/garden/reader.png">
+      <GardenHero tone="yellow" title="Первое знакомство" description="Как ребёнка встретят утром? Кто будет рядом, пока он осваивается? Соберите вопросы и договоритесь о встрече в Sun Lilia." image="/assets/images/garden/reader.webp">
         <a href="#questions"><T>Собрать вопросы</T></a><a href={organization.phoneHref}><T>Позвонить в центр</T></a>
       </GardenHero>
       <div id="questions" className="mt-6 scroll-mt-24"><VisitQuestions /></div>
@@ -42,7 +42,7 @@ export default function Page() {
         </details>
         </div>
         <div>
-          <LazyImage src="/assets/images/restored/about.png" alt="Воспитатель и ребёнок вместе играют на ковре" className="aspect-[3/2] rounded-3xl" imageClassName="object-cover object-[50%_25%]" sizes="(max-width: 1024px) 90vw, 450px" />
+          <LazyImage src="/assets/images/restored/about.webp" alt="Воспитатель и ребёнок вместе играют на ковре" className="aspect-[3/2] rounded-3xl" imageClassName="object-cover object-[50%_25%]" sizes="(max-width: 1024px) 90vw, 450px" />
           <p className="mt-3 text-sm font-bold">{organization.schedule.hours} · <a className="underline" href={organization.phoneHref}>{organization.phone}</a></p>
         </div>
       </section>

@@ -14,7 +14,7 @@ const tasks = [
 export function ProgramsPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-5 sm:px-6 md:space-y-9 md:py-8">
-      <GardenHero tone="lilac" title={program.title} description="На занятиях дети здороваются, называют игрушки и пробуют рассказать о себе. Новые слова закрепляем в играх, коротких диалогах и песнях." image="/assets/images/garden/lion.png">
+      <GardenHero tone="lilac" title={program.title} description="На занятиях дети здороваются, называют игрушки и пробуют рассказать о себе. Новые слова закрепляем в играх, коротких диалогах и песнях." image="/assets/images/garden/lion.webp">
         <a href="#topics"><T>Что изучаем</T></a>
         <a href="/documents/program-english-beginners.pdf" target="_blank" rel="noopener noreferrer"><T>Программа в PDF</T></a>
       </GardenHero>

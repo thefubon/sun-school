@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Nunito } from 'next/font/google'
+import '@fontsource-variable/nunito'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { PageTransitionProvider } from '@/components/layout/PageTransitionProvider'
@@ -7,13 +7,6 @@ import { YandexMetrica } from '@/components/analytics/YandexMetrica'
 import { PwaRegister } from '@/components/PwaRegister'
 import { getSiteUrl, siteConfig } from '@/data/seo'
 import './globals.css'
-
-const nunito = Nunito({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700', '800'],
-  display: 'swap',
-  variable: '--font-nunito',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -75,7 +68,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" data-scroll-behavior="smooth">
-      <body className={`${nunito.className} antialiased`}>
+      <body>
         <YandexMetrica />
         <PwaRegister />
         <PageTransitionProvider>

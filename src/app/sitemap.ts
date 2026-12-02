@@ -3,6 +3,8 @@ import { absoluteUrl, getSiteUrl, pagesSeo, sitemapPaths } from '@/data/seo'
 
 const pageByPath = Object.fromEntries(Object.values(pagesSeo).map((page) => [page.path, page]))
 
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl()
 

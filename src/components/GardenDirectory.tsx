@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { ArrowRight } from '@/components/ui/icons'
 import { TransitionLink } from '@/components/ui/TransitionLink'
-import { assetUrl } from '@/utils/assetUrl'
+import { SiteImage } from '@/components/ui/SiteImage'
 import { nbsp } from '@/utils/nbsp'
 import styles from '@/views/HomePage.module.css'
 
@@ -34,7 +34,7 @@ export function GardenDirectory() {
         {shown.map(entry => {
           const content = (
             <>
-              <img src={assetUrl('/assets/images/garden/' + entry.image + '.png')} alt="" className={styles.tileArt} />
+              <SiteImage src={`/assets/images/garden/${entry.image}.webp`} sizes="(max-width: 800px) 64px, 105px" alt="" className={styles.tileArt} />
               <span><strong>{nbsp(entry.label)}</strong><small>{nbsp(entry.detail)}</small></span>
               <span className={styles.tileArrow} aria-hidden="true"><ArrowRight /></span>
             </>

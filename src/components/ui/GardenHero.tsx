@@ -1,7 +1,7 @@
 'use client'
 
 import type { PointerEvent, ReactNode } from 'react'
-import { assetUrl } from '@/utils/assetUrl'
+import { SiteImage } from '@/components/ui/SiteImage'
 import { nbsp } from '@/utils/nbsp'
 import styles from './GardenHero.module.css'
 
@@ -40,7 +40,7 @@ export function GardenHero({ tone, title, description, image, photo, alt = '', c
       </div>
       <div className={styles.art} data-photo={photo || undefined}>
         <span className={styles.star} aria-hidden="true">✦</span>
-        <img src={assetUrl(image)} alt={alt} fetchPriority="high" />
+        <SiteImage src={image} sizes="(max-width: 620px) 48vw, 380px" alt={alt} fetchPriority="high" />
         <span className={styles.spark} aria-hidden="true">✧</span>
       </div>
     </header>

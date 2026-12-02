@@ -3,7 +3,7 @@ import { Forward } from '@/components/ui/icons'
 import { newGames } from '@/data/games'
 import { pagesSeo } from '@/data/seo'
 import { createMetadata } from '@/lib/metadata'
-import { assetUrl } from '@/utils/assetUrl'
+import { SiteImage } from '@/components/ui/SiteImage'
 import { T } from '@/components/ui/T'
 import { nbsp } from '@/utils/nbsp'
 
@@ -26,8 +26,8 @@ export default function GamesPage() {
           <h1 className="text-display font-extrabold leading-none tracking-tight">Игровая комната</h1>
           <p className="mt-3 max-w-md text-base sm:text-lead"><T>Поиграйте вместе. Кто быстрее найдёт пару, посчитает яблоки или узнает лисёнка по-английски?</T></p>
         </div>
-        <img src={assetUrl('/assets/images/game-room-reader.png')} alt="Мальчик с книгой и кубиками приглашает поиграть"
-          width={1254} height={1254} fetchPriority="high" className="w-[32%] max-w-64 shrink-0 self-end object-contain" />
+        <SiteImage src="/assets/images/game-room-reader.webp" alt="Мальчик с книгой и кубиками приглашает поиграть"
+          sizes="(max-width: 800px) 32vw, 256px" fetchPriority="high" className="w-[32%] max-w-64 shrink-0 self-end object-contain" />
       </header>
       <section aria-label="Выбор игры" className="my-5 grid gap-3 sm:grid-cols-2 md:my-7 md:gap-5">
         {cards.map(game => (

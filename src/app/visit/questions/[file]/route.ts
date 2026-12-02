@@ -11,8 +11,18 @@ const regular = join(process.cwd(), 'src/assets/visit-pdf/Nunito-Regular.ttf')
 const bold = join(process.cwd(), 'src/assets/visit-pdf/Nunito-ExtraBold.ttf')
 const logo = join(process.cwd(), 'public/assets/logo.png')
 
-export async function GET(request: Request) {
-  const ids = new Set(new URL(request.url).searchParams.get('topics')?.split(','))
+export function generateStaticParams() {
+  // The six checkboxes have 63 non-empty selections. Render each PDF once at build time.
+  let selections: string[][] = [[]]
+  for (const { id } of visitTopics) {
+    selections = [...selections, ...selections.map(ids => [...ids, id])]
+  }
+  return selections.slice(1).map(ids => ({ file: ids.join(',') + '.pdf' }))
+}
+
+export async function GET(_request: Request, { params }: { params: Promise<{ file: string }> }) {
+  const { file } = await params
+  const ids = new Set(file.replace(/\.pdf$/, '').split(','))
   const questions = visitTopics.filter(topic => ids.has(topic.id))
   if (!questions.length) return new Response('Выберите хотя бы одну тему.', { status: 400 })
 

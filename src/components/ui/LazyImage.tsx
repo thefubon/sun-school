@@ -1,46 +1,19 @@
-'use client'
-
-import Image from 'next/image'
-import { assetUrl } from '@/utils/assetUrl'
+import { SiteImage } from './SiteImage'
 
 type LazyImageProps = {
   src: string
   alt: string
   className?: string
   imageClassName?: string
-  priority?: boolean
   loading?: 'eager' | 'lazy'
   fetchPriority?: 'high' | 'low' | 'auto'
-  sizes?: string
-  /** 92 = near-lossless for photos; only downscale/format, minimal recompression. */
-  quality?: number
+  sizes: string
 }
 
-export function LazyImage({
-  src,
-  alt,
-  className = '',
-  imageClassName = 'object-cover',
-  priority = false,
-  loading,
-  fetchPriority,
-  sizes = '(max-width: 768px) 100vw, 50vw',
-  quality = 92,
-}: LazyImageProps) {
+export function LazyImage({ className = '', imageClassName = 'object-cover', loading = 'lazy', ...props }: LazyImageProps) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      <Image
-        src={assetUrl(src)}
-        unoptimized={src.startsWith('/assets/images/restored/') || src.startsWith('/assets/images/team-portraits/') || undefined}
-        alt={alt}
-        fill
-        priority={priority}
-        loading={loading}
-        fetchPriority={fetchPriority}
-        sizes={sizes}
-        quality={quality}
-        className={imageClassName}
-      />
+      <SiteImage {...props} loading={loading} className={`absolute inset-0 h-full w-full ${imageClassName}`} />
     </div>
   )
 }

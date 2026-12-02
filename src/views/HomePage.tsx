@@ -7,7 +7,7 @@ import { organization } from '@/data/organization'
 import { englishProgram } from '@/data/programs'
 import { teamMembers } from '@/data/team'
 import { T } from '@/components/ui/T'
-import { assetUrl } from '@/utils/assetUrl'
+import { SiteImage } from '@/components/ui/SiteImage'
 import styles from './HomePage.module.css'
 
 export function HomePage() {
@@ -26,7 +26,7 @@ export function HomePage() {
                 </a>
               </div>
               <div className={styles.stars} aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
-              <img className={styles.heroArt} src={assetUrl('/assets/images/sun-lilia-girl.png')} alt="Девочка с сиреневым рюкзаком машет рукой" fetchPriority="high" />
+              <SiteImage sizes="(max-width: 800px) 54vw, 430px" className={styles.heroArt} src="/assets/images/sun-lilia-girl.webp" alt="Девочка с сиреневым рюкзаком машет рукой" fetchPriority="high" />
             </section>
             <div className={styles.facts}>
               <div><span><BookOpen /></span><strong>{englishProgram.age}</strong><small><T>Возраст участников</T></small></div>
@@ -34,7 +34,7 @@ export function HomePage() {
             </div>
             <TransitionLink className={styles.game} href="/games">
               <span className={styles.gamePortrait} aria-hidden="true">
-                <img src={assetUrl('/assets/images/garden/game-dino.png')} alt="" />
+                <SiteImage sizes="(max-width: 840px) 84px, 134px" src="/assets/images/garden/game-dino.webp" alt="" />
               </span>
               <span><strong>Игровая комната</strong><small><T>Счёт, английский, парные картинки и загадки</T></small></span>
               <span className={styles.tileArrow}><ArrowRight /></span>

@@ -42,7 +42,7 @@ export function VisitQuestions() {
               {questions.map(topic => <li key={topic.label} className="question-note pl-1">{topic.question}</li>)}
             </ol>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href={`/visit/questions.pdf?topics=${questions.map(topic => topic.id).join(',')}`}
+              <a href={`/visit/questions/${questions.map(topic => topic.id).join(',')}.pdf`}
                 download="Sun-Lilia-voprosy.pdf"
                 className="inline-flex min-h-12 items-center gap-2 rounded-full bg-sun-dark px-5 py-3 font-bold text-white hover:bg-sun-teal-dark">
                 <Download className="size-5" /> Скачать PDF

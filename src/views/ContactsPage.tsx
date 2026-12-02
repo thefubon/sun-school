@@ -104,9 +104,8 @@ export function ContactsPage() {
           <FadeIn delay={0.18} className="flex flex-col gap-6 lg:col-span-2">
             <div className="overflow-hidden rounded-3xl shadow-xl shadow-foreground/5">
               <LazyImage
-                src="/assets/images/restored/gallery-outdoor.png"
+                src="/assets/images/restored/gallery-outdoor.webp"
                 alt="Дети на занятиях в Sun Lilia"
-                priority
                 loading="eager"
                 fetchPriority="high"
                 className="aspect-[4/3] w-full"

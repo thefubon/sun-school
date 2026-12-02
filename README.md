@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# Sun Lilia
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Сайт детского образовательного центра на Next.js. Основной домен — sun-lilia.ru.
+Продакшен-сборка статическая. На хостинге достаточно раздачи файлов по HTTPS.
 
-Currently, two official plugins are available:
+## Разработка и проверка
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Установите зависимости командой `npm ci`. Для разработки используйте `npm run dev`.
+Команда `npm run gate` запускает линтер, TypeScript, сборку и npm audit.
+После сборки `npm start` открывает локальную копию на порту 3000 через Python 3.
 
-## React Compiler
+Оригиналы изображений находятся в `design/photography/images`. После замены оригинала
+запустите `npm run images`, чтобы обновить WebP в `public/assets/images` и таблицу размеров.
+PDF для каждой комбинации тем визита создаются при сборке.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Публикация
 
-## Expanding the Oxlint configuration
+GitHub Actions собирает и проверяет каждое обновление ветки main, затем публикует
+содержимое `out/` на GitHub Pages. Домен sun-lilia.ru указывается в Settings → Pages.
+Сайт собирается для корня собственного домена. Основная запись DNS указывает
+на GitHub Pages, для www используется CNAME на thefubon.github.io.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+[Настройка домена и HTTPS в GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)

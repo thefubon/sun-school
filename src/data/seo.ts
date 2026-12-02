@@ -21,7 +21,7 @@ export const siteConfig = {
     'Филёвский парк',
     'детский центр Москва',
   ],
-  ogImage: '/assets/images/sun-lilia-girl.png',
+  ogImage: '/assets/images/sun-lilia-girl.webp',
   twitterCard: 'summary_large_image' as const,
   phone: organization.phone,
   address: organization.address,
@@ -113,13 +113,13 @@ export const pagesSeo = {
       'воспитатели детского центра',
       'команда детского образовательного центра',
     ],
-    image: '/assets/images/team-portraits/aliya.png',
+    image: '/assets/images/team-portraits/aliya.webp',
   },
   games: {
     title: 'Игровая комната для дошкольников',
     description: 'Семейные игры Sun Lilia. Считайте яблоки, узнавайте животных по-английски, открывайте парные карточки и разгадывайте записки.',
     path: '/games',
-    image: '/assets/images/game-room-reader.png',
+    image: '/assets/images/game-room-reader.webp',
   },
   play: {
     title: 'Бюро находок — игра для детей и родителей',
@@ -130,7 +130,7 @@ export const pagesSeo = {
     title: 'Первое знакомство с центром',
     description: 'Подготовьтесь к знакомству с Sun Lilia. Выберите вопросы о группе, режиме и занятиях, сохраните список и договоритесь о встрече.',
     path: '/visit',
-    image: '/assets/images/restored/about.png',
+    image: '/assets/images/restored/about.webp',
   },
   contacts: {
     title: 'Контакты',
@@ -142,7 +142,7 @@ export const pagesSeo = {
       'запись в детский центр Москва',
       'Sun Lilia телефон',
     ],
-    image: '/assets/images/restored/gallery-outdoor.png',
+    image: '/assets/images/restored/gallery-outdoor.webp',
   },
 } satisfies Record<string, PageSeo>
 

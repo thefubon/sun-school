@@ -1,0 +1,155 @@
+{
+  "/assets/images/garden/game-dino.webp": {
+    "width": 288,
+    "height": 263,
+    "widths": [
+      144,
+      288
+    ]
+  },
+  "/assets/images/garden/planet.webp": {
+    "width": 224,
+    "height": 224,
+    "widths": [
+      112,
+      224
+    ]
+  },
+  "/assets/images/garden/lion.webp": {
+    "width": 512,
+    "height": 512,
+    "widths": [
+      112,
+      224,
+      512
+    ]
+  },
+  "/assets/images/garden/reader.webp": {
+    "width": 512,
+    "height": 512,
+    "widths": [
+      112,
+      224,
+      512
+    ]
+  },
+  "/assets/images/garden/teacher.webp": {
+    "width": 512,
+    "height": 512,
+    "widths": [
+      112,
+      224,
+      512
+    ]
+  },
+  "/assets/images/game-room-reader.webp": {
+    "width": 512,
+    "height": 512,
+    "widths": [
+      256,
+      512
+    ]
+  },
+  "/assets/images/sun-lilia-girl.webp": {
+    "width": 960,
+    "height": 960,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
+  "/assets/images/program.webp": {
+    "width": 576,
+    "height": 1024,
+    "widths": [
+      320,
+      576
+    ]
+  },
+  "/assets/images/restored/about.webp": {
+    "width": 960,
+    "height": 1204,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/assets/images/restored/program-hero.webp": {
+    "width": 941,
+    "height": 1672,
+    "widths": [
+      480,
+      941
+    ]
+  },
+  "/assets/images/restored/gallery-outdoor.webp": {
+    "width": 1152,
+    "height": 1152,
+    "widths": [
+      384,
+      768,
+      1152
+    ]
+  },
+  "/assets/images/restored/gallery-sport.webp": {
+    "width": 768,
+    "height": 1365,
+    "widths": [
+      384,
+      768
+    ]
+  },
+  "/assets/images/restored/gallery-science.webp": {
+    "width": 768,
+    "height": 961,
+    "widths": [
+      384,
+      768
+    ]
+  },
+  "/assets/images/restored/gallery-celebration.webp": {
+    "width": 768,
+    "height": 511,
+    "widths": [
+      384,
+      768
+    ]
+  },
+  "/assets/images/team-portraits/aliya.webp": {
+    "width": 640,
+    "height": 800,
+    "widths": [
+      240,
+      480,
+      640
+    ]
+  },
+  "/assets/images/team-portraits/elena.webp": {
+    "width": 640,
+    "height": 800,
+    "widths": [
+      240,
+      480,
+      640
+    ]
+  },
+  "/assets/images/team-portraits/lyubov.webp": {
+    "width": 640,
+    "height": 800,
+    "widths": [
+      240,
+      480,
+      640
+    ]
+  },
+  "/assets/images/team-portraits/meri.webp": {
+    "width": 640,
+    "height": 800,
+    "widths": [
+      240,
+      480,
+      640
+    ]
+  }
+}

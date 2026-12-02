@@ -6,15 +6,17 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "python3 -m http.server 3000 --bind 127.0.0.1 --directory out",
     "lint": "oxlint",
     "typecheck": "tsc --noEmit",
     "audit": "npm audit --audit-level=critical",
     "audit:report": "npm audit --audit-level=high",
     "gate": "npm run lint && npm run typecheck && npm run build && npm run audit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.0",
     "@hugeicons/core-free-icons": "^4.4.0",
     "@hugeicons/react": "^1.1.10",
     "framer-motion": "^14.14.0",
@@ -31,6 +33,7 @@
     "@types/react-dom": "^19.3.0",
     "husky": "^9.1.7",
     "oxlint": "^1.95.0",
+    "sharp": "0.35.5",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2"
   }
